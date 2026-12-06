@@ -1,0 +1,43 @@
+body.lp-body {
+  background-color: var(--deep-space);
+}
+body.lp-body .q-page,
+body.lp-body .q-layout,
+body.lp-body .nicegui-content {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+  display: block;
+  min-height: 0;
+}
+body.lp-body .nicegui-content {
+  align-items: initial;
+}
+.lp-body .q-btn.lp-btn {
+  min-height: 0;
+  padding: 14px 26px;
+  font-size: 1.05rem;
+  line-height: normal;
+  background: linear-gradient(180deg, #ff6a5c, var(--lava) 60%, var(--vermilion));
+  color: var(--vanilla);
+  border-radius: 16px;
+}
+.lp-body .q-btn.lp-btn .q-btn__content {
+  font-weight: 700;
+  gap: 8px;
+}
+.lp-body .q-btn.lp-btn .q-focus-helper {
+  display: none;
+}
+.lp-body .q-btn.lp-btn .q-btn__content {
+  flex-wrap: nowrap;
+}
+.lp-body .lp-node {
+  padding: 0;
+}
+.lp-body .nicegui-content > .lp-shell {
+  display: grid;
+}
+.lp-body .lp-column > * {
+  margin: 0;
+}

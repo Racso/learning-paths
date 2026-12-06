@@ -1,0 +1,5 @@
+{% from "components.html" import player_card, quest_panel, map_panel, step_panel %}
+{{ step_panel(step, reward) }}
+{{ player_card(player, oob=True) }}
+{{ quest_panel(player, path, oob=True) }}
+{{ map_panel(map, oob=True) }}

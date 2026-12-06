@@ -76,7 +76,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a web UI that talks to the running backend over HTTP. Spike NiceGUI and Jinja + HTMX on the same screens (profile and learning path), keep the better one, and fall back to a Python CLI talking to the same API if neither gives a good enough result.
 - **Why:** both candidates keep all the code in Python: NiceGUI writes the UI in Python, and HTMX only adds HTML attributes, with no JavaScript of our own. Reflex adds a Node build and its own state model; Streamlit and Gradio do not fit a stateful service; in-browser Python is too slow and risky for the time left. The spike is time-boxed so a bad result costs hours, not the deadline.
 - **Agent's role:** the agent listed the Python-centric UI options with their trade-offs and recommended NiceGUI; I chose to try HTMX as well and set the CLI fallback.
-- **Commits:**
+- **Commits:** `5a7a0c8`
 - **Looking back:**
 
 ## Anything else

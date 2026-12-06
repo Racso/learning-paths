@@ -1,0 +1,9 @@
+.lp-node:focus-visible {
+  outline: 2px solid var(--vanilla);
+  outline-offset: 4px;
+}
+
+.lp-xp__label,
+.lp-reward__xp {
+  font-family: var(--font-display);
+}
