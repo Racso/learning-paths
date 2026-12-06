@@ -52,7 +52,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** uv, ruff, mypy in strict mode, FastAPI, Pydantic v2, SQLModel on SQLite, pytest.
 - **Why:** this is the current mainstream for a typed Python service, so the result reads as idiomatic. Type hints plus mypy strict keep the habits from TypeScript useful instead of fighting them. SQLite needs no server, so the project runs locally with one command. Trade-off: SQLModel is a thin layer over SQLAlchemy and less mature; we drop to SQLAlchemy where it gets in the way.
 - **Agent's role:** the agent proposed the stack and explained each tool by its TypeScript equivalent; I checked that every piece is Python and accepted it.
-- **Commits:**
+- **Commits:** `33c470c`
 - **Looking back:**
 
 ### D2. Core logic independent of HTTP
@@ -64,14 +64,14 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a `core` package with the domain models and logic and no web imports; the FastAPI layer only validates, calls the core and serialises.
 - **Why:** the core can be tested without HTTP, the routes stay thin, and the interface can change without touching the logic. Trade-off: a little more structure than a hackathon strictly needs.
 - **Agent's role:** the agent raised the separation; I confirmed it as a requirement rather than an option.
-- **Commits:**
+- **Commits:** `33c470c`
 - **Looking back:**
 
 ### D3. Web UI in Python, with a CLI as plan B
 
 - **When:** day 3
 - **Area:** interface
-- **Context:** any interface is accepted. A CLI is cheaper to build; a web UI shows better in a three-minute video and makes the project easier to grow into a product later. The goal is to stay in Python on the front end as well.
+- **Context:** any interface is accepted. A CLI is cheaper to build; a web UI shows better in a three-minute video and makes the project easier to grow into a product later. The organisers confirmed that only the core capabilities must be in the assigned stack, so a UI in another technology would be allowed; staying in Python on the front end as well is our own choice, to keep the whole entry in one stack.
 - **Options considered:** CLI (Typer or Textual); NiceGUI; Jinja templates with HTMX; Reflex; Streamlit or Gradio; Python in the browser (PyScript, Brython).
 - **Choice:** a web UI that talks to the running backend over HTTP. Spike NiceGUI and Jinja + HTMX on the same screens (profile and learning path), keep the better one, and fall back to a Python CLI talking to the same API if neither gives a good enough result.
 - **Why:** both candidates keep all the code in Python: NiceGUI writes the UI in Python, and HTMX only adds HTML attributes, with no JavaScript of our own. Reflex adds a Node build and its own state model; Streamlit and Gradio do not fit a stateful service; in-browser Python is too slow and risky for the time left. The spike is time-boxed so a bad result costs hours, not the deadline.
