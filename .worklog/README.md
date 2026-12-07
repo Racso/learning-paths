@@ -73,10 +73,10 @@ The first command should list the commits for that decision. The second should s
 - **Area:** interface
 - **Context:** any interface is accepted. A CLI is cheaper to build; a web UI shows better in a three-minute video and makes the project easier to grow into a product later. The organisers confirmed that only the core capabilities must be in the assigned stack, so a UI in another technology would be allowed; staying in Python on the front end as well is our own choice, to keep the whole entry in one stack.
 - **Options considered:** CLI (Typer or Textual); NiceGUI; Jinja templates with HTMX; Reflex; Streamlit or Gradio; Python in the browser (PyScript, Brython).
-- **Choice:** a web UI that talks to the running backend over HTTP. Spike NiceGUI and Jinja + HTMX on the same screens (profile and learning path), keep the better one, and fall back to a Python CLI talking to the same API if neither gives a good enough result.
-- **Why:** both candidates keep all the code in Python: NiceGUI writes the UI in Python, and HTMX only adds HTML attributes, with no JavaScript of our own. Reflex adds a Node build and its own state model; Streamlit and Gradio do not fit a stateful service; in-browser Python is too slow and risky for the time left. The spike is time-boxed so a bad result costs hours, not the deadline.
+- **Choice:** a web UI that talks to the running backend over HTTP. Spike NiceGUI and Jinja + HTMX on the same screens (profile and learning path), keep the better one, and fall back to a Python CLI talking to the same API if neither gives a good enough result. **Outcome:** both were built on mock data with one shared theme; Jinja + HTMX won and NiceGUI was removed.
+- **Why:** both candidates keep all the code in Python: NiceGUI writes the UI in Python, and HTMX only adds HTML attributes, with no JavaScript of our own. Reflex adds a Node build and its own state model; Streamlit and Gradio do not fit a stateful service; in-browser Python is too slow and risky for the time left. The spike is time-boxed so a bad result costs hours, not the deadline. In the spike, HTMX covered the whole interaction with three attributes and no JavaScript, and the CSS transitions survived the swaps; NiceGUI also worked but needed Quasar style overrides, a workaround for inline elements, and its refreshes restarted the CSS animations.
 - **Agent's role:** the agent listed the Python-centric UI options with their trade-offs and recommended NiceGUI; I chose to try HTMX as well and set the CLI fallback.
-- **Commits:** `5a7a0c8`
+- **Commits:** `5a7a0c8`, `2cc927d`, `90202c6`
 - **Looking back:**
 
 ## Anything else
