@@ -1,0 +1,1326 @@
+{
+ "skill": "Python",
+ "syllabus": {
+  "title": "Python for Experienced JavaScript and TypeScript Developers",
+  "summary": "A canonical Python course, taught in basics-first order, that moves quickly where Python mirrors JavaScript or TypeScript and slows down where Python is genuinely different: indentation, data model, iteration, packaging and typing.",
+  "modules": [
+   {
+    "title": "Running Python: Syntax, Variables and Basic Types",
+    "summary": "Write and run a small Python script using Python's core syntax, numbers, strings and control flow.",
+    "concepts": [
+     "Running code: python REPL, scripts, and `python -m`",
+     "Indentation-based blocks instead of braces; colons and no semicolons",
+     "Dynamic typing and name binding (variables are references; no let/const)",
+     "Numbers: int (arbitrary precision), float, bool; `//`, `%`, `**`; True/False/None vs true/false/null",
+     "Strings: quotes, f-strings, slicing, common methods (similar to JS template literals, one line)",
+     "Truthiness and comparison: `==` vs `is`, `and`/`or`/`not`, chained comparisons, no `===`",
+     "Control flow: if/elif/else, while, `for` over iterables, break/continue/else on loops",
+     "Input/output basics: print, input, and reading simple command-line arguments"
+    ]
+   },
+   {
+    "title": "Core Collections: Lists, Tuples, Dicts and Sets",
+    "summary": "Choose and manipulate Python's built-in collection types, including slicing, unpacking and comprehensions.",
+    "concepts": [
+     "Lists vs JS arrays: append/extend/pop, slicing with negative indexes, `in`",
+     "Tuples: immutable sequences, packing and unpacking, swap idiom",
+     "Dicts vs JS objects/Map: key access, `get`, `setdefault`, iteration over `items()`, insertion order",
+     "Sets and set operations (union, intersection, difference)",
+     "Mutability and aliasing: copy vs reference, shallow vs deep copy",
+     "List, dict and set comprehensions as replacements for map/filter",
+     "Unpacking with `*` and `**` (compared to JS spread/rest)",
+     "Sorting with `sorted`, `key=` and `reverse=`"
+    ]
+   },
+   {
+    "title": "Functions, Scope and Iteration Protocols",
+    "summary": "Write idiomatic Python functions, generators and decorators, and understand how scope and iteration work.",
+    "concepts": [
+     "`def`, return values, and implicit `None`",
+     "Parameters: defaults, keyword arguments, `*args`, `**kwargs`, positional-only/keyword-only markers",
+     "Mutable default argument pitfall",
+     "Scope: LEGB rule, `global`/`nonlocal`, closures (similar to JS, differences only)",
+     "First-class functions and `lambda` (single-expression only)",
+     "Iterables vs iterators; the iteration protocol compared to JS iterators",
+     "Generators with `yield` and generator expressions",
+     "Decorators as higher-order functions, `functools.wraps`"
+    ]
+   },
+   {
+    "title": "Modules, Packages and Tooling",
+    "summary": "Organize code into modules and packages, manage dependencies in virtual environments, and run tests.",
+    "concepts": [
+     "`import` forms and module resolution vs Node's `require`/ESM",
+     "`if __name__ == \"__main__\":` entry-point idiom",
+     "Packages, `__init__.py`, relative vs absolute imports",
+     "Virtual environments with `venv` (like per-project `node_modules`)",
+     "pip, `pyproject.toml` and lockfiles compared to npm and `package.json`",
+     "The standard library tour: `pathlib`, `json`, `datetime`, `collections`, `itertools`, `re`",
+     "Testing with `pytest` (compared to Jest)",
+     "Formatting and linting with Ruff/Black (compared to Prettier/ESLint)"
+    ]
+   },
+   {
+    "title": "Classes and the Python Data Model",
+    "summary": "Design classes using Python's conventions, dunder methods and dataclasses, and handle errors and resources properly.",
+    "concepts": [
+     "Classes: `__init__`, `self`, instance vs class attributes (different from JS `this` binding)",
+     "No private keywords: underscore conventions and name mangling",
+     "Dunder methods: `__repr__`, `__str__`, `__eq__`, `__len__`, `__iter__`, `__getitem__`",
+     "`@property`, `@classmethod` and `@staticmethod`",
+     "Inheritance, `super()`, method resolution order, and duck typing",
+     "Dataclasses as the lightweight alternative to plain classes",
+     "Exceptions: try/except/else/finally, raising, custom exceptions (compared to JS errors)",
+     "Context managers and the `with` statement; writing one with `contextlib`"
+    ]
+   },
+   {
+    "title": "Type Hints and Static Checking",
+    "summary": "Annotate Python code with type hints and check it with a static type checker, knowing where it differs from TypeScript.",
+    "concepts": [
+     "Type hints are not enforced at runtime; checkers like mypy and pyright (vs tsc)",
+     "Basic annotations: `int`, `str`, `list[int]`, `dict[str, int]`, `X | None`",
+     "`Optional`, `Union`, `Literal`, `Any` and how they map to TS equivalents",
+     "`TypedDict`, `NamedTuple` and dataclasses as shapes for data",
+     "Generics: `TypeVar`, PEP 695 syntax, and `Callable`",
+     "`Protocol` as structural typing (similar to TS interfaces)",
+     "Gradual typing: adopting hints in an untyped codebase",
+     "Runtime validation with Pydantic as the counterpart to Zod"
+    ]
+   },
+   {
+    "title": "Files, Databases and HTTP",
+    "summary": "Read and write files, query a SQL database and call or serve an HTTP API from Python.",
+    "concepts": [
+     "File I/O with `pathlib` and `open`, text vs binary, encodings",
+     "Working with JSON and CSV",
+     "Database access with `sqlite3` and the DB-API: parameterized queries, cursors, transactions (SQL knowledge carries over)",
+     "ORMs briefly: SQLAlchemy compared to what you know from Node",
+     "HTTP clients with `requests`/`httpx` (compared to `fetch`)",
+     "A minimal web API with FastAPI (compared to Express)",
+     "Environment variables, configuration and logging with the `logging` module"
+    ]
+   },
+   {
+    "title": "Concurrency and Async",
+    "summary": "Pick the right concurrency model in Python and write async code with asyncio.",
+    "concepts": [
+     "The GIL: what it means and why threads differ from Node's model",
+     "`asyncio`, `async`/`await` and the event loop (close to JS promises, with differences)",
+     "Coroutines vs tasks: `asyncio.create_task`, `gather`, `TaskGroup`",
+     "Blocking vs non-blocking calls and `asyncio.to_thread`",
+     "Threads and `concurrent.futures` for I/O-bound work",
+     "Processes and `multiprocessing` for CPU-bound work (compared to Node worker threads)",
+     "Choosing between async, threads and processes"
+    ]
+   }
+  ]
+ },
+ "modules": {
+  "0": {
+   "title": "Running Python: Syntax, Variables and Basic Types",
+   "cards": [
+    {
+     "title": "Running code: REPL, scripts and python -m",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Same three entry points as Node: an interactive REPL, a script file, and a way to run installed tooling.\n\n- `python` opens the REPL, like `node`. It echoes expression values automatically. Exit with `exit()` or Ctrl-D (Ctrl-Z then Enter on Windows).\n- `python file.py` runs a script, like `node file.js`.\n- `python -m name` runs a *module* found on the import path as a script. Think of it as `npx`, but for modules. It is how you run the standard library and tools (`http.server`, `venv`, `pytest`) with the exact interpreter you invoked.\n\nOn some systems the command is `python3`. Comments start with `#`.",
+     "code": "$ python\n>>> 2 + 2\n4\n>>> exit()\n$ python script.py\n$ python -m http.server 8000   # static file server, like `npx serve`\n$ python -m venv .venv         # create a virtual environment",
+     "code_language": "bash",
+     "minutes": 3
+    },
+    {
+     "title": "Indentation-based blocks",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Python has no braces. A line ending in `:` opens a block, and the **indentation** of the following lines defines it. This is syntax, not style.\n\n- Use 4 spaces per level and never mix tabs and spaces.\n- No semicolons and no parentheses around conditions. A newline ends a statement.\n- A block cannot be empty. Write `pass` as a placeholder (like `{}`).\n- A short body may share the line: `if ok: run()`. Avoid it for anything non-trivial.\n- Wrong indentation is an `IndentationError`, not a silent logic bug.",
+     "code": "def classify(n):\n    if n < 0:\n        return 'negative'\n    elif n == 0:\n        return 'zero'\n    return 'positive'\n\nclass Todo:\n    pass   # empty block placeholder",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Dynamic typing and name binding",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Variables are references to objects, and types belong to values, just like JS. Differences only:\n\n- **No declaration keyword.** Assignment creates or rebinds a name. There is no `let`, `const` or `var`, and no way to make a name constant. By convention `UPPER_CASE` means constant.\n- **Strong typing.** There is no implicit coercion: `'1' + 1` raises `TypeError` instead of giving `'11'`.\n- Reading a name that was never bound raises `NameError`. There is no `undefined`.\n- Naming is `snake_case` for variables and functions, `PascalCase` for classes.",
+     "code": "x = 5\nx = 'now a string'      # fine: rebinding, no let/const\na = [1]\nb = a                   # both names point to one list\nb.append(2)\nprint(a)                # [1, 2]\n'1' + 1                 # TypeError, no coercion\ndel x                   # unbind the name",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Numbers, booleans and None",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "JS has one `number` type. Python has distinct `int` and `float`.\n\n- `int` has **arbitrary precision** and never overflows. It is like `BigInt`, but it is the default integer type.\n- `/` always returns a float. `//` is floor division. `%` takes the sign of the divisor (JS takes the dividend's). `**` is exponentiation.\n- Floats behave like JS doubles, so `0.1 + 0.2 != 0.3` here too.\n- Booleans are capitalized `True` and `False`, and `bool` is a subclass of `int`.\n- `None` replaces both `null` and `undefined`.",
+     "code": "2 ** 100      # 1267650600228229401496703205376\n7 / 2         # 3.5   always float\n7 // 2        # 3\n-7 // 2       # -4    floors, does not truncate\n-7 % 2        # 1     JS gives -1\nTrue + True   # 2\nresult = None # no undefined in Python",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Strings",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Single and double quotes are identical, `'''triple'''` quotes span lines, and **f-strings** are template literals with `f'...{expr}...'` instead of `${}`. Strings are immutable, and there is no separate char type.\n\nThe new part is **slicing**: `s[start:stop:step]` with negative indexes counting from the end, replacing `slice`/`substring`. `len(s)` is a function, and `join` is called on the separator.",
+     "code": "name = 'Ada'\nprint(f'Hi {name.upper()}, {len(name)} letters')\ns = 'hello world'\ns[0:5]           # 'hello'\ns[-5:]           # 'world'\ns[::-1]          # 'dlrow olleh'\n'-'.join(['a', 'b'])   # 'a-b'\ns.split()        # ['hello', 'world']\ns.strip().replace('l', 'L').startswith('he')",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Truthiness and comparison",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Same idea as JS truthiness with different rules and spelling:\n\n- `and`, `or`, `not` replace `&&`, `||`, `!`. Like JS, `and`/`or` return one of their operands, so `name or 'anon'` works like `||`. There is no `??`.\n- **Empty containers are falsy**: `[]`, `{}`, `''`, `0`, `None`. In JS, `[]` is truthy.\n- There is no `===`. `==` compares **values** with no coercion (`1 == '1'` is `False`), and it compares lists and dicts by content.\n- `is` checks **identity**. Use it for `None` only: `x is None`.\n- Comparisons chain: `1 < x <= 10` does what it looks like.\n- Ternary: `a if cond else b`.",
+     "code": "bool([])                 # False (JS: [] is truthy)\n[1, 2] == [1, 2]         # True, compares content\n[1, 2] is [1, 2]         # False, different objects\nx = 7\n1 < x <= 10              # True\nname = '' or 'anon'      # 'anon'\nlabel = 'big' if x > 5 else 'small'\nif value is None:\n    print('missing')",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Control flow",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`if`/`elif`/`else`, `while`, `break` and `continue` work as you expect. Differences:\n\n- `elif`, not `else if`.\n- `for x in iterable` is `for...of`. There is no C-style `for(;;)`. Use `range(n)` for counting and `enumerate` for index and value.\n- There is no `do...while`.\n- **Loops can have an `else`** (new). It runs only if the loop finished *without* hitting `break`. It suits search loops.",
+     "code": "for i, ch in enumerate('abc'):\n    print(i, ch)\n\nfor n in range(2, 20):\n    for d in range(2, n):\n        if n % d == 0:\n            break\n    else:\n        print(n, 'is prime')   # only when no break happened\n\nwhile True:\n    break",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Input and output basics",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "`print` is `console.log`: it takes several arguments, separated by a space and ended by a newline. Both are configurable with `sep=` and `end=`, and `file=sys.stderr` is `console.error`.\n\n`input(prompt)` blocks and returns one line as a **str**. Convert it yourself with `int()` or `float()`.\n\nCommand-line args live in `sys.argv`. Unlike `process.argv`, index 0 is the script name and there is no leading interpreter entry, so the user arguments are `sys.argv[1:]`.",
+     "code": "import sys\n\nprint('a', 'b', sep='-', end='!\\n')   # a-b!\nname = input('Name? ')                 # always a str\nargs = sys.argv[1:]                    # user arguments\nprint('warning', file=sys.stderr)\nif args:\n    print(int(args[0]) * 2)",
+     "code_language": "python",
+     "minutes": 3
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this snippet print, line by line, and why?",
+     "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a is b, a == [1, 2, 3, 4])\nprint(7 // 2, -7 // 2, 2 ** 10)",
+     "code_language": "python",
+     "key_points": [
+      "b = a binds a second name to the same list object, so append through b changes what a sees",
+      "a is b is True because it is the same object (identity), and a == [1, 2, 3, 4] is True because the contents are equal",
+      "First line prints: True True",
+      "// is floor division, so 7 // 2 is 3 and -7 // 2 is -4 (rounds down, not toward zero)",
+      "2 ** 10 is 1024, so the second line prints: 3 -4 1024"
+     ],
+     "options": [
+      {
+       "text": "True True, then 3 -4 1024",
+       "correct": true,
+       "feedback": "Correct: a and b are one object with equal contents, and // floors, giving -4 for -7 // 2."
+      },
+      {
+       "text": "False True, then 3 -3 1024",
+       "correct": false,
+       "feedback": "b = a does not copy the list, so a is b is True, and // floors rather than truncates."
+      },
+      {
+       "text": "True True, then 3.5 -3.5 1024",
+       "correct": false,
+       "feedback": "// is floor division and returns 3 and -4, not floats; only / gives 3.5."
+      },
+      {
+       "text": "False False, then 3 -4 1024",
+       "correct": false,
+       "feedback": "The list was mutated through b, so a is [1, 2, 3, 4], and both comparisons are True."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This script should sum the numbers below the count passed on the command line, e.g. `python total.py 5`. It crashes. Where is the bug?",
+     "code": "import sys\n\ncount = sys.argv[1]\ntotal = 0\nfor i in range(count):\n    total += i\nprint(f'total: {total}')",
+     "code_language": "python",
+     "key_points": [
+      "sys.argv values are always strings, so count is '5' not 5",
+      "range() needs an int, and Python does not coerce, so it raises TypeError",
+      "Fix: count = int(sys.argv[1])",
+      "Optionally mention that running without an argument raises IndexError, so check len(sys.argv)"
+     ],
+     "options": [
+      {
+       "text": "count is a string, so range(count) raises TypeError; it needs int(sys.argv[1])",
+       "correct": true,
+       "feedback": "Correct: command-line arguments are strings and Python does not coerce them to numbers."
+      },
+      {
+       "text": "sys.argv[1] is the script name; the user argument is at index 0",
+       "correct": false,
+       "feedback": "It is the other way round: sys.argv[0] is the script name and the first argument is at index 1."
+      },
+      {
+       "text": "total += i is invalid because total was not declared with let",
+       "correct": false,
+       "feedback": "Python has no declarations; assigning to total creates the name and += works fine."
+      },
+      {
+       "text": "The f-string needs ${total} instead of {total}",
+       "correct": false,
+       "feedback": "Python f-strings use plain {expr}; the ${} form is JavaScript."
+      }
+     ]
+    }
+   ]
+  },
+  "1": {
+   "title": "Core Collections: Lists, Tuples, Dicts and Sets",
+   "cards": [
+    {
+     "title": "Lists vs JS arrays",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A Python `list` is your JS array: ordered, mutable, mixed types allowed. The differences are in the API.\n\n- `append(x)` is `push`. `extend(iterable)` is `push(...more)`. `append([..])` nests the list instead.\n- `pop()` removes the last item, and `pop(i)` removes index `i`.\n- Negative indexes count from the end, and `nums[-1]` is the last item. No `.at(-1)` needed.\n- Slicing `[start:stop:step]` replaces `slice`, returns a new list, and never raises on out-of-range bounds.\n- `x in nums` replaces `includes`.\n- Use `len(nums)`, not `.length`. An out-of-range index raises `IndexError` instead of returning `undefined`.",
+     "code": "nums = [10, 20, 30]\nnums.append(40)          # [10, 20, 30, 40]\nnums.extend([50, 60])    # [10, 20, 30, 40, 50, 60]\nlast = nums.pop()        # 60\nprint(nums[-1])          # 50\nprint(nums[1:3])         # [20, 30]\nprint(nums[::-1])        # reversed copy\nprint(20 in nums)        # True\nprint(len(nums))         # 5",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Tuples: immutable sequences",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "JS has no built-in immutable sequence (TS tuple types vanish at runtime). A Python `tuple` is a fixed, immutable sequence written with commas, usually in parentheses. Assigning to an index raises `TypeError`.\n\n**Packing and unpacking** works like array destructuring, but it is everywhere: assignments, loops, and return values. Returning `a, b` from a function really returns one tuple.\n\n**Swap idiom:** `a, b = b, a`. The right side is packed first, then unpacked, so no temp variable is needed.\n\nA one-element tuple needs a trailing comma: `(1,)`. Tuples whose items are hashable can be dict keys or set members, and lists cannot.",
+     "code": "point = (3, 4)\nx, y = point             # unpacking\nprint(x, y)              # 3 4\n\na, b = 1, 2\na, b = b, a             # swap -> a=2, b=1\n\ndef min_max(xs):\n    return min(xs), max(xs)   # packs a tuple\n\nlo, hi = min_max([3, 1, 2])   # 1 3\nsingle = (1,)\ngrid = {(0, 0): 'origin'}     # tuple as dict key\npoint[0] = 9                  # TypeError",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Dicts vs JS objects and Map",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A `dict` is closest to `Map`, but it is also what you use where you'd use a plain object. Differences:\n\n- Access is `d[key]` only. There is no dot access. A missing key raises `KeyError`, not `undefined`.\n- `d.get(key, default)` returns `None` or your default instead of raising.\n- `d.setdefault(key, default)` inserts the default if the key is missing, then returns the value. It is handy for grouping.\n- Iterate with `for k, v in d.items()`. Plain `for k in d` gives keys. `in` checks keys.\n- Insertion order is guaranteed.\n- Keys can be any hashable value (str, int, tuple), and are never coerced: `1` and `'1'` are different keys.",
+     "code": "user = {'name': 'Ada', 'age': 36}\nprint(user['name'])               # Ada\nprint(user.get('email'))          # None\nprint(user.get('email', 'n/a'))   # n/a\nuser.setdefault('tags', []).append('admin')\n\nfor key, value in user.items():\n    print(key, value)\n\nprint('age' in user)              # True (checks keys)\ndel user['age']\nuser['email']                     # KeyError",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Sets and set operations",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A `set` is like JS `Set`: unique, hashable items with fast `in`. The difference is that set algebra is built in, as operators. You don't have to hand-roll it with `filter`.\n\n- `a | b` union, `a & b` intersection, `a - b` difference, `a ^ b` symmetric difference.\n- `{}` is an empty **dict**. Use `set()` for an empty set.\n- Items must be hashable, so no lists or dicts inside a set.\n- Don't rely on order. To dedupe while keeping order, use `list(dict.fromkeys(xs))`.",
+     "code": "a = {1, 2, 3}\nb = {3, 4}\nprint(a | b)    # {1, 2, 3, 4}\nprint(a & b)    # {3}\nprint(a - b)    # {1, 2}\nprint(a ^ b)    # {1, 2, 4}\nprint(2 in a)   # True\n\nempty = set()   # not {}\na.add(10)\nprint(list(dict.fromkeys([3, 1, 3, 2, 1])))  # [3, 1, 2]",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Mutability and aliasing: copy vs reference",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "The model is the one you know from JS: assignment copies the reference, not the object. `b = a` makes two names for one list, just as with JS arrays and objects.\n\nCopying maps onto what you already do:\n\n- **Shallow copy** is like `[...a]`: `a.copy()`, `list(a)` or `a[:]`. For dicts, use `d.copy()` or `dict(d)`. Nested objects are still shared.\n- **Deep copy** is like `structuredClone`: `copy.deepcopy(a)`.\n\nStrings, numbers and tuples are immutable, so aliasing only bites with lists, dicts and sets. Also, `+=` on a list mutates it in place, so it is visible through every alias.",
+     "code": "import copy\n\na = [[1, 2], [3]]\nb = a                    # alias: same object\nc = a.copy()             # shallow\nd = copy.deepcopy(a)     # deep\n\na[0].append(99)\nprint(b[0])   # [1, 2, 99]\nprint(c[0])   # [1, 2, 99]  (inner list shared)\nprint(d[0])   # [1, 2]\nprint(a is b, a is c)   # True False",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Comprehensions instead of map and filter",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A comprehension is `map` + `filter` in one expression. Python prefers it to chaining methods. The shape is `[expression for item in iterable if condition]`, so the output expression comes first.\n\nThe same syntax builds dicts (`{k: v for ...}`) and sets (`{x for ...}`). You will write these constantly. There is no method chaining on lists, so this is the main way to transform data.",
+     "code": "nums = [1, 2, 3, 4]\n# JS: nums.filter(n => n % 2 === 0).map(n => n * n)\nsquares = [n * n for n in nums if n % 2 == 0]   # [4, 16]\n\nusers = [{'id': 1, 'name': 'Ada'}, {'id': 2, 'name': 'Linus'}]\nby_id = {u['id']: u['name'] for u in users}     # dict comp\nlens = {len(w) for w in ['a', 'bb', 'cc']}      # set comp {1, 2}\n\npairs = [(x, y) for x in range(2) for y in range(2)]  # nested loops",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Unpacking with * and **",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`*` and `**` cover both JS spread and rest, and they work in more places.\n\n- `*` unpacks any iterable. `[*a, *b]` is `[...a, ...b]`. On the left side of an assignment, `first, *rest = xs` is rest destructuring, and `rest` is always a list. The starred name can sit in the middle too.\n- `**` unpacks a dict. `{**a, 'k': v}` is `{...a, k: v}`, and later keys win. Python 3.9+ also has `a | b` for dict merging.\n- In calls, `f(*args)` and `f(**kwargs)` replace `f(...args)` and key-to-parameter passing. This is covered fully in the functions module.\n- There is no destructuring of dict keys into variables. `{a, b} = obj` does not exist.",
+     "code": "first, *rest = [1, 2, 3, 4]       # 1, [2, 3, 4]\nhead, *mid, last = [1, 2, 3, 4]   # 1, [2, 3], 4\n\nmerged = [*rest, *mid]            # [2, 3, 4, 2, 3]\n\ndefaults = {'color': 'red', 'size': 1}\nopts = {**defaults, 'size': 2}    # {'color': 'red', 'size': 2}\n\ndef area(w, h):\n    return w * h\n\nprint(area(*[2, 3]))              # 6\nprint(area(**{'w': 2, 'h': 3}))   # 6",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Sorting with sorted, key= and reverse=",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Same job as `Array.prototype.sort`, with a friendlier design:\n\n- `sorted(iterable)` returns a **new** list and accepts any iterable. `list.sort()` sorts in place and returns `None`, so `x = xs.sort()` is a bug.\n- There is no comparator function. You pass `key=`, a function that maps each item to a sort value. It is called once per item.\n- The default compares by value: `[10, 9, 1]` sorts numerically, not as strings.\n- `reverse=True` flips the order. The sort is stable.\n- For multi-field sorting, return a tuple from `key`.",
+     "code": "words = ['banana', 'fig', 'apple']\nprint(sorted(words))                        # ['apple', 'banana', 'fig']\nprint(sorted(words, key=len))               # ['fig', 'apple', 'banana']\nprint(sorted(words, key=len, reverse=True)) # ['banana', 'apple', 'fig']\nprint(sorted([10, 9, 1]))                   # [1, 9, 10]\n\nusers = [{'name': 'Bo', 'age': 30}, {'name': 'Al', 'age': 30}, {'name': 'Cy', 'age': 25}]\nprint(sorted(users, key=lambda u: (u['age'], u['name'])))\n\nwords.sort()   # in place, returns None",
+     "code_language": "python",
+     "minutes": 4
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this snippet print? Explain each line of output in terms of references and copies.",
+     "code": "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nprint(a, c)\nprint(a is b, a == c)",
+     "code_language": "python",
+     "key_points": [
+      "`b = a` makes b a second name for the same list, so `b.append(4)` changes what `a` sees",
+      "`a[:]` makes a shallow copy, so `c` stays `[1, 2, 3]`",
+      "The first line prints `[1, 2, 3, 4] [1, 2, 3]`",
+      "`a is b` is True because it is the same object",
+      "`a == c` is False because the contents differ now, `[1, 2, 3, 4]` vs `[1, 2, 3]`"
+     ],
+     "options": [
+      {
+       "text": "[1, 2, 3, 4] [1, 2, 3] then True False",
+       "correct": true,
+       "feedback": "Correct: b aliases a, c is an independent copy, and the contents of a and c now differ."
+      },
+      {
+       "text": "[1, 2, 3] [1, 2, 3] then False True",
+       "correct": false,
+       "feedback": "Wrong: b is the same list as a, so the append is visible through a."
+      },
+      {
+       "text": "[1, 2, 3, 4] [1, 2, 3, 4] then True True",
+       "correct": false,
+       "feedback": "Wrong: the slice `a[:]` copies the list, so c is not affected by the append."
+      },
+      {
+       "text": "[1, 2, 3, 4] [1, 2, 3] then True True",
+       "correct": false,
+       "feedback": "Wrong: `a == c` compares contents, which differ after the append, so it is False."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This code is meant to build a 3x3 grid of zeros and set only the top-left cell to 1. It prints something unexpected. Where is the bug, and how do you fix it?",
+     "code": "rows, cols = 3, 3\ngrid = [[0] * cols] * rows\ngrid[0][0] = 1\nprint(grid)\n# expected: [[1, 0, 0], [0, 0, 0], [0, 0, 0]]",
+     "code_language": "python",
+     "key_points": [
+      "`[[0] * cols] * rows` repeats a reference to the same inner list `rows` times, it does not create copies",
+      "Setting `grid[0][0]` changes the shared row, so every row shows 1 in the first column: `[[1, 0, 0], [1, 0, 0], [1, 0, 0]]`",
+      "Fix with a comprehension that builds a fresh list per row: `[[0] * cols for _ in range(rows)]`",
+      "`[0] * cols` is fine because ints are immutable"
+     ],
+     "options": [
+      {
+       "text": "`* rows` repeats a reference to one inner list, so all rows are the same object; use `[[0] * cols for _ in range(rows)]`.",
+       "correct": true,
+       "feedback": "Correct: list multiplication copies references, so a comprehension is needed to create separate rows."
+      },
+      {
+       "text": "`grid[0][0] = 1` is invalid because lists inside lists are immutable; use tuples instead.",
+       "correct": false,
+       "feedback": "Wrong: nested lists are mutable, and that mutability is exactly what exposes the bug."
+      },
+      {
+       "text": "`[0] * cols` creates a list of references to the same int, so changing one cell changes all the cells in the row.",
+       "correct": false,
+       "feedback": "Wrong: ints are immutable, so sharing them is harmless; the shared object is the inner row list."
+      },
+      {
+       "text": "The code raises an IndexError because `rows` and `cols` are unpacked from a tuple.",
+       "correct": false,
+       "feedback": "Wrong: the unpacking is valid, and the code runs but gives the wrong grid."
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "Functions, Scope and Iteration Protocols",
+   "cards": [
+    {
+     "title": "def, return values, and implicit None",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`def name(params):` replaces `function`, with an indented block instead of braces. A function with no `return`, or a bare `return`, gives back `None`. That is Python's `undefined`-like result, but `None` is a real value you can test with `is None`.\n\nThere is no multi-value return. `return a, b` builds a **tuple**, which you unpack at the call site. This replaces returning an array or object and destructuring it.\n\nA function must be defined before it is *called*, not before the file is parsed. There is no hoisting of `def`, because it runs as a statement.",
+     "code": "def div_mod(a, b):\n    return a // b, a % b  # a tuple\n\nq, r = div_mod(7, 2)      # unpacking\n\ndef log(msg):\n    print(msg)\n\nprint(log('hi'))  # prints hi, then None",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Parameters: defaults, keywords, *args, **kwargs, / and *",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Defaults and rest parameters work as in JS. The differences:\n\n- **Keyword arguments** are built in. Any parameter can be passed by name, so there is no options-object pattern.\n- `*args` collects extra positional arguments into a **tuple**. `**kwargs` collects extra named arguments into a **dict**.\n- At the call site, `*seq` and `**mapping` spread arguments, like `...` in JS calls.\n- A bare `*` in the signature makes everything after it **keyword-only**. A `/` makes everything before it **positional-only**.\n- Calling with an unknown keyword raises `TypeError`. It is not silently ignored.",
+     "code": "def connect(host, /, port=5432, *, timeout=10, **options):\n    print(host, port, timeout, options)\n\nconnect('db.local')                      # defaults\nconnect('db.local', 5433, timeout=3)\nconnect('db.local', ssl=True)            # lands in options\n# connect(host='x')       -> TypeError (host is positional-only)\n# connect('x', 1, 2)      -> TypeError (timeout is keyword-only)\n\ndef total(*nums):          # nums is a tuple\n    return sum(nums)\n\nvals = [1, 2, 3]\nprint(total(*vals))        # spread, like total(...vals)",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "The mutable default argument pitfall",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "In JS, default expressions are re-evaluated on **every call**. In Python, they are evaluated **once, when `def` runs**. The default object is then shared by every call that omits the argument.\n\nWith immutable defaults (`0`, `'x'`, `None`) this is harmless. With a list, dict or set, mutations accumulate across calls.\n\nThe idiom is to use `None` as a sentinel and create the real object inside the function. Test with `is None`, not truthiness, so an empty list passed by the caller is not replaced.",
+     "code": "def add_tag(tag, tags=[]):      # one list, created at def time\n    tags.append(tag)\n    return tags\n\nprint(add_tag('a'))  # ['a']\nprint(add_tag('b'))  # ['a', 'b']  <- surprise\n\ndef add_tag_ok(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Scope: LEGB, global and nonlocal",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Name lookup walks the scope chain like JS, in the order **L**ocal, **E**nclosing function, **G**lobal (module), **B**uilt-in.\n\nThe differences:\n\n- **Scope is per function (or module), not per block.** `if`, `for` and `while` bodies do not create scopes. A variable assigned in a loop is still visible after it.\n- **There is no declaration keyword.** Assigning to a name anywhere in a function makes it local *for the whole function*. Reading it before the assignment raises `UnboundLocalError`.\n- To rebind an outer name you must say so: `global x` for module level, `nonlocal x` for an enclosing function. Mutating an object, such as `lst.append(1)`, needs neither.",
+     "code": "for i in range(3):\n    pass\nprint(i)  # 2, the loop variable leaks\n\ncount = 0\ndef bump():\n    global count   # without this: UnboundLocalError\n    count += 1\n\nbump()\nprint(count)  # 1",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Closures: same mechanics, different loop behavior",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Inner functions capture variables from the enclosing function, just as in JS. Captured variables are shared by reference, and `nonlocal` lets the inner function rebind them.\n\nThe main difference is **late binding in loops**. JS `let` creates a fresh binding per iteration. A Python loop variable is a single name in the enclosing scope, so every closure sees its final value.\n\nThe usual fix is to bind the current value at definition time through a default argument.",
+     "code": "def make_counter():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n    return inc\n\nc = make_counter()\nc(); print(c())  # 2\n\nfs = [lambda: i for i in range(3)]\nprint([f() for f in fs])      # [2, 2, 2], not [0, 1, 2]\n\nfs = [lambda i=i: i for i in range(3)]\nprint([f() for f in fs])      # [0, 1, 2]",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "First-class functions and lambda",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Functions are objects: you can assign them, pass them and return them, exactly as in JS.\n\n`lambda` is the nearest thing to an arrow function, with one big restriction: its body is a **single expression**. There are no statements, no assignment and no multi-line bodies. The result is returned implicitly. For anything bigger, write a named `def`. Python style prefers that over assigning a lambda to a variable.\n\nLambdas are most common as `key=` arguments. Python code usually reaches for comprehensions rather than `map`/`filter`.",
+     "code": "def apply(fn, x):\n    return fn(x)\n\nprint(apply(lambda n: n * 2, 4))  # 8\n\nusers = [{'name': 'Bo', 'age': 30}, {'name': 'Al', 'age': 25}]\nusers.sort(key=lambda u: u['age'])\n\ndouble = lambda n: n * 2   # legal, but write def double(n) instead",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Iterables vs iterators",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "The protocol is the same idea as JS iterators, with different names:\n\n| JS | Python |\n|---|---|\n| `[Symbol.iterator]()` | `__iter__()` / `iter(obj)` |\n| `.next()` returning `{value, done}` | `__next__()` / `next(it)` |\n| `done: true` | raises `StopIteration` |\n\nAn **iterable** can produce an iterator, for example a list, string, dict, file or range. An **iterator** has `__next__` and returns itself from `__iter__`, so it is also iterable. `for` calls `iter()` once and then `next()` until `StopIteration`.\n\nIterators are **single-use**. Once exhausted they stay empty. Lists, by contrast, give you a fresh iterator every time.",
+     "code": "nums = [10, 20]\nit = iter(nums)\nprint(next(it))      # 10\nprint(next(it))      # 20\n# next(it)           -> StopIteration\nprint(next(it, None))  # None, default instead of raising\n\nfor ch in 'hi':      # works on any iterable\n    print(ch)",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Generators and generator expressions",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Same idea as `function*`: any `def` containing `yield` returns a lazy generator, which is an iterator. There is no `*` marker. `yield from other` corresponds to `yield*`.\n\nThe new part is the **generator expression**: a comprehension in parentheses that evaluates lazily, without building a list. Passing one directly to a function drops the extra parentheses. Use these for large or infinite streams, and remember that they are single-use.",
+     "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))  # [3, 2, 1]\n\nsquares = (x * x for x in range(1_000_000))  # nothing computed yet\nprint(sum(x for x in range(10) if x % 2 == 0))  # 20\nprint(next(squares))  # 0",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Decorators as higher-order functions",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A decorator is a function that takes a function and returns a replacement. It is the same pattern as wrapping a function or a React HOC.\n\n`@deco` above a `def` is just sugar for `f = deco(f)`. This is plain function application, not the TypeScript decorator proposal, and it works on any function.\n\nThe usual shape is a closure whose wrapper accepts `*args, **kwargs` and forwards them. A decorator that takes arguments needs one more level of nesting: a factory that returns the decorator.",
+     "code": "import time\n\ndef timed(fn):\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        print(f'{time.perf_counter() - start:.4f}s')\n        return result\n    return wrapper\n\n@timed            # same as: slow = timed(slow)\ndef slow(n):\n    return sum(range(n))\n\nslow(1_000_000)",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "functools.wraps",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "A bare wrapper **replaces** the original function. Its `__name__`, `__doc__` and signature information are now those of `wrapper`. This breaks debugging, tracebacks, documentation tools and introspection-based frameworks such as pytest fixtures and FastAPI.\n\n`@functools.wraps(fn)` on the wrapper copies the metadata across and sets `__wrapped__` to the original. Put it in every decorator you write.",
+     "code": "from functools import wraps\n\ndef timed(fn):\n    @wraps(fn)                  # keep fn's name and docstring\n    def wrapper(*args, **kwargs):\n        return fn(*args, **kwargs)\n    return wrapper\n\n@timed\ndef greet():\n    'Say hi.'\n\nprint(greet.__name__)  # greet  (would be 'wrapper' without @wraps)\nprint(greet.__doc__)   # Say hi.",
+     "code_language": "python",
+     "minutes": 3
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this code print, and why does the second `print` show what it does?",
+     "code": "gen = (x * 2 for x in range(3))\nprint(list(gen))\nprint(list(gen))\n\ndef f():\n    print('hi')\n\nprint(f())",
+     "code_language": "python",
+     "key_points": [
+      "The first print shows [0, 2, 4] because the generator expression is consumed by list()",
+      "A generator is an iterator and is single-use: once exhausted, it stays empty",
+      "The second print therefore shows []",
+      "f() prints 'hi' and returns implicit None, so the last print shows 'hi' and then None"
+     ],
+     "options": [
+      {
+       "text": "[0, 2, 4], then [0, 2, 4], then 'hi' and None",
+       "correct": false,
+       "feedback": "Generators are single-use, so the second list() gets nothing."
+      },
+      {
+       "text": "[0, 2, 4], then [], then 'hi' followed by None",
+       "correct": true,
+       "feedback": "The generator is exhausted after the first list(), and f() returns implicit None."
+      },
+      {
+       "text": "[0, 2, 4], then StopIteration is raised",
+       "correct": false,
+       "feedback": "list() handles StopIteration internally and just returns an empty list."
+      },
+      {
+       "text": "[0, 2, 4], then [], then only 'hi'",
+       "correct": false,
+       "feedback": "print(f()) also prints the returned value, which is None."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "Calling `c()` crashes with an error. What is the bug, and how do you fix it?",
+     "code": "def make_counter():\n    count = 0\n    def inc():\n        count += 1\n        return count\n    return inc\n\nc = make_counter()\nc()",
+     "code_language": "python",
+     "key_points": [
+      "Assigning with += inside inc makes count a local variable of inc",
+      "Reading it before assignment raises UnboundLocalError",
+      "Fix: declare `nonlocal count` inside inc",
+      "Unlike JS, Python has no declaration keyword, so rebinding an enclosing variable must be declared explicitly"
+     ],
+     "options": [
+      {
+       "text": "`count` is a local name inside `inc` because of `+=`, so the read fails with UnboundLocalError. Add `nonlocal count`.",
+       "correct": true,
+       "feedback": "Assignment makes the name local for the whole function, so rebinding an enclosing variable needs `nonlocal`."
+      },
+      {
+       "text": "Closures cannot read variables from the enclosing function in Python, so `count` must be passed as an argument.",
+       "correct": false,
+       "feedback": "Closures can read enclosing variables. The problem is the rebinding."
+      },
+      {
+       "text": "`count` should be declared with `let count = 0` to be captured.",
+       "correct": false,
+       "feedback": "Python has no `let`. Variables are created by assignment."
+      },
+      {
+       "text": "`make_counter` must return `inc()` rather than `inc`.",
+       "correct": false,
+       "feedback": "Returning `inc` is correct, since a counter factory returns the function itself."
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "Modules, Packages and Tooling",
+   "cards": [
+    {
+     "title": "import forms and module resolution",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Python `import` works like Node's module system, with these differences:\n\n- **No default exports.** Every top-level name in a file is a named export. You import either the module or names from it.\n- **Executed once, then cached** in `sys.modules`, like the `require` cache. Imports are ordinary statements, so they can appear inside functions, though top of file is the convention.\n- **Resolution uses `sys.path`**, not a walk up through `node_modules`. The search order is the script's directory (or the cwd with `-m`), then the stdlib, then `site-packages` of the active environment.\n- **Shadowing pitfall:** a local `json.py` or `random.py` hides the stdlib module of the same name.\n- Avoid `from x import *`. It is the equivalent of dumping every export into scope.",
+     "code": "import json                       # ~ import * as json from 'json'\nimport numpy as np                # alias, like `as`\nfrom pathlib import Path          # ~ import { Path } from ...\nfrom collections import (Counter, defaultdict)\n\nimport sys\nprint(sys.path[:2])               # where Python looks for modules\nprint(json.__file__)              # where it actually found it",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "The `if __name__ == \"__main__\":` entry-point idiom",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Importing a Python file **runs all its top-level code**. There is no ESM rule that keeps a file quiet on import. Python sets the module variable `__name__` to `\"__main__\"` only when the file is run directly (`python file.py` or `python -m pkg.file`). When the file is imported, `__name__` is the module's own name.\n\nThe idiom guards the code that should run only as a program. It is the Python counterpart of CommonJS `require.main === module`.\n\nPut the logic in functions, keep a small `main()`, and guard only the call. Then the file is both importable (for tests) and runnable.",
+     "code": "# report.py\nimport sys\n\ndef build_report(name: str) -> str:\n    return f\"Report for {name}\"\n\ndef main() -> None:\n    print(build_report(sys.argv[1]))\n\nif __name__ == \"__main__\":\n    main()\n\n# python report.py Ada   -> runs main()\n# import report          -> defines functions, prints nothing",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Packages, `__init__.py`, relative vs absolute imports",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "A **package** is a directory of modules, like a folder with an `index.js`. `__init__.py` marks it as a package, and its contents run when the package is imported. It can be empty. Use it to re-export a public API, as you would in `index.ts`.\n\nDifferences from ESM paths:\n\n- Imports use **dotted module names**, not file paths: `from shop.prices import total`.\n- **Absolute imports** start at a top-level package on `sys.path` (preferred).\n- **Relative imports** use dots: `.` is the current package and `..` is the parent. They work **only inside a package**.\n- Running a file inside a package directly (`python shop/cart.py`) breaks relative imports. Run it as a module from the project root instead: `python -m shop.cart`.",
+     "code": "# layout\n# shop/\n#   __init__.py\n#   prices.py\n#   cart.py\n#   core/\n#     __init__.py\n#     tax.py\n\n# shop/cart.py\nfrom shop.prices import total      # absolute\nfrom .prices import total          # relative, same package\nfrom .core.tax import vat          # relative, subpackage\nfrom . import prices               # import sibling module itself",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Virtual environments with `venv`",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "A virtual environment plays the role of a per-project `node_modules`, with one big difference: it is a whole isolated Python **environment** (interpreter link plus its own `site-packages`). You *activate* it, which puts it first on your `PATH`, instead of Node resolving packages by walking up directories.\n\nWithout one, `pip install` writes to the global interpreter. Always create one per project, keep it out of git (`.venv/` in `.gitignore`), and recreate it from your dependency list rather than copying it.\n\nYou can skip activation by calling `.venv/bin/python` directly. This is handy in scripts and CI.",
+     "code": "python -m venv .venv\n\nsource .venv/bin/activate        # macOS/Linux\n.venv\\Scripts\\activate           # Windows\n\nwhich python                     # now points inside .venv\ndeactivate                       # leave the environment\n\n.venv/bin/python -m pip list     # no activation needed",
+     "code_language": "bash",
+     "minutes": 4
+    },
+    {
+     "title": "pip",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "`pip` is the `npm install` of Python, with a few differences:\n\n- Run it as `python -m pip` so it is guaranteed to target the interpreter you mean.\n- The environment is **flat: one version per package.** There is no nested `node_modules` with duplicate versions, so conflicting requirements fail at install time.\n- **Install name \u2260 import name** is common: `pip install beautifulsoup4` gives `import bs4`, and `pip install pillow` gives `import PIL`.\n- `requirements.txt` is the old-style dependency list: one requirement per line.\n- Newer tools such as **uv** are much faster and offer an npm-like workflow (`uv add`, `uv sync`). The concepts are the same.",
+     "code": "python -m pip install requests\npython -m pip install \"httpx>=0.27,<1\"\npython -m pip freeze > requirements.txt      # pin everything installed\npython -m pip install -r requirements.txt    # ~ npm ci\npython -m pip install -e .                   # editable install of your own project (~ npm link)\npython -m pip uninstall requests",
+     "code_language": "bash",
+     "minutes": 4
+    },
+    {
+     "title": "`pyproject.toml` and lockfiles",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "`pyproject.toml` is the counterpart of `package.json`: project metadata, dependencies, and a home for tool configuration (`[tool.ruff]`, `[tool.pytest.ini_options]`). It is TOML, not JSON, so it allows comments and has no trailing-comma problems.\n\n- `[project]` holds name, version, `requires-python` (like `engines`) and `dependencies`.\n- `[build-system]` says how to build the package (like a build step for publishing).\n- **Lockfiles are not built into pip.** `pip freeze` gives a crude pin list. Real lockfiles come from tools: `uv.lock` (uv), `poetry.lock` (Poetry), or `pip-tools`. Commit the lockfile for applications, as you would `package-lock.json`.",
+     "code": "[project]\nname = \"shop\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"httpx>=0.27\", \"pydantic>=2\"]\n\n[project.optional-dependencies]   # ~ devDependencies\ndev = [\"pytest\", \"ruff\"]\n\n[tool.ruff]\nline-length = 100\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]",
+     "code_language": "toml",
+     "minutes": 5
+    },
+    {
+     "title": "Standard library tour: pathlib, json, datetime, collections, itertools, re",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Python's \"batteries included\" stdlib covers a lot that you would install from npm. The six modules you will use daily:\n\n- **`pathlib`**: `Path` objects replace string paths. `/` joins them, and they have `.read_text()`, `.exists()`, `.glob()`.\n- **`json`**: `loads`/`dumps` work on strings, `load`/`dump` work on file objects. JSON objects become dicts.\n- **`datetime`**: use timezone-aware values (`datetime.now(timezone.utc)`). Naive datetimes are a classic bug source. `timedelta` is for arithmetic.\n- **`collections`**: `Counter`, `defaultdict`, `deque`.\n- **`itertools`**: lazy iterator tools such as `chain`, `islice`, `groupby` (input must be sorted by key) and `product`.\n- **`re`**: regexes. Use raw strings `r\"...\"`. `re.search` returns a match or `None`, so check before using `.group()`.",
+     "code": "from pathlib import Path\nimport json, re\nfrom datetime import datetime, timedelta, timezone\nfrom collections import Counter, defaultdict\nfrom itertools import chain, islice\n\nlog = Path(\"logs\") / \"app.log\"\nwords = log.read_text(encoding=\"utf-8\").split()\nprint(Counter(words).most_common(3))        # top 3 words\n\ngroups = defaultdict(list)                    # missing key -> []\ngroups[\"a\"].append(1)\n\nm = re.search(r\"(\\d{4})-(\\d{2})\", \"due 2025-03-14\")\nif m:\n    print(m.group(1), m.group(2))             # 2025 03\n\ndeadline = datetime.now(timezone.utc) + timedelta(days=7)\nprint(json.dumps({\"due\": deadline.isoformat()}, indent=2))\nprint(list(islice(chain([1, 2], [3, 4]), 3))) # [1, 2, 3]",
+     "code_language": "python",
+     "minutes": 8
+    },
+    {
+     "title": "Testing with pytest",
+     "transfer": "similar",
+     "transfer_from": "Jest",
+     "body": "`pytest` is the de facto test runner, and it maps closely to Jest:\n\n- Files named `test_*.py`, functions named `test_*`. No `describe`/`it` required.\n- Use the plain **`assert`** statement. pytest rewrites it to show detailed diffs, so there are no `expect(...).toBe(...)` matchers.\n- `pytest.raises(...)` \u2248 `expect(fn).toThrow()`.\n- `@pytest.mark.parametrize` \u2248 `test.each`.\n- **Fixtures** (`@pytest.fixture`) replace `beforeEach`/`afterEach`. They are injected by naming them as test parameters, and use `yield` for teardown.\n- `monkeypatch` and `tmp_path` are built-in fixtures (mocking and temp dirs). Run with `pytest -k name` to filter, `-x` to stop at first failure.",
+     "code": "# tests/test_prices.py\nimport pytest\nfrom shop.prices import total\n\n@pytest.fixture\ndef items():\n    return [10, 20, 5]\n\ndef test_total(items):\n    assert total(items) == 35\n\n@pytest.mark.parametrize(\"data, expected\", [([], 0), ([1], 1)])\ndef test_small(data, expected):\n    assert total(data) == expected\n\ndef test_rejects_negative():\n    with pytest.raises(ValueError, match=\"negative\"):\n        total([-1])",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "Formatting and linting with Ruff and Black",
+     "transfer": "same",
+     "transfer_from": "JavaScript",
+     "body": "Same split as Prettier and ESLint: **Black** is the opinionated formatter (almost no options), and **Ruff** is a very fast linter (ESLint role) that also has a Black-compatible formatter (`ruff format`), so many projects use Ruff alone. Configure it under `[tool.ruff]` in `pyproject.toml` and run it in CI and pre-commit.",
+     "code": "ruff check .            # lint (~ eslint .)\nruff check . --fix      # auto-fix (~ eslint --fix)\nruff format .           # format (~ prettier --write .)\nblack .                 # alternative formatter",
+     "code_language": "bash",
+     "minutes": 2
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "This file is saved as `greet.py`. What is printed when you run `python greet.py`, and what is printed when another file does `import greet`? Explain why.",
+     "code": "# greet.py\nprint(\"loading\")\n\ndef hello():\n    return \"hi\"\n\nif __name__ == \"__main__\":\n    print(hello())",
+     "code_language": "python",
+     "key_points": [
+      "Top-level code runs on import, so `loading` is printed in both cases",
+      "Running `python greet.py` sets `__name__` to `\"__main__\"`, so it also prints `hi`",
+      "On import, `__name__` is `\"greet\"`, so the guarded block is skipped and only `loading` is printed",
+      "The guard separates importable definitions from program entry-point code"
+     ],
+     "options": [
+      {
+       "text": "Running it prints `loading` then `hi`; importing it prints only `loading`.",
+       "correct": true,
+       "feedback": "Correct: the top-level print runs both times, but the guarded block runs only when the file is the entry point."
+      },
+      {
+       "text": "Both running and importing print `loading` and `hi`.",
+       "correct": false,
+       "feedback": "The `__main__` guard is false on import, so `hi` is not printed there."
+      },
+      {
+       "text": "Running it prints only `hi`; importing it prints nothing.",
+       "correct": false,
+       "feedback": "Top-level statements such as `print(\"loading\")` always execute, including on import."
+      },
+      {
+       "text": "Importing it raises an error because the file has a `__main__` check.",
+       "correct": false,
+       "feedback": "The guard is a normal `if` statement and never causes an import error."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "Inside the package `shop/` (which has an `__init__.py` and `prices.py`), this file is run with `python shop/cart.py` and crashes with an ImportError. Where is the bug, and how do you run it correctly?",
+     "code": "# shop/cart.py\nfrom .prices import total\n\ndef checkout(items):\n    return total(items)\n\nif __name__ == \"__main__\":\n    print(checkout([1, 2]))\n\n# shell, from the project root:\n# python shop/cart.py",
+     "code_language": "python",
+     "key_points": [
+      "The relative import `from .prices import total` only works when the file is loaded as part of a package",
+      "`python shop/cart.py` runs it as a top-level script with no parent package, giving `attempted relative import with no known parent package`",
+      "Fix: run it as a module from the project root with `python -m shop.cart`",
+      "Alternatively use an absolute import `from shop.prices import total` with the project root on `sys.path`"
+     ],
+     "options": [
+      {
+       "text": "The relative import fails because the file was run as a script; use `python -m shop.cart` from the project root.",
+       "correct": true,
+       "feedback": "Correct: `-m` loads it as part of the `shop` package, so the relative import has a parent."
+      },
+      {
+       "text": "`total` must be wrapped in `export`, otherwise it cannot be imported.",
+       "correct": false,
+       "feedback": "Python has no `export`; all top-level names are importable."
+      },
+      {
+       "text": "`__init__.py` must contain `import cart`, or the package is empty.",
+       "correct": false,
+       "feedback": "An empty `__init__.py` is enough to make a package."
+      },
+      {
+       "text": "The `if __name__ == \"__main__\":` guard prevents the import from working.",
+       "correct": false,
+       "feedback": "The guard only controls the print at the bottom and does not affect the import line."
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "title": "Classes and the Python Data Model",
+   "cards": [
+    {
+     "title": "Classes: __init__, self, and attributes",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Python classes look like JS classes. `__init__` is the `constructor`. The differences:\n\n- **`self` is an explicit first parameter** of every method. It is not an implicit `this`.\n- **No `new`.** You call the class like a function: `Counter()`.\n- **No field declarations.** Instance attributes exist once you assign them, usually in `__init__`.\n- **Bound methods keep their instance.** `f = c.bump` still works later, so there is no lost-`this` bug.\n- **Class attributes** live in the class body and are shared. Reading `self.step` falls back to the class if the instance has none. Assigning `self.step = 5` creates an instance attribute that shadows the class one.",
+     "code": "class Counter:\n    step = 1                  # class attribute, shared\n\n    def __init__(self, start=0):\n        self.value = start    # instance attribute\n\n    def bump(self):\n        self.value += self.step\n        return self\n\nc = Counter()\nf = c.bump                    # bound: self travels with it\nf()\nprint(c.value)                # 1",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "No private keywords: underscores and name mangling",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Python has no `private` or `#field` enforcement. It relies on convention:\n\n- `_name`: \"internal, don't touch\". Nothing stops you, much like TS `private`, which is compile-time only.\n- `__name` (two leading underscores, no trailing): **name mangling**. Python renames it to `_ClassName__name`. This avoids accidental clashes in subclasses. It is not real privacy.\n- `__name__` (dunder on both sides) is reserved for Python's own protocols.\n\nUnlike JS `#private`, nothing is truly inaccessible at runtime.",
+     "code": "class Vault:\n    def __init__(self):\n        self._cache = {}      # convention: internal\n        self.__secret = 42    # mangled\n\nv = Vault()\nprint(v._Vault__secret)       # 42\nprint(hasattr(v, \"__secret\")) # False",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Dunder methods: the data model",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Dunder (\"double underscore\") methods are Python's version of protocol hooks like `toString`, `Symbol.iterator` and `valueOf`. Built-in syntax and functions call them for you:\n\n| You write | Python calls |\n|---|---|\n| `repr(x)`, REPL display | `__repr__` (for developers, unambiguous) |\n| `str(x)`, `print(x)` | `__str__` (falls back to `__repr__`) |\n| `a == b` | `__eq__` (default is identity, not value) |\n| `len(x)` | `__len__` |\n| `for i in x` | `__iter__` |\n| `x[i]` | `__getitem__` |\n\nDefining `__eq__` without `__hash__` makes instances unhashable, so they can't be dict keys or set members. If `__iter__` is missing but `__getitem__` exists, Python still iterates using indexes 0, 1, 2...",
+     "code": "class Deck:\n    def __init__(self, cards):\n        self._cards = list(cards)\n\n    def __repr__(self):\n        return f\"Deck({self._cards!r})\"\n\n    def __len__(self):\n        return len(self._cards)\n\n    def __getitem__(self, i):\n        return self._cards[i]\n\n    def __eq__(self, other):\n        return isinstance(other, Deck) and self._cards == other._cards\n\nd = Deck([\"A\", \"K\"])\nprint(len(d), d[0], list(d))  # 2 A ['A', 'K']\nprint(d == Deck([\"A\", \"K\"]))  # True",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "@property",
+     "transfer": "same",
+     "transfer_from": "JavaScript",
+     "body": "`@property` works like a JS `get`/`set` accessor. Callers use plain attribute syntax. Add `@name.setter` for writes. Without a setter, the attribute is read-only and assignment raises `AttributeError`.",
+     "code": "class Circle:\n    def __init__(self, r):\n        self._r = r\n\n    @property\n    def area(self):\n        return 3.14159 * self._r ** 2\n\n    @property\n    def r(self):\n        return self._r\n\n    @r.setter\n    def r(self, value):\n        if value < 0:\n            raise ValueError(\"r must be >= 0\")\n        self._r = value\n\nc = Circle(2)\nc.r = 3\nprint(c.area)",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "@classmethod and @staticmethod",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "JS has one `static` keyword. Python has two decorators:\n\n- `@classmethod` receives the class as explicit first argument `cls`. It is the usual way to write alternative constructors, and it works correctly with subclasses.\n- `@staticmethod` receives nothing extra. It is just a function namespaced in the class.\n\nBoth can be called on the class or an instance.",
+     "code": "class User:\n    def __init__(self, name, age):\n        self.name, self.age = name, age\n\n    @classmethod\n    def from_dict(cls, d):\n        return cls(d[\"name\"], d[\"age\"])   # cls, so subclasses work\n\n    @staticmethod\n    def is_adult(age):\n        return age >= 18\n\nu = User.from_dict({\"name\": \"Ada\", \"age\": 36})\nprint(User.is_adult(u.age))  # True",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Inheritance, super(), MRO and duck typing",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`class Dog(Animal)` is `class Dog extends Animal`. `super().__init__(...)` replaces `super(...)`. It is **not automatic**: if you override `__init__` and skip it, the parent's setup never runs. There is no `super` call requirement before using `self`, unlike JS constructors.\n\nDifferences:\n\n- **Multiple inheritance** is allowed. Python linearizes the parents into the **method resolution order (MRO)**, using the C3 algorithm. `super()` follows the MRO, not just \"the parent\". Inspect it with `Dog.__mro__`.\n- **Duck typing** is the norm: if an object has the method, it works. Python rarely checks `isinstance`. It is like TS structural typing, but with no compile-time check.",
+     "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def __init__(self, name, tricks):\n        super().__init__(name)\n        self.tricks = tricks\n    def speak(self):\n        return \"Woof\"\n\nclass Robot:                  # unrelated class\n    def speak(self):\n        return \"Beep\"\n\nfor thing in [Dog(\"Rex\", []), Robot()]:\n    print(thing.speak())      # duck typing\nprint(Dog.__mro__)            # Dog, Animal, object",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Dataclasses",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Plain classes need repetitive boilerplate: `__init__`, `__repr__` and `__eq__`. The `@dataclass` decorator generates them from annotated fields. You can think of it as a class-shaped version of a TS interface that also has behavior.\n\nUseful options:\n\n- `frozen=True` makes instances immutable (and hashable).\n- `field(default_factory=list)` gives a fresh mutable default per instance. A bare `= []` default is rejected, which avoids the mutable-default pitfall.\n- `order=True` generates comparisons.\n- `slots=True` saves memory.\n\nThe annotations here are what declare the fields. Dataclasses do not enforce types at runtime.",
+     "code": "from dataclasses import dataclass, field\n\n@dataclass(frozen=True)\nclass Point:\n    x: float\n    y: float = 0.0\n\n@dataclass\nclass Team:\n    name: str\n    members: list[str] = field(default_factory=list)\n\np = Point(1.5)\nprint(p)                         # Point(x=1.5, y=0.0)\nprint(p == Point(1.5, 0.0))      # True\nt = Team(\"core\")\nt.members.append(\"Ada\")",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Exceptions: try/except/else/finally",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "The same idea as JS `try/catch/finally` with different spelling and extras:\n\n- `except`, not `catch`, and `raise`, not `throw`.\n- **Catch by type**, with multiple `except` clauses. JS has one catch block and you check types inside it. List specific types first. Avoid a bare `except:`.\n- **`else`** runs only if no exception occurred. Keep the `try` body small by putting follow-up code there.\n- **`finally`** always runs, as in JS.\n- **Custom exceptions** subclass `Exception`, like `extends Error`.\n- `raise NewError(...) from err` chains the cause, like JS `{ cause }`. A bare `raise` re-raises.\n- Python can raise anything deriving from `BaseException`. Never throw non-exceptions.\n- Python code uses exceptions for control flow more than JS does, for example `KeyError` and `StopIteration`.",
+     "code": "class ConfigError(Exception):\n    pass\n\ndef load(raw):\n    try:\n        port = int(raw[\"port\"])\n    except KeyError as e:\n        raise ConfigError(\"port missing\") from e\n    except (TypeError, ValueError):\n        raise ConfigError(\"port invalid\")\n    else:\n        return port           # only when no error\n    finally:\n        print(\"load attempted\")\n\nprint(load({\"port\": \"80\"}))",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Context managers and the with statement",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "`with` guarantees setup and teardown around a block, even if an exception occurs. You know `try/finally`. A context manager packages that pattern as a reusable object. JS has no direct equivalent (the TC39 `using` proposal is the closest).\n\nTwo ways to write one:\n\n1. **A class** with `__enter__` and `__exit__`. `__exit__` gets the exception info. Returning `True` swallows the exception.\n2. **`@contextlib.contextmanager`** on a generator with a single `yield`. Code before the `yield` is setup, code after is teardown. Wrap the `yield` in `try/finally` so teardown runs on errors.\n\nThe value after `as` is whatever `__enter__` returns or the generator yields.",
+     "code": "from contextlib import contextmanager\nimport time\n\n@contextmanager\ndef timer(label):\n    start = time.perf_counter()\n    try:\n        yield                 # block runs here\n    finally:\n        print(f\"{label}: {time.perf_counter() - start:.3f}s\")\n\nwith timer(\"sum\"):\n    total = sum(range(1_000_000))\n\n# files are context managers too:\nwith open(\"out.txt\", \"w\") as f:\n    f.write(\"closed automatically\")",
+     "code_language": "python",
+     "minutes": 5
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this snippet print, and why? Explain what is shared between the two instances.",
+     "code": "class Bag:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\na = Bag()\nb = Bag()\na.add(1)\nprint(b.items)",
+     "code_language": "python",
+     "key_points": [
+      "Prints [1]",
+      "`items` is a class attribute, so one list is shared by all instances",
+      "`self.items.append` mutates that shared list; it does not assign a new instance attribute",
+      "Fix: create `self.items = []` in `__init__`"
+     ],
+     "options": [
+      {
+       "text": "It prints [1], because `items` is a class attribute and both instances share the same list.",
+       "correct": true,
+       "feedback": "Correct: `append` mutates the shared class-level list, and `b.items` finds the same object."
+      },
+      {
+       "text": "It prints [], because each instance gets its own copy of `items` when it is created.",
+       "correct": false,
+       "feedback": "Class attributes are not copied per instance; only assignment on `self` creates an instance attribute."
+      },
+      {
+       "text": "It raises AttributeError, because `items` was never defined in `__init__`.",
+       "correct": false,
+       "feedback": "Attribute lookup falls back to the class, so `self.items` is found."
+      },
+      {
+       "text": "It prints [1] only for `a`; `b.items` is None.",
+       "correct": false,
+       "feedback": "`b.items` resolves to the same shared list, not None."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This code crashes on the last line. Where is the bug, and how would you fix it?",
+     "code": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    @property\n    def balance(self):\n        return self._balance\n\nacct = Account(10)\nacct.balance += 5",
+     "code_language": "python",
+     "key_points": [
+      "`balance` is a read-only property because it has no setter",
+      "`acct.balance += 5` reads then assigns, and the assignment raises AttributeError",
+      "Fix: add a `@balance.setter`, or add a method like `deposit` that updates `self._balance`"
+     ],
+     "options": [
+      {
+       "text": "The property has no setter, so assigning `acct.balance` raises AttributeError; add a `@balance.setter` or a `deposit` method.",
+       "correct": true,
+       "feedback": "Correct: `+=` ends with an assignment to a read-only property."
+      },
+      {
+       "text": "`_balance` is private, so `__init__` cannot assign to it from outside the class.",
+       "correct": false,
+       "feedback": "A single underscore is only a convention and does not block access."
+      },
+      {
+       "text": "`@property` methods must take `self` and a value argument.",
+       "correct": false,
+       "feedback": "A getter takes only `self`; the value argument belongs to a setter."
+      },
+      {
+       "text": "`__init__` must call `super().__init__()` before assigning attributes.",
+       "correct": false,
+       "feedback": "The class inherits from `object`, so no explicit parent call is needed, and it is not the cause of the crash."
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "title": "Type Hints and Static Checking",
+   "cards": [
+    {
+     "title": "Hints are not enforced at runtime; mypy and pyright are your tsc",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Same split as TS: you annotate, a separate tool checks, and the checker has no effect on how the program runs. There is no compile step, so a type error never stops `python app.py`.\n\nDifferences from TS:\n- **Annotations are not erased.** Python stores them as metadata (`__annotations__`). Libraries like Pydantic and FastAPI read them at runtime. That is why Python hints can drive validation and TS types cannot.\n- **The checker is a separate install.** Use `mypy app.py` or `pyright app.py`. Pyright is also what powers Pylance in VS Code. Neither is built into `python`.\n- **Strictness is configured per tool.** In `pyproject.toml` or `pyrightconfig.json`, not `tsconfig.json`.",
+     "code": "def double(x: int) -> int:\n    return x * 2\n\nprint(double('ab'))          # runs fine: abab\nprint(double.__annotations__)  # {'x': <class 'int'>, 'return': <class 'int'>}\n# mypy / pyright: Argument 1 to 'double' has incompatible type 'str'; expected 'int'",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Basic annotations and their TS equivalents",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Syntax is `name: type` and `-> type`. Built-in generics are lowercase and subscripted (`list[int]`, Python 3.9+), and unions use `|` (3.10+).\n\n| Python | TypeScript |\n|---|---|\n| `int`, `float` | `number` (Python keeps them distinct; `float` accepts an `int`) |\n| `str`, `bool` | `string`, `boolean` |\n| `list[int]` | `number[]` |\n| `dict[str, int]` | `Record<string, number>` |\n| `tuple[int, str]` | `[number, string]` |\n| `X \\| None` | `X \\| null` |\n| `Union[A, B]` | `A \\| B` (older spelling) |\n| `Literal['r', 'w']` | `'r' \\| 'w'` |\n| `Any` | `any` |\n| `object` | `unknown` |\n\nWatch out: `Optional[X]` just means `X | None`. It does **not** make a parameter optional; you still need a default value. There is no `undefined`, only `None`.",
+     "code": "from typing import Any, Literal\n\ndef connect(\n    host: str,\n    ports: list[int],\n    limits: dict[str, int],\n    user: str | None = None,\n    mode: Literal['r', 'w'] = 'r',\n    extra: Any = None,\n) -> None: ...",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Shapes for data: TypedDict, NamedTuple, dataclasses",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Three ways to describe a record, each with different runtime behavior:\n\n- **`TypedDict`** is closest to a TS `interface` or object type. At runtime it is just a plain `dict`, with no validation and no attribute access (`u['name']`, not `u.name`). Good for JSON-shaped data.\n- **`NamedTuple`** is **new** for you: an immutable tuple with named fields. It unpacks like a tuple and is read-only.\n- **`@dataclass`** (from module 5) gives a real class with `__init__` and `__eq__`, and attribute access. The annotations define fields, but types are still not checked at runtime.\n\nRule of thumb: `TypedDict` for data that stays a dict (JSON in and out), `dataclass` for domain objects, `NamedTuple` for small immutable values.",
+     "code": "from typing import TypedDict, NamedTuple\nfrom dataclasses import dataclass\n\nclass UserDict(TypedDict):\n    id: int\n    name: str\n\nclass Point(NamedTuple):\n    x: float\n    y: float\n\n@dataclass\nclass User:\n    id: int\n    name: str\n\nu: UserDict = {'id': 1, 'name': 'Ada'}  # plain dict at runtime\nx, y = Point(1.0, 2.0)                  # unpacks like a tuple\nprint(User(1, 'Ada').name)",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Generics: TypeVar, PEP 695 syntax and Callable",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Same idea as `<T>` in TS. Python 3.12+ (PEP 695) has the familiar-looking syntax, with brackets after the name. Before that you declared a `TypeVar` at module level, and you will see that in older code.\n\nDifferences:\n- Constraints use a colon, like `extends`: `[T: float]`.\n- Function types are written `Callable[[ArgTypes], Return]`, not `(x: A) => R`.\n- Generics are erased at runtime too; `Box[int](1)` is just `Box(1)`.",
+     "code": "from typing import Callable, TypeVar\n\ndef first[T](items: list[T]) -> T:        # 3.12+\n    return items[0]\n\ndef apply[T, R](f: Callable[[T], R], x: T) -> R:\n    return f(x)\n\nclass Box[T]:\n    def __init__(self, value: T) -> None:\n        self.value = value\n\ndef biggest[N: float](a: N, b: N) -> N:   # bound, like extends\n    return a if a > b else b\n\nU = TypeVar('U')                          # pre-3.12 spelling\ndef first_old(items: list[U]) -> U:\n    return items[0]",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Protocol: structural typing",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "A `Protocol` works like a TS `interface`: any object with the right methods and attributes matches, with no `implements` needed. This is duck typing made checkable.\n\nDifferences:\n- You declare it as a class that inherits from `Protocol`, with method bodies as `...`.\n- Protocols are erased, so `isinstance` fails unless you add `@runtime_checkable`, and even then it only checks that the members exist, not their signatures.\n- Normal base classes and ABCs stay **nominal**. Only `Protocol` is structural.",
+     "code": "from typing import Protocol\n\nclass SupportsClose(Protocol):\n    def close(self) -> None: ...\n\nclass Conn:                 # no inheritance from SupportsClose\n    def close(self) -> None:\n        print('closed')\n\ndef shutdown(r: SupportsClose) -> None:\n    r.close()\n\nshutdown(Conn())            # OK: Conn matches structurally\nshutdown(42)                # checker error: int has no close()",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Gradual typing: adopting hints in an untyped codebase",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "This is the same story as moving a JS codebase to TS with `allowJs` and then turning on `strict`. Differences:\n\n- **mypy skips the bodies of unannotated functions by default.** Without `check_untyped_defs`, errors inside them are invisible. Pyright checks them and infers types.\n- Unannotated parameters are implicitly `Any`, like implicit `any` with `noImplicitAny` off.\n- Typically you add hints to public function signatures first, then widen the strict flags **per module**.\n- `# type: ignore[code]` is the counterpart of `@ts-ignore`; prefer the narrow, coded form.\n- Third-party packages without hints need stub packages (e.g. `types-requests`, like `@types/*`) or a `py.typed` marker.",
+     "code": "[tool.mypy]\npython_version = '3.12'\ncheck_untyped_defs = true       # look inside untyped functions too\n\n[[tool.mypy.overrides]]\nmodule = 'billing.*'            # strict only where you have finished\ndisallow_untyped_defs = true\ndisallow_any_generics = true",
+     "code_language": "toml",
+     "minutes": 4
+    },
+    {
+     "title": "Runtime validation with Pydantic (Python's Zod)",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "Hints are not enforced, so untrusted data (JSON, env vars, request bodies) needs a runtime validator. Pydantic plays Zod's role.\n\nMapping:\n- Zod `z.object({...})` and `z.infer` become one thing: a `BaseModel` class. The class **is** the schema and the static type, so there is no separate inference step.\n- `schema.parse(x)` is `Model.model_validate(x)`, or `model_validate_json(str)` for raw JSON.\n- `safeParse` is `try/except ValidationError`.\n- Nested models, lists and `X | None` work from plain annotations.\n\nDifference: Pydantic is **lax by default** and coerces, so `'7'` becomes `7` for an `int` field. Use `strict=True` on a field or model when you do not want that. FastAPI (module 7) uses the same models for request bodies.",
+     "code": "from pydantic import BaseModel, ValidationError\n\nclass User(BaseModel):\n    id: int\n    name: str\n    email: str | None = None\n\nu = User.model_validate({'id': '7', 'name': 'Ada'})\nprint(u.id, type(u.id))      # 7 <class 'int'>  (coerced)\n\ntry:\n    User.model_validate({'id': 'x', 'name': 'Ada'})\nexcept ValidationError as e:\n    print(e.error_count(), 'error')   # 1 error",
+     "code_language": "python",
+     "minutes": 5
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this program do when run with plain `python`, and what would mypy or pyright report? Explain why the two answers differ.",
+     "code": "def double(x: int) -> int:\n    return x * 2\n\nprint(double('ab'))",
+     "code_language": "python",
+     "key_points": [
+      "At runtime it prints 'abab', because hints are not enforced and str * int repeats the string",
+      "No error is raised; the interpreter ignores the annotation when calling",
+      "mypy/pyright report an incompatible argument type: str passed where int is expected",
+      "The checker is a separate tool run before or beside execution, like tsc, but Python has no compile step that blocks running"
+     ],
+     "options": [
+      {
+       "text": "It prints 'abab'; mypy and pyright flag the call because 'ab' is a str, not an int.",
+       "correct": true,
+       "feedback": "Python ignores annotations when running, and str * 2 repeats the string, while the static checkers report the type mismatch."
+      },
+      {
+       "text": "It raises TypeError at the call because x is annotated as int.",
+       "correct": false,
+       "feedback": "Annotations are not enforced at runtime, so no TypeError is raised."
+      },
+      {
+       "text": "It prints 'abab', and mypy and pyright also report nothing, since str supports multiplication.",
+       "correct": false,
+       "feedback": "The checkers compare the argument against the declared int type, so they do report an error."
+      },
+      {
+       "text": "It fails to start with a SyntaxError, like a TS compile error.",
+       "correct": false,
+       "feedback": "The syntax is valid, and Python has no type-checking compile step."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "The author expects `load` to guarantee a valid `User`, and the checker reports no errors. Yet this crashes at runtime with a KeyError. Where is the bug and how would you fix it?",
+     "code": "import json\nfrom typing import TypedDict\n\nclass User(TypedDict):\n    id: int\n    name: str\n\ndef load(raw: str) -> User:\n    return json.loads(raw)\n\nuser = load('{\"id\": \"7\"}')\nprint(user['name'].upper())",
+     "code_language": "python",
+     "key_points": [
+      "json.loads returns Any, so the checker accepts it as a User without verifying anything",
+      "TypedDict is only a static shape; at runtime it is a plain dict with no validation",
+      "The input has a string id and no name, so user['name'] raises KeyError",
+      "Fix: validate at the boundary, e.g. a Pydantic BaseModel with model_validate_json, like parsing with Zod"
+     ],
+     "options": [
+      {
+       "text": "`load` trusts `json.loads` (which returns Any); TypedDict does no runtime validation, so bad JSON slips through. Validate with Pydantic's `model_validate_json`.",
+       "correct": true,
+       "feedback": "Any is compatible with every type, and TypedDict is not checked at runtime, so validation must happen explicitly at the boundary."
+      },
+      {
+       "text": "TypedDict does not allow an `int` field, so the class definition is invalid.",
+       "correct": false,
+       "feedback": "TypedDict fields can have any type, including int."
+      },
+      {
+       "text": "The return annotation should be `-> dict`, which would make Python enforce the keys.",
+       "correct": false,
+       "feedback": "Python does not enforce annotations of any kind, so changing it would not validate anything."
+      },
+      {
+       "text": "`user['name']` should be `user.name` because TypedDict supports attribute access.",
+       "correct": false,
+       "feedback": "TypedDict instances are plain dicts and use key access, not attributes."
+      }
+     ]
+    }
+   ]
+  },
+  "6": {
+   "title": "Files, Databases and HTTP",
+   "cards": [
+    {
+     "title": "File I/O with pathlib and open",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "`pathlib.Path` plays the role of `path` + `fs` in one object. `/` joins segments, and `read_text()` / `write_text()` replace `fs.readFileSync` / `writeFileSync`. For streaming, `open()` returns a file object; use it in a `with` block so it closes automatically (the `with` statement is covered in module 5). Iterating a file yields lines lazily, like a readline stream. Modes: `'r'` read (default), `'w'` truncate and write, `'a'` append, `'x'` create-only.",
+     "code": "from pathlib import Path\n\np = Path('data') / 'notes.txt'\np.parent.mkdir(exist_ok=True)\np.write_text('hello\\n', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))\n\nwith open(p, 'a', encoding='utf-8') as f:\n    f.write('more\\n')\n\nwith p.open(encoding='utf-8') as f:\n    for line in f:          # lazy, one line at a time\n        print(line.rstrip())\n\nprint(p.exists(), p.suffix, p.name, [x.name for x in p.parent.glob('*.txt')])",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Text vs binary and encodings",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is `string` vs `Buffer` in Node. Python has two distinct types: `str` (Unicode text) and `bytes`. They never convert implicitly: mixing them raises `TypeError`. Convert with `.encode()` and `.decode()`. Open with `'rb'` / `'wb'` for bytes. The main difference from Node: `fs.readFile` without an encoding gives a Buffer, but Python's text mode uses a **locale-dependent default encoding on many setups** (notably older Windows), so always pass `encoding='utf-8'`. Text mode also translates newlines; binary mode does not.",
+     "code": "from pathlib import Path\n\ntext = 'caf\u00e9'\ndata = text.encode('utf-8')      # b'caf\\xc3\\xa9'\nprint(len(text), len(data))      # 4 5\nprint(data.decode('utf-8'))      # caf\u00e9\n\nraw = Path('logo.png').read_bytes()   # bytes\nwith open('logo.png', 'rb') as f:\n    header = f.read(8)                # first 8 bytes\n\n# 'b' + str is an error:\n# data + 'x'  -> TypeError",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Working with JSON and CSV",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`json.loads` / `json.dumps` \u2248 `JSON.parse` / `JSON.stringify` (the `s` means *string*). `json.load` / `json.dump` work on file objects. Differences: JSON objects become `dict`, `null` becomes `None`, `true` becomes `True`. `dumps` raises `TypeError` on things like `datetime`; pass `default=str` or your own function. Use `indent=2` and `sort_keys=True` for pretty output. **CSV is new:** the `csv` module handles quoting for you. `DictReader` yields one dict per row, and every value is a **string**, so convert yourself. Open CSV files with `newline=''`.",
+     "code": "import json, csv\n\ncfg = json.loads('{\"a\": 1, \"tags\": [\"x\"], \"ok\": true, \"n\": null}')\nprint(cfg)   # {'a': 1, 'tags': ['x'], 'ok': True, 'n': None}\nprint(json.dumps(cfg, indent=2, sort_keys=True))\n\nwith open('cfg.json', 'w', encoding='utf-8') as f:\n    json.dump(cfg, f)\n\nwith open('users.csv', newline='', encoding='utf-8') as f:\n    for row in csv.DictReader(f):\n        print(row['name'], int(row['age']))   # values are str\n\nwith open('out.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f)\n    w.writerow(['name', 'age'])\n    w.writerow(['Ada', 36])",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Databases with sqlite3 and the DB-API",
+     "transfer": "similar",
+     "transfer_from": "SQL",
+     "body": "Your SQL carries over unchanged; what's new is the driver API. `sqlite3` ships with Python and follows the **DB-API** (PEP 249), so other drivers (psycopg, etc.) look much the same: `connect()` gives a connection, `execute()` runs SQL through a cursor, and `fetchone()` / `fetchall()` / iteration reads rows.\n\n- **Parameterized queries:** put `?` placeholders in the SQL and pass a tuple. sqlite3 uses `?`; psycopg uses `%s`. **Never build SQL with f-strings.**\n- **Transactions:** inserts/updates/deletes open a transaction implicitly, and you must commit. `with conn:` commits on success and rolls back on exception, but it does **not close** the connection.\n- `conn.row_factory = sqlite3.Row` allows `row['name']` access.\n- `executemany` runs one statement for many parameter tuples.",
+     "code": "import sqlite3\n\nconn = sqlite3.connect('app.db')\nconn.row_factory = sqlite3.Row\n\nwith conn:  # commit on success, rollback on exception\n    conn.execute('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)')\n    conn.execute('INSERT INTO users (name) VALUES (?)', ('Ada',))\n    conn.executemany('INSERT INTO users (name) VALUES (?)', [('Linus',), ('Grace',)])\n\ncur = conn.execute('SELECT id, name FROM users WHERE name = ?', ('Ada',))\nfor row in cur:\n    print(row['id'], row['name'])\n\nprint(conn.execute('SELECT COUNT(*) FROM users').fetchone()[0])\nconn.close()",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "ORMs briefly: SQLAlchemy",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "SQLAlchemy is the dominant Python ORM, comparable to TypeORM, Sequelize or Prisma in Node. It has two layers: **Core** (a SQL expression builder, like Knex) and the **ORM** (mapped classes, like TypeORM). Differences from what you know:\n\n- Models are plain Python classes with type annotations (`Mapped[int]`), not a separate schema file like Prisma's.\n- A `Session` is a unit of work: it tracks changes and flushes them on `commit()`. Use it in a `with` block.\n- Queries are built with `select(...)` and executed via the session, e.g. `session.scalars(...)`.\n- Migrations are handled by **Alembic** (like Knex/Prisma Migrate).\n\nInstall with `pip install sqlalchemy`. For small scripts, plain `sqlite3` is often enough.",
+     "code": "from sqlalchemy import create_engine, select\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session\n\nclass Base(DeclarativeBase):\n    pass\n\nclass User(Base):\n    __tablename__ = 'users'\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str]\n\nengine = create_engine('sqlite:///app.db')\nBase.metadata.create_all(engine)\n\nwith Session(engine) as s:\n    s.add(User(name='Ada'))\n    s.commit()\n    ada = s.scalars(select(User).where(User.name == 'Ada')).first()\n    print(ada.id, ada.name)",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "HTTP clients: requests and httpx",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`requests` is the classic client; `httpx` has nearly the same API plus async support (used in module 8). Both are installed with pip. Differences from `fetch`:\n\n- Calls are **synchronous** by default: no `await`, no promise, and `r.json()` is a plain call.\n- Like `fetch`, 4xx/5xx do not raise by themselves; call `r.raise_for_status()`.\n- Pass `params=` for the query string and `json=` to send a JSON body (it sets the header too).\n- `requests` has **no default timeout**, so always set one. `httpx` defaults to 5 seconds.\n- Use a `Client` for connection reuse, `base_url` and shared headers.",
+     "code": "import httpx\n\nr = httpx.get('https://api.example.com/users', params={'limit': 5}, timeout=10)\nr.raise_for_status()\nusers = r.json()\nprint(r.status_code, len(users))\n\nwith httpx.Client(base_url='https://api.example.com',\n                  headers={'Authorization': 'Bearer TOKEN'},\n                  timeout=10) as c:\n    resp = c.post('/users', json={'name': 'Ada'})\n    resp.raise_for_status()\n    print(resp.json())",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "A minimal web API with FastAPI",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "FastAPI plays the role of Express, with a very different feel. Routes are decorated functions, as in Express, but there are no `req`/`res` objects:\n\n- **Path and query params come from the function signature**, and their type hints drive parsing and validation (a bad `user_id` gets an automatic 422).\n- **A Pydantic model parameter is the JSON body**, validated like Zod would do it.\n- You **return** data and FastAPI serializes it; raise `HTTPException` for errors.\n- OpenAPI docs are generated free at `/docs`.\n\nInstall `pip install \"fastapi[standard]\"`, then run `fastapi dev main.py` (or `uvicorn main:app --reload`). Uvicorn is the server process, roughly Node's `http.listen`.",
+     "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass UserIn(BaseModel):\n    name: str\n    age: int = 0\n\nUSERS: dict[int, UserIn] = {}\n\n@app.post('/users/{user_id}', status_code=201)\ndef create_user(user_id: int, user: UserIn):   # body validated\n    USERS[user_id] = user\n    return user\n\n@app.get('/users/{user_id}')\ndef get_user(user_id: int, verbose: bool = False):  # verbose = ?verbose=true\n    if user_id not in USERS:\n        raise HTTPException(status_code=404, detail='not found')\n    return USERS[user_id]",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "Environment variables and configuration",
+     "transfer": "same",
+     "transfer_from": "Node.js",
+     "body": "`os.environ` works like `process.env`, except it is a dict-like object where a missing key raises `KeyError` with `[]`, so use `.get(name, default)` for optional values (all values are strings). `.env` files work via `python-dotenv`'s `load_dotenv()`, like `dotenv`.",
+     "code": "import os\n\nport = int(os.environ.get('PORT', '8000'))   # optional, with default\ndb_url = os.environ['DATABASE_URL']          # required: KeyError if missing\n\n# pip install python-dotenv\n# from dotenv import load_dotenv; load_dotenv()",
+     "code_language": "python",
+     "minutes": 2
+    },
+    {
+     "title": "Logging with the logging module",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Instead of `console.log`, Python's standard `logging` module gives levels, formatting and destinations. The key ideas:\n\n- **Loggers are named and hierarchical.** Each module does `log = logging.getLogger(__name__)`.\n- **Configure once, at the entry point** (`basicConfig` or `dictConfig`). Libraries should only create loggers, never configure them.\n- **Levels:** `DEBUG < INFO < WARNING < ERROR < CRITICAL`. The default threshold is `WARNING`, so `info` is hidden until you set the level.\n- **Handlers** decide where records go (stderr, file, ...) and **formatters** decide how they look.\n- Pass arguments separately (`log.info('x=%s', x)`) so formatting is skipped when the level is off.\n- `log.exception(...)` inside `except` logs the message plus the traceback.",
+     "code": "import logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format='%(asctime)s %(levelname)s %(name)s: %(message)s',\n)\nlog = logging.getLogger(__name__)\n\nport = 8000\nlog.debug('hidden at INFO level')\nlog.info('starting on port %s', port)\n\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    log.exception('calculation failed')   # includes traceback",
+     "code_language": "python",
+     "minutes": 5
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this snippet print, and why? Explain what happens to the INSERT.",
+     "code": "import sqlite3\n\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE t (n INTEGER)')\ntry:\n    with conn:\n        conn.execute('INSERT INTO t VALUES (?)', (1,))\n        raise ValueError('boom')\nexcept ValueError:\n    pass\nprint(conn.execute('SELECT COUNT(*) FROM t').fetchone()[0])",
+     "code_language": "python",
+     "key_points": [
+      "It prints 0",
+      "`with conn:` acts as a transaction: it commits on success and rolls back if an exception escapes the block",
+      "The ValueError triggers a rollback of the INSERT, and the outer except then swallows the error",
+      "`with conn:` does not close the connection, so the later SELECT still works"
+     ],
+     "options": [
+      {
+       "text": "It prints 0, because the exception inside `with conn:` rolls back the INSERT.",
+       "correct": true,
+       "feedback": "Correct: the connection context manager rolls back the open transaction when an exception propagates."
+      },
+      {
+       "text": "It prints 1, because execute() commits each statement immediately.",
+       "correct": false,
+       "feedback": "DML statements open an implicit transaction that is only committed by commit() or a successful `with conn:` exit."
+      },
+      {
+       "text": "It raises ProgrammingError because the connection was closed by the `with` block.",
+       "correct": false,
+       "feedback": "`with conn:` only manages the transaction; it never closes the connection."
+      },
+      {
+       "text": "The ValueError propagates and the program crashes before printing.",
+       "correct": false,
+       "feedback": "The exception is caught by the outer `except ValueError`, so execution continues."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This function has a serious security bug. Where is it, and how do you fix it?",
+     "code": "def find_user(conn, name):\n    cur = conn.execute(\n        f\"SELECT id, name FROM users WHERE name = '{name}'\"\n    )\n    return cur.fetchone()\n\n# called with user-supplied input:\nfind_user(conn, \"x' OR '1'='1\")",
+     "code_language": "python",
+     "key_points": [
+      "The SQL is built with an f-string, so user input is interpolated into the query, which is SQL injection",
+      "The input `x' OR '1'='1` changes the query logic and matches every row",
+      "Fix: use a placeholder and pass parameters separately, e.g. `conn.execute('SELECT id, name FROM users WHERE name = ?', (name,))`",
+      "Parameters are a tuple, so a single value needs a trailing comma"
+     ],
+     "options": [
+      {
+       "text": "The f-string puts user input directly into the SQL; use a `?` placeholder and pass `(name,)` as parameters.",
+       "correct": true,
+       "feedback": "Correct: parameterized queries keep data separate from SQL and prevent injection."
+      },
+      {
+       "text": "`fetchone()` should be `fetchall()`, otherwise the query is unsafe.",
+       "correct": false,
+       "feedback": "The choice of fetch method has nothing to do with injection."
+      },
+      {
+       "text": "The connection must be closed before the query runs.",
+       "correct": false,
+       "feedback": "Closing the connection would make the query fail and does not address the vulnerability."
+      },
+      {
+       "text": "The quotes around `{name}` are wrong; removing them makes the query safe.",
+       "correct": false,
+       "feedback": "Removing the quotes still interpolates raw input and is still injectable (and breaks for strings)."
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "title": "Concurrency and Async",
+   "cards": [
+    {
+     "title": "The GIL: why Python threads aren't Node's model",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Node runs your JS on **one thread** and overlaps I/O through the event loop. CPython lets you create **real OS threads**, but the **Global Interpreter Lock (GIL)** allows only one thread to execute Python bytecode at a time.\n\n- **CPU-bound** code in threads: no speedup, because the threads take turns.\n- **I/O-bound** code in threads: works well. A thread releases the GIL while it waits on sockets, files or `sleep`.\n- The GIL protects interpreter internals. It does **not** make your code thread-safe: `counter += 1` is still a race, so use `threading.Lock`.\n\nSo Python has three tools where Node has mostly one: **async** (like Node), **threads** (for blocking I/O), **processes** (for CPU work, like worker threads). Recent CPython versions have an optional free-threaded build, but don't assume it.",
+     "code": "import threading, time\n\ndef spin():\n    n = 0\n    for _ in range(20_000_000):\n        n += 1\n\nstart = time.perf_counter()\nts = [threading.Thread(target=spin) for _ in range(2)]\nfor t in ts: t.start()\nfor t in ts: t.join()\nprint(time.perf_counter() - start)  # about as slow as running spin() twice in a row",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "asyncio, async/await and the event loop",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`async def` / `await` and a single-threaded event loop work as in JS. Differences:\n\n- Calling an `async def` function returns a **coroutine object that has not started**. A JS async function runs eagerly up to its first `await`.\n- Nothing runs until you `await` it, wrap it in a task, or hand it to the loop.\n- The loop isn't ambient. The entry point is `asyncio.run(main())`, and there is no top-level `await` in scripts.\n- Coroutines are not Promises. Awaiting one directly runs it **sequentially**.\n- Forgetting `await` gives a `RuntimeWarning: coroutine ... was never awaited`, not a silent Promise.",
+     "code": "import asyncio\n\nasync def greet(name):\n    await asyncio.sleep(0.1)   # like await setTimeout promise\n    return f\"hi {name}\"\n\nasync def main():\n    coro = greet(\"ada\")        # nothing has run yet\n    print(await coro)          # runs now\n\nasyncio.run(main())            # starts the event loop",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Coroutines vs tasks: create_task, gather, TaskGroup",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "A **task** is a coroutine scheduled on the loop. It is the closest thing to a started Promise.\n\n- `asyncio.create_task(coro)` schedules it now, like calling an async function in JS. You `await` the task later for the result.\n- `asyncio.gather(*coros)` is `Promise.all`. It returns results in order. By default the first exception propagates, but the other awaitables keep running.\n- `asyncio.TaskGroup` (3.11+) gives **structured concurrency**. All tasks finish before the `async with` block exits, and if one fails the rest are cancelled. JS has no built-in equivalent, and it is usually the better choice.\n- Cancellation is real: `task.cancel()` raises `CancelledError` inside the task at its next `await`.\n- Keep a reference to tasks you create. The loop holds only weak references.",
+     "code": "import asyncio\n\nasync def fetch(i):\n    await asyncio.sleep(1)\n    return i * 10\n\nasync def main():\n    # Promise.all style\n    print(await asyncio.gather(fetch(1), fetch(2), fetch(3)))\n\n    # structured concurrency\n    async with asyncio.TaskGroup() as tg:\n        tasks = [tg.create_task(fetch(i)) for i in range(3)]\n    print([t.result() for t in tasks])   # both blocks take ~1s\n\nasyncio.run(main())",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "Blocking vs non-blocking calls and asyncio.to_thread",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "As in Node, **one blocking call freezes the whole loop**. In Python it is easier to do by accident, because much of the ecosystem is synchronous: `time.sleep`, `requests`, `sqlite3`, plain file I/O, heavy CPU loops.\n\n- Use async-native libraries: `asyncio.sleep`, `httpx.AsyncClient`, `aiohttp`, async DB drivers.\n- If you only have a blocking function, use `await asyncio.to_thread(func, *args)`. It runs the function in a worker thread, like pushing work off the loop. It suits blocking I/O, not CPU work, because of the GIL.\n- `async def` does not make code non-blocking. Only `await` on something truly async yields control.",
+     "code": "import asyncio, time\n\ndef slow_read():            # blocking, sync library code\n    time.sleep(1)\n    return \"data\"\n\nasync def main():\n    results = await asyncio.gather(\n        asyncio.to_thread(slow_read),\n        asyncio.to_thread(slow_read),\n    )\n    print(results)          # ~1s total, loop stayed responsive\n\nasyncio.run(main())",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Threads and concurrent.futures for I/O-bound work",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Node has no direct equivalent of ordinary threads sharing memory. In Python, threads are the simplest way to parallelise **blocking I/O** without rewriting code as async.\n\nPrefer `concurrent.futures.ThreadPoolExecutor` over raw `threading.Thread`:\n\n- `pool.map(fn, items)` returns results in input order. Exceptions are raised when you read the result.\n- `pool.submit(fn, x)` returns a `Future`, which is like a Promise you block on with `.result()`.\n- `as_completed(futures)` yields futures as they finish.\n- The `with` block waits for all work and shuts the pool down.\n\nThreads share memory, so protect shared mutable state with `threading.Lock` or use `queue.Queue`.",
+     "code": "from concurrent.futures import ThreadPoolExecutor, as_completed\nimport time\n\ndef download(url):\n    time.sleep(1)               # stands in for blocking I/O\n    return url.upper()\n\nurls = [\"a\", \"b\", \"c\", \"d\"]\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    print(list(pool.map(download, urls)))      # ~1s total\n\n    futures = [pool.submit(download, u) for u in urls]\n    for f in as_completed(futures):\n        print(f.result())",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "Processes and multiprocessing for CPU-bound work",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Like Node `worker_threads` or `child_process`, separate **processes** each have their own interpreter and their own GIL. That gives real multi-core parallelism for CPU-bound code. Differences from Node workers:\n\n- Memory is **not shared**. Arguments and results are **pickled** between processes, so they must be picklable. Lambdas and open sockets usually are not.\n- Start-up is heavy. Use it for chunky work, not tiny tasks.\n- On Windows and macOS processes are *spawned*, which re-imports your module. Guard the entry point with `if __name__ == \"__main__\":`, or you get a fork bomb or an error.\n- `ProcessPoolExecutor` has the same API as `ThreadPoolExecutor`, so switching is a one-line change.",
+     "code": "from concurrent.futures import ProcessPoolExecutor\n\ndef crunch(n):\n    return sum(i * i for i in range(n))\n\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor() as pool:\n        results = list(pool.map(crunch, [10_000_000] * 4))\n    print(results)       # uses multiple cores",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Choosing between async, threads and processes",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Your Node instinct (\"I/O is async, CPU goes to workers\") maps over directly:\n\n| Workload | Tool |\n|---|---|\n| Many concurrent network calls, async libraries available | `asyncio` (+ `TaskGroup`) |\n| Blocking I/O in sync libraries or legacy code | `ThreadPoolExecutor`, or `asyncio.to_thread` inside async code |\n| CPU-bound number crunching | `ProcessPoolExecutor` / `multiprocessing` |\n| Mixed | async at the top, `to_thread` or `run_in_executor` for blocking bits, a process pool for CPU |\n\nRules of thumb:\n- Thousands of connections: async. Dozens: threads are fine.\n- Don't mix a sync framework with async calls without a plan. One blocking call in async code stalls everything.\n- Measure first. For CPU work, also consider NumPy or other C-backed libraries, which often release the GIL.",
+     "code": null,
+     "code_language": null,
+     "minutes": 3
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this script print, and roughly how long does it take? Explain why.",
+     "code": "import asyncio\n\nasync def work(n):\n    await asyncio.sleep(1)\n    return n\n\nasync def main():\n    a = work(1)\n    b = work(2)\n    print(await a + await b)\n\nasyncio.run(main())",
+     "code_language": "python",
+     "key_points": [
+      "Prints 3",
+      "Takes about 2 seconds, not 1",
+      "Calling work() only creates coroutine objects and starts nothing",
+      "Each coroutine runs only when awaited, so they run one after the other",
+      "To overlap them, use asyncio.create_task, gather or TaskGroup"
+     ],
+     "options": [
+      {
+       "text": "Prints 3 after about 1 second, because both coroutines start when they are created.",
+       "correct": false,
+       "feedback": "Coroutines are lazy in Python; creating them does not start them, unlike a JS promise."
+      },
+      {
+       "text": "Prints 3 after about 2 seconds, because each coroutine only runs when awaited, so they run sequentially.",
+       "correct": true,
+       "feedback": "Awaiting a bare coroutine runs it to completion before the next one starts."
+      },
+      {
+       "text": "Raises a RuntimeError because coroutines can't be stored in variables.",
+       "correct": false,
+       "feedback": "Storing coroutine objects is fine; they are ordinary objects."
+      },
+      {
+       "text": "Prints 3 immediately, because sleep doesn't block in asyncio.",
+       "correct": false,
+       "feedback": "asyncio.sleep suspends the awaiting coroutine for 1 second, even though it doesn't block the loop."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "The author expects the three fetches to finish in about 1 second, but the script takes about 3. Where is the bug and how would you fix it?",
+     "code": "import asyncio, time\n\nasync def fetch(i):\n    time.sleep(1)\n    return i\n\nasync def main():\n    print(await asyncio.gather(*(fetch(i) for i in range(3))))\n\nasyncio.run(main())",
+     "code_language": "python",
+     "key_points": [
+      "time.sleep is a blocking call that freezes the event loop",
+      "Marking the function async does not make it non-blocking",
+      "gather cannot overlap the tasks because none of them yields control",
+      "Fix: await asyncio.sleep(1), or await asyncio.to_thread(time.sleep, 1) if the call is a blocking library call"
+     ],
+     "options": [
+      {
+       "text": "gather can't accept a generator expression, so the tasks run one by one.",
+       "correct": false,
+       "feedback": "Unpacking a generator with * works fine; the problem is inside fetch."
+      },
+      {
+       "text": "time.sleep(1) blocks the event loop; use await asyncio.sleep(1) or asyncio.to_thread.",
+       "correct": true,
+       "feedback": "A blocking call inside a coroutine stalls the whole loop, so the tasks run back to back."
+      },
+      {
+       "text": "asyncio.run should be replaced with a ThreadPoolExecutor, because the GIL prevents async concurrency.",
+       "correct": false,
+       "feedback": "The GIL doesn't prevent asyncio concurrency; the blocking sleep does."
+      },
+      {
+       "text": "fetch must be a regular def, because async functions can't return values to gather.",
+       "correct": false,
+       "feedback": "Async functions return values normally, and gather collects them."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

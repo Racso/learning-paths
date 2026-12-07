@@ -1,0 +1,1154 @@
+{
+ "skill": "FastAPI",
+ "syllabus": {
+  "title": "FastAPI for Experienced JavaScript/TypeScript Developers",
+  "summary": "Build, validate, secure, test, and deploy a production-style async REST API with FastAPI, leaning on your Node, TypeScript, and SQL experience while learning the Python-specific parts properly.",
+  "modules": [
+   {
+    "title": "Python Essentials for Node Developers and Your First FastAPI App",
+    "summary": "Set up a Python project with a virtual environment and run a FastAPI app with a working endpoint and auto-generated docs.",
+    "concepts": [
+     "Python vs JS/TS in one pass: indentation, no braces, snake_case, None vs null/undefined, dicts vs objects",
+     "Type hints as the Python analogue of TypeScript types (checked by tools, not enforced at runtime)",
+     "Environments and packaging: venv, pip, uv, requirements.txt/pyproject.toml vs npm and package.json",
+     "ASGI and Uvicorn vs Node's HTTP server; how FastAPI sits on Starlette",
+     "Creating an app and a first route with a decorator (compared to Express app.get)",
+     "Running with fastapi dev / uvicorn --reload and exploring Swagger UI at /docs and ReDoc at /redoc"
+    ]
+   },
+   {
+    "title": "Routing, Path and Query Parameters",
+    "summary": "Define routes that read path, query, and header inputs with type-driven parsing and validation.",
+    "concepts": [
+     "HTTP method decorators and path operations (get, post, put, patch, delete)",
+     "Path parameters and type conversion from annotations (vs req.params strings in Express)",
+     "Query parameters, defaults, and optional values (str | None = None)",
+     "Validation constraints with Query, Path, and Annotated (min/max length, ge/le, regex)",
+     "Headers and cookies as declared parameters",
+     "Organizing routes with APIRouter (vs express.Router) and tags",
+     "Route order pitfalls and enums for restricted values"
+    ]
+   },
+   {
+    "title": "Request Bodies and Pydantic Models",
+    "summary": "Validate and serialize JSON with Pydantic models and control exactly what the API returns.",
+    "concepts": [
+     "Pydantic BaseModel as a runtime-validated version of a TypeScript interface (similar to zod)",
+     "Request bodies: declaring a model parameter and what FastAPI does with it",
+     "Field constraints, defaults, optional fields, nested models, and lists",
+     "Response models: response_model and filtering output (e.g. hiding password fields)",
+     "Separate input/output/DB models pattern (UserCreate, UserRead)",
+     "Partial updates for PATCH using model_dump(exclude_unset=True)",
+     "Automatic 422 validation errors and their structure",
+     "Status codes, HTTPException, and custom exception handlers"
+    ]
+   },
+   {
+    "title": "Dependency Injection and Async",
+    "summary": "Use FastAPI's dependency system for shared logic and choose correctly between async def and def endpoints.",
+    "concepts": [
+     "Depends(): reusable functions for params, auth, and shared resources (new concept, unlike Express middleware chains)",
+     "Dependencies with yield for setup/teardown (e.g. per-request resources)",
+     "Class dependencies, sub-dependencies, and router-level or app-level dependencies",
+     "async/await in Python vs JS: same syntax idea, but asyncio event loop and no implicit promises",
+     "async def vs def endpoints: threadpool for sync code and avoiding blocking the event loop",
+     "Middleware and CORS (a brief mapping to Express middleware)",
+     "Lifespan events for startup/shutdown, and background tasks"
+    ]
+   },
+   {
+    "title": "Databases with SQLModel/SQLAlchemy",
+    "summary": "Persist data in a SQL database with an ORM session injected per request and run migrations.",
+    "concepts": [
+     "ORM vs raw SQL: mapping what you know about SQL to SQLAlchemy/SQLModel models",
+     "Engine, session, and a get_session dependency that yields per request",
+     "Defining table models and relating them to Pydantic schemas",
+     "CRUD endpoints: create, read with filters and pagination, update, delete",
+     "Relationships and querying with select(), joins, and avoiding N+1 loads",
+     "Transactions, commit/rollback, and error handling for constraint violations",
+     "Migrations with Alembic (compared to Knex/Prisma migrations)",
+     "Sync vs async database drivers and when to choose each"
+    ]
+   },
+   {
+    "title": "Authentication and Security",
+    "summary": "Protect endpoints with password hashing, JWT bearer tokens, and scope-aware dependencies.",
+    "concepts": [
+     "Security utilities in FastAPI and how they show up in the OpenAPI docs (Authorize button)",
+     "Password hashing with a modern algorithm (argon2/bcrypt) \u2014 never store plain text",
+     "OAuth2 password flow with OAuth2PasswordBearer and OAuth2PasswordRequestForm",
+     "Issuing and verifying JWTs (similar to jsonwebtoken in Node)",
+     "A get_current_user dependency and protecting routes with it",
+     "Roles/permissions via dependencies and OAuth2 scopes",
+     "Settings and secrets with pydantic-settings and environment variables (like dotenv)",
+     "CORS configuration for a React front end"
+    ]
+   },
+   {
+    "title": "Testing, Documentation, and Deployment",
+    "summary": "Test the API with pytest, refine the OpenAPI docs for a React client, and ship it in a container.",
+    "concepts": [
+     "pytest basics vs Jest/Vitest: fixtures instead of beforeEach, plain assert",
+     "TestClient (and httpx AsyncClient) for endpoint tests",
+     "Overriding dependencies (app.dependency_overrides) to swap the DB and auth in tests",
+     "Using a test database and per-test transaction rollback",
+     "Improving OpenAPI metadata: summaries, descriptions, examples, response codes",
+     "Generating a typed TypeScript client from openapi.json for your React app",
+     "Running in production: Uvicorn/Gunicorn workers, Dockerfile, environment config",
+     "Logging, health checks, and next steps (WebSockets, file uploads, streaming responses)"
+    ]
+   }
+  ]
+ },
+ "modules": {
+  "0": {
+   "title": "Python Essentials for Node Developers and Your First FastAPI App",
+   "cards": [
+    {
+     "title": "Python syntax vs JS/TS: indentation, no braces, snake_case",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "Same ideas, different surface. Only the differences:\n\n- **Indentation is the block.** No `{}`; a line ending in `:` opens a block. Mixed tabs and spaces break the code. Use 4 spaces.\n- **No semicolons, no `const`/`let`.** Assignment declares the variable. Constants are just `UPPER_CASE` by convention.\n- **snake_case** for functions and variables, `PascalCase` for classes. `camelCase` looks foreign.\n- **Keywords instead of symbols:** `and`, `or`, `not`, `True`/`False` (capitalized), `elif`, `#` for comments.\n- **f-strings** replace template literals: `f\"Hi {name}\"`.\n- **`def`** replaces `function`; `return` is explicit (no implicit arrow-function returns).",
+     "code": "def greet(user_name, times=1):\n    if times > 1 and user_name:\n        return f\"Hello {user_name}! \" * times\n    elif not user_name:\n        return \"Hello stranger\"\n    return f\"Hello {user_name}\"\n\nMAX_RETRIES = 3",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "None vs null/undefined, and dicts vs objects",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "**None:** Python has one \"nothing\" value, `None`. No `undefined`: reading a missing variable raises `NameError`, and a missing dict key raises `KeyError`. Test with `is None` (not `== None`). A function with no `return` returns `None`.\n\n**Truthiness:** `0`, `\"\"`, `[]`, `{}`, and `None` are falsy. Unlike JS, empty list and empty dict are falsy too.\n\n**dict vs object:** A `dict` is the closest thing to a JS object literal, but keys are accessed with `[]`, never `.`. Keys can be any hashable value. Use `.get(key, default)` to avoid `KeyError` (like `?.` and `??`). Lists are arrays (`append` instead of `push`), tuples are immutable lists, and `{1, 2}` is a `Set`.",
+     "code": "user = {\"name\": \"Ada\", \"age\": 36}\nprint(user[\"name\"])            # user.name would fail\nprint(user.get(\"email\"))       # None, no KeyError\nprint(user.get(\"email\", \"n/a\"))  # like ?? \"n/a\"\n\nitems = []\nif not items:                  # [] is falsy\n    items.append(1)            # push\n\nsquares = [n * n for n in range(5)]  # like map",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Type hints: like TypeScript types, but not enforced",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "The mental model carries over: annotations are checked by tools (mypy, pyright, your editor), and **ignored at runtime**. Python will happily run `add(\"a\", \"b\")`.\n\nDifferences from TS:\n\n- Syntax is `name: type` and `-> return_type`.\n- Types: `int`, `float`, `str`, `bool`, `list[str]`, `dict[str, int]`, `tuple[int, str]`.\n- Unions use `|` (Python 3.10+): `str | None` is `string | null`.\n- No `interface` or structural typing for data; you use classes (`dataclass`, Pydantic models, `TypedDict`).\n\n**Why it matters here:** FastAPI is the exception to the \"ignored\" rule. It *reads* your annotations at runtime to validate requests and build docs. Types are not decoration in FastAPI; they are the configuration.",
+     "code": "def total(prices: list[float], tax: float | None = None) -> float:\n    rate = tax if tax is not None else 0.0\n    return sum(prices) * (1 + rate)\n\nprint(total([1.0, 2.0]))      # 3.0\nprint(total([\"a\", \"b\"]))       # type checker complains; runtime fails on sum, not on the hint",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Environments and packaging: venv, pip, uv",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "npm installs into a project-local `node_modules` by default. Python installs **globally** unless you create a virtual environment, so always make one per project.\n\n| Node | Python |\n|---|---|\n| `node_modules/` | `.venv/` (virtual environment) |\n| `package.json` | `pyproject.toml` (or `requirements.txt`) |\n| `package-lock.json` | `uv.lock` (or pinned `requirements.txt`) |\n| `npm install x` | `pip install x` / `uv add x` |\n| `npx` | `uvx` |\n\n**Classic way:** `python -m venv .venv`, activate it, then `pip install`. `requirements.txt` is a flat list of pinned packages (`pip freeze > requirements.txt`).\n\n**Modern way:** [`uv`](https://docs.astral.sh/uv/) is the fast, npm-like tool: it creates the venv, edits `pyproject.toml`, and writes a lockfile. Use it for new projects.\n\nAdd `.venv/` to `.gitignore`, like `node_modules/`.",
+     "code": "# classic\npython -m venv .venv\nsource .venv/bin/activate      # Windows: .venv\\Scripts\\activate\npip install \"fastapi[standard]\"\n\n# modern (uv)\nuv init my-api && cd my-api\nuv add \"fastapi[standard]\"\nuv run fastapi dev main.py",
+     "code_language": "bash",
+     "minutes": 4
+    },
+    {
+     "title": "ASGI, Uvicorn, and Starlette",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "In Node, `http.createServer` is built in and Express sits on top of it. Python splits the roles differently:\n\n- **ASGI** is the standard interface between a server and an async Python app (the old sync one is WSGI). Think of it as a contract: the app is a callable that receives a request and sends a response.\n- **Uvicorn** is the ASGI server: it listens on the port and speaks HTTP, like Node's HTTP server. It is **not** part of Python itself; you install it.\n- **Starlette** is a lightweight ASGI toolkit: routing, middleware, requests, responses, WebSockets.\n- **FastAPI** is built on Starlette and adds Pydantic validation, dependency injection, and OpenAPI generation.\n\nSo the stack is `Uvicorn \u2192 Starlette \u2192 FastAPI \u2192 your functions`, roughly `http server \u2192 Express \u2192 your handlers`. Nothing you write touches ASGI directly; you just give Uvicorn the app object.",
+     "code": null,
+     "code_language": null,
+     "minutes": 3
+    },
+    {
+     "title": "Your first app and route",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "A FastAPI route is a **decorator** on a function. Decorators (`@something` above a `def`) wrap or register the function; here, `@app.get(\"/\")` registers it for `GET /`, like `app.get(\"/\", handler)` in Express.\n\nDifferences from Express:\n\n- No `req, res`. You **return** a value and FastAPI serializes it to JSON (dicts, lists, models).\n- Inputs are declared as function parameters (more on that in module 2), not read from `req`.\n- The path is the first argument; the HTTP method is the decorator name.\n- `async def` is optional; plain `def` works too (module 4 explains the difference).",
+     "code": "# main.py\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\nasync def read_root():\n    return {\"message\": \"Hello, world\"}\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\n# Express equivalent:\n# app.get('/', (req, res) => res.json({ message: 'Hello, world' }))",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Running the app and exploring /docs and /redoc",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Like `nodemon` or `vite dev`, there's a dev server with reload on file changes.\n\n- `fastapi dev main.py` is the friendly CLI (comes with `fastapi[standard]`). Auto-reload is on; it serves on `http://127.0.0.1:8000`.\n- `uvicorn main:app --reload` is the underlying command. `main:app` means \"module `main`, variable `app`\" (like `require('./main').app`).\n\n**New, with no Express counterpart out of the box:** FastAPI generates an OpenAPI spec from your code and serves docs automatically:\n\n- `/docs`: **Swagger UI**, interactive; you can send requests from the browser.\n- `/redoc`: **ReDoc**, a cleaner read-only reference.\n- `/openapi.json`: the raw spec (you'll use it later to generate a TypeScript client).\n\nTry it: run the app, open `/docs`, expand `GET /`, click **Try it out**, then **Execute**.",
+     "code": "fastapi dev main.py\n# or\nuvicorn main:app --reload\n\n# then open:\n#   http://127.0.0.1:8000/docs\n#   http://127.0.0.1:8000/redoc\n#   http://127.0.0.1:8000/openapi.json",
+     "code_language": "bash",
+     "minutes": 3
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this program do when you run `uvicorn main:app --reload` and request `GET /items/`? Explain what each of the two lines `app = FastAPI()` and the decorator does, and what the client receives.",
+     "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/\")\ndef list_items():\n    items = []\n    if not items:\n        return {\"items\": None, \"count\": 0}\n    return {\"items\": items}",
+     "code_language": "python",
+     "key_points": [
+      "FastAPI() creates the ASGI application object that Uvicorn serves (main:app = module main, variable app)",
+      "The @app.get decorator registers list_items as the handler for GET /items/, like app.get in Express",
+      "The function returns a dict and FastAPI serializes it to JSON; no res object is needed",
+      "An empty list is falsy in Python, so the branch runs and the client gets {\"items\": null, \"count\": 0} (None becomes null) with status 200",
+      "--reload restarts the server on file changes"
+     ],
+     "options": [
+      {
+       "text": "It returns 200 with JSON {\"items\": null, \"count\": 0}, because an empty list is falsy and None serializes to null.",
+       "correct": true,
+       "feedback": "Correct: [] is falsy in Python, and None becomes JSON null."
+      },
+      {
+       "text": "It returns {\"items\": []} because an empty list is truthy like in JavaScript.",
+       "correct": false,
+       "feedback": "Empty lists are falsy in Python, unlike JS where [] is truthy."
+      },
+      {
+       "text": "It raises a NameError because None is not defined; Python uses null.",
+       "correct": false,
+       "feedback": "None is the built-in null value in Python and is valid here."
+      },
+      {
+       "text": "It returns nothing until you call res.json(), as in Express.",
+       "correct": false,
+       "feedback": "FastAPI sends whatever the function returns; there is no res object."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This app should return a user's name and a greeting at GET /hello, but the server fails (or the response is wrong). Where is the bug?",
+     "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\nuser = {\"name\": \"Ada\", \"age\": 36}\n\n@app.get(\"/hello\")\ndef hello():\n    return {\"greeting\": f\"Hello {user.name}\"}",
+     "code_language": "python",
+     "key_points": [
+      "user is a dict, not an object, so user.name raises AttributeError",
+      "Use user[\"name\"] or user.get(\"name\")",
+      "Dicts use bracket access; dot access is for class attributes",
+      "The result would be a 500 Internal Server Error on each request"
+     ],
+     "options": [
+      {
+       "text": "`user.name` is invalid on a dict; it should be `user[\"name\"]` (or `user.get(\"name\")`).",
+       "correct": true,
+       "feedback": "Right: dict keys are accessed with brackets, and dot access raises AttributeError."
+      },
+      {
+       "text": "The f-string needs backticks and ${} like a JS template literal.",
+       "correct": false,
+       "feedback": "Python f-strings use f\"...{expr}...\"; the syntax shown is valid."
+      },
+      {
+       "text": "The decorator must be @app.get(\"/hello\") followed by a semicolon.",
+       "correct": false,
+       "feedback": "Python has no semicolons here; the decorator is correct."
+      },
+      {
+       "text": "The function must be async def, otherwise FastAPI cannot call it.",
+       "correct": false,
+       "feedback": "Plain def endpoints are fully supported by FastAPI."
+      }
+     ]
+    }
+   ]
+  },
+  "1": {
+   "title": "Routing, Path and Query Parameters",
+   "cards": [
+    {
+     "title": "HTTP method decorators and path operations",
+     "transfer": "similar",
+     "transfer_from": "Node.js (Express app.get / app.post)",
+     "body": "A **path operation** is a path plus an HTTP method plus the function that handles it. It works like `app.get(path, handler)`, except the method is a decorator on the function and you don't get `req`/`res`.\n\n**Differences from Express:**\n- Decorators exist for each verb: `@app.get`, `@app.post`, `@app.put`, `@app.patch`, `@app.delete`.\n- You **return** a value (dict, list, model) and FastAPI serializes it to JSON. There is no `res.json()`.\n- Inputs are declared as function parameters, not read from `req`.\n- `status_code=` on the decorator sets the success code.",
+     "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items\")\nasync def list_items():\n    return [{\"id\": 1}, {\"id\": 2}]\n\n@app.post(\"/items\", status_code=201)\nasync def create_item():\n    return {\"id\": 3}\n\n@app.delete(\"/items/{item_id}\", status_code=204)\nasync def delete_item(item_id: int):\n    return None",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Path parameters and type conversion",
+     "transfer": "similar",
+     "transfer_from": "Node.js (Express req.params)",
+     "body": "The `{item_id}` syntax is the same idea as Express `:id`. In Express, `req.params.id` is always a string and you parse it yourself. In FastAPI, the **type annotation on the parameter does the conversion and validation**.\n\n- `item_id: int` converts `\"5\"` to `5`.\n- `/items/abc` never reaches your function. FastAPI returns **422** with a JSON error body.\n- The parameter name must match the name in the braces.\n- `float`, `bool`, `UUID`, `datetime` and others work the same way.\n- A path parameter is always required.",
+     "code": "@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    # item_id is already an int here\n    return {\"id\": item_id, \"next\": item_id + 1}\n\n# GET /items/5   -> {\"id\":5,\"next\":6}\n# GET /items/abc -> 422 Unprocessable Entity",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Query parameters, defaults, and optional values",
+     "transfer": "similar",
+     "transfer_from": "Node.js (Express req.query)",
+     "body": "Any function parameter that is **not** in the path becomes a query parameter. It is typed and converted like path parameters, which `req.query` never did.\n\n- No default means **required**.\n- A default (`= 10`) means optional.\n- `str | None = None` is the optional pattern. It is like `q?: string` in TypeScript, but you must still write `= None`. The `| None` alone does not make it optional.\n- `bool` accepts `true`, `1`, `on` and `yes`.\n- Pass a repeated key like `?tag=a&tag=b` with `list[str]` plus `Query()` (see the next card).",
+     "code": "@app.get(\"/search\")\nasync def search(\n    q: str,                    # required: ?q=...\n    limit: int = 10,           # optional, default 10\n    cursor: str | None = None, # optional, None if absent\n    active: bool = True,\n):\n    return {\"q\": q, \"limit\": limit, \"cursor\": cursor, \"active\": active}\n\n# GET /search?q=py&limit=5&active=false",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Validation constraints with Query, Path, and Annotated",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Types check *shape*. To add *rules* such as length, range or pattern, wrap the type in `Annotated[...]` and attach `Query()` or `Path()`. Think of it as a schema library like zod built into the signature, with no separate schema object.\n\n**Constraints:**\n- Strings: `min_length`, `max_length`, `pattern` (regex).\n- Numbers: `gt`, `ge`, `lt`, `le`.\n- Metadata for the docs: `title`, `description`, `alias`.\n\n`Annotated[type, Query(...)]` is the modern style. Defaults go after the `=`, outside `Annotated`. A violation returns **422** and the rule shows up in Swagger UI.\n\nFor a list query parameter, use `Annotated[list[str], Query()] = []`.",
+     "code": "from typing import Annotated\nfrom fastapi import FastAPI, Path, Query\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read(\n    item_id: Annotated[int, Path(ge=1, le=10_000)],\n    q: Annotated[str | None, Query(min_length=3, max_length=50, pattern=\"^[a-z]+$\")] = None,\n    tags: Annotated[list[str], Query()] = [],\n):\n    return {\"id\": item_id, \"q\": q, \"tags\": tags}",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Headers and cookies as declared parameters",
+     "transfer": "similar",
+     "transfer_from": "Node.js (Express req.headers / req.cookies)",
+     "body": "Instead of reading `req.headers['user-agent']`, you declare a parameter and mark it with `Header()` or `Cookie()`. You get the same typing, validation and docs as for query parameters.\n\n**Differences:**\n- Headers are case-insensitive. Python names use underscores, and FastAPI **converts `_` to `-`**, so `user_agent` reads `User-Agent`.\n- Pass `convert_underscores=False` to turn that off.\n- Without `Header()` or `Cookie()`, the parameter would be treated as a query parameter.\n- You don't need `cookie-parser` middleware. Cookies are parsed for you.\n- To *set* a cookie, use a `Response` parameter and call `response.set_cookie(...)`.",
+     "code": "from typing import Annotated\nfrom fastapi import Cookie, Header\n\n@app.get(\"/whoami\")\nasync def whoami(\n    user_agent: Annotated[str | None, Header()] = None,\n    x_request_id: Annotated[str | None, Header()] = None,  # X-Request-Id\n    session_id: Annotated[str | None, Cookie()] = None,\n):\n    return {\"ua\": user_agent, \"req\": x_request_id, \"session\": session_id}",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Organizing routes with APIRouter and tags",
+     "transfer": "similar",
+     "transfer_from": "Node.js (express.Router)",
+     "body": "`APIRouter` is `express.Router()`, and `app.include_router(...)` is `app.use('/prefix', router)`.\n\n**Differences:**\n- `prefix` and `tags` are set on the router. They can also be set at `include_router` time.\n- **Tags** group endpoints in Swagger UI at `/docs`. Express has no equivalent.\n- Routers are usually one file per resource (`routers/users.py`), imported into `main.py`.\n- A router can also take shared `dependencies=[...]`, which you'll meet in module 4.",
+     "code": "# routers/users.py\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/users\", tags=[\"users\"])\n\n@router.get(\"/\")\nasync def list_users():\n    return []\n\n@router.get(\"/{user_id}\")\nasync def get_user(user_id: int):\n    return {\"id\": user_id}\n\n# main.py\n# from routers import users\n# app.include_router(users.router)   # -> GET /users/, GET /users/{user_id}",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Route order pitfalls and enums for restricted values",
+     "transfer": "similar",
+     "transfer_from": "Node.js (Express first-match routing) and TypeScript (string enums)",
+     "body": "**Route order works exactly like Express: the first matching route wins.** A fixed path must be declared *before* a parameterized one that would also match it. Otherwise `/users/me` is captured by `/users/{user_id}` and fails with a 422, because `\"me\"` is not an int.\n\n**Enums** are like a TypeScript string enum or union type, but checked at runtime. Subclass `str` and `Enum`. Any value outside the enum gets a 422, and Swagger UI shows a dropdown. Inside the function, compare against the members, e.g. `role is Role.admin`, or use `role.value` for the raw string.",
+     "code": "from enum import Enum\n\nclass Role(str, Enum):\n    admin = \"admin\"\n    editor = \"editor\"\n    viewer = \"viewer\"\n\n@app.get(\"/users/me\")          # fixed path FIRST\nasync def me():\n    return {\"user\": \"current\"}\n\n@app.get(\"/users/{user_id}\")   # parameterized path after\nasync def get_user(user_id: int):\n    return {\"id\": user_id}\n\n@app.get(\"/roles/{role}\")\nasync def by_role(role: Role):\n    return {\"role\": role.value, \"is_admin\": role is Role.admin}",
+     "code_language": "python",
+     "minutes": 4
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this endpoint return for `GET /items/7?q=hi`, and what happens for `GET /items/abc`? Explain why, and say where the type conversion happens.",
+     "code": "@app.get(\"/items/{item_id}\")\nasync def read(item_id: int, q: str | None = None, limit: int = 10):\n    return {\"id\": item_id, \"q\": q, \"limit\": limit}",
+     "code_language": "python",
+     "key_points": [
+      "`GET /items/7?q=hi` returns {\"id\": 7, \"q\": \"hi\", \"limit\": 10}, with item_id as an int and limit using its default",
+      "`q` and `limit` are query parameters because they are not in the path",
+      "`GET /items/abc` returns 422 Unprocessable Entity and the function body never runs",
+      "Conversion and validation come from the type annotations, done by FastAPI before the function is called"
+     ],
+     "options": [
+      {
+       "text": "First returns {\"id\": 7, \"q\": \"hi\", \"limit\": 10}; second returns 422 because \"abc\" cannot be converted to int.",
+       "correct": true,
+       "feedback": "The annotations convert and validate the input, and failures give 422 before your code runs."
+      },
+      {
+       "text": "First returns {\"id\": \"7\", \"q\": \"hi\", \"limit\": 10} with id as a string; second returns 404.",
+       "correct": false,
+       "feedback": "item_id is converted to an int, and an unparsable value gives 422, not 404."
+      },
+      {
+       "text": "First returns 422 because limit is missing; second returns {\"id\": \"abc\"}.",
+       "correct": false,
+       "feedback": "limit has a default so it is optional, and \"abc\" can't be an int."
+      },
+      {
+       "text": "Both reach the function, and item_id is the raw string, as with req.params in Express.",
+       "correct": false,
+       "feedback": "FastAPI converts by annotation, unlike Express where req.params values are always strings."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "`GET /users/me` is supposed to return the current user, but it responds with a 422 validation error. What is the bug and how do you fix it?",
+     "code": "@app.get(\"/users/{user_id}\")\nasync def get_user(user_id: int):\n    return {\"id\": user_id}\n\n@app.get(\"/users/me\")\nasync def me():\n    return {\"user\": \"current\"}",
+     "code_language": "python",
+     "key_points": [
+      "Routes are matched in declaration order and the first match wins, as in Express",
+      "`/users/{user_id}` matches `/users/me` first, and \"me\" fails int conversion, giving 422",
+      "Fix: declare the fixed `/users/me` route before the parameterized `/users/{user_id}` route"
+     ],
+     "options": [
+      {
+       "text": "The parameterized route is declared first, so `/users/me` matches it and \"me\" fails int validation. Declare `/users/me` first.",
+       "correct": true,
+       "feedback": "First match wins, so fixed paths must come before parameterized ones that overlap."
+      },
+      {
+       "text": "`me` must be a sync `def` instead of `async def`.",
+       "correct": false,
+       "feedback": "Sync or async does not affect route matching."
+      },
+      {
+       "text": "`user_id` should be typed `str`, so FastAPI skips conversion for `me`.",
+       "correct": false,
+       "feedback": "That would hide the symptom but still route `/users/me` to the wrong handler."
+      },
+      {
+       "text": "Path parameters can't be used together with fixed paths under the same prefix.",
+       "correct": false,
+       "feedback": "They can be mixed freely. Only the declaration order matters."
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "Request Bodies and Pydantic Models",
+   "cards": [
+    {
+     "title": "Pydantic BaseModel: a TypeScript interface that runs",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "A `BaseModel` looks like a TS `interface`, but it is a real class that **validates and converts data at runtime**. Think of it as an `interface` and a zod schema in one.\n\nDifferences from TS:\n- Types are enforced when the model is built, not only at compile time.\n- Pydantic's default mode is *lax*: `\"42\"` becomes `42` for an `int` field. It does not coerce `\"abc\"`, which raises `ValidationError`.\n- You get an instance with attribute access (`user.name`), not a plain object.\n- `model_dump()` returns a dict and `model_dump_json()` returns a JSON string. `model_validate(data)` builds a model from a dict.",
+     "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    name: str\n    active: bool = True\n\nu = User(id=\"7\", name=\"Ada\")   # \"7\" -> 7\nprint(u.id, u.active)          # 7 True\nprint(u.model_dump())          # {'id': 7, 'name': 'Ada', 'active': True}\nUser(id=\"x\", name=\"Ada\")       # raises ValidationError",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Request bodies: declare a model parameter",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "In Express you read `req.body` and validate it yourself, or with zod or Joi. In FastAPI you **annotate a parameter with a model** and the framework does the rest:\n\n1. Reads the JSON body.\n2. Validates and converts it to a model instance.\n3. Returns an automatic `422` if it is invalid, without running your function.\n4. Adds the schema to `/docs`.\n\nParameter-kind rules:\n- A Pydantic model parameter is read from the **body**.\n- A parameter whose name is in the path is a **path** param.\n- Other scalar parameters are **query** params.\n\nThere is no `express.json()` step and no manual `req.body` access.",
+     "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/shops/{shop_id}/items\")\ndef create_item(shop_id: int, item: Item, dry_run: bool = False):\n    # shop_id: path, item: JSON body, dry_run: query string\n    return {\"shop_id\": shop_id, \"item\": item, \"dry_run\": dry_run}",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Field constraints, defaults, optionals, nested models, lists",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "The TS ideas carry over, but constraints are enforced at runtime:\n- **Optional**: `str | None = None`. Without `= None` the field is still *required*, even if it accepts `None`. TS's `?` has no direct equivalent.\n- **Defaults**: `= 0`. Mutable defaults like `[]` are safe in Pydantic because it copies them. This is different from plain Python function defaults.\n- **Constraints**: `Field(min_length=3, max_length=50)`, `Field(ge=0, le=100)`, `Field(pattern=r\"^\\d+$\")`. TS cannot express these.\n- **Nested models and lists**: use the model as a type, `Address` or `list[Tag]`. Validation recurses and error locations show the full path.",
+     "code": "from pydantic import BaseModel, Field\n\nclass Tag(BaseModel):\n    label: str = Field(min_length=1, max_length=20)\n\nclass Address(BaseModel):\n    city: str\n    zip: str = Field(pattern=r\"^\\d{5}$\")\n\nclass Profile(BaseModel):\n    username: str = Field(min_length=3, max_length=30)\n    age: int = Field(ge=13, le=120)\n    bio: str | None = None          # optional, defaults to None\n    address: Address                # nested model\n    tags: list[Tag] = []            # list of models",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Response models: filter what you send",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Express has no equivalent. There you hand-pick fields before `res.json()`, and one forgotten `delete user.password` leaks data.\n\nIn FastAPI you declare the **output shape** on the route with `response_model`. Whatever you return is validated against it and **fields not in the model are dropped**. It also drives the response schema in `/docs`.\n\nYou can also annotate the return type (`-> UserRead`) and FastAPI uses it the same way. Use `response_model=list[UserRead]` for arrays.\n\nIt is a security filter and documentation in one declaration.",
+     "code": "class UserCreate(BaseModel):\n    email: str\n    password: str\n\nclass UserRead(BaseModel):\n    id: int\n    email: str\n\n@app.post(\"/users\", response_model=UserRead)\ndef create_user(user: UserCreate):\n    saved = {\"id\": 1, **user.model_dump()}\n    return saved   # password is stripped from the response\n\n# Response: {\"id\": 1, \"email\": \"a@b.com\"}",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Separate input / output / DB models",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "You already do this in TS with DTOs and utility types like `Omit<User, 'id'>`. Pydantic has no `Omit`, so the idiom is **inheritance from a shared base**:\n\n- `UserBase`: fields common to all.\n- `UserCreate`: adds `password` (input only).\n- `UserRead`: adds `id` (output only).\n- `UserInDB`: adds `hashed_password` (storage only).\n\nThis keeps secrets and server-generated fields (`id`, `created_at`) out of the wrong direction. Expect to write several small models per resource. That is normal, not duplication.",
+     "code": "class UserBase(BaseModel):\n    email: str\n    name: str\n\nclass UserCreate(UserBase):\n    password: str\n\nclass UserRead(UserBase):\n    id: int\n\nclass UserInDB(UserBase):\n    id: int\n    hashed_password: str\n\n@app.post(\"/users\", response_model=UserRead, status_code=201)\ndef create_user(user: UserCreate):\n    db_user = UserInDB(id=1, hashed_password=\"hash(\" + user.password + \")\",\n                       **user.model_dump(exclude={\"password\"}))\n    return db_user  # filtered down to UserRead",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Partial updates for PATCH: exclude_unset",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "In JS you merge with `{...stored, ...patch}`, where missing keys are simply absent. In Python a model has *every* field, with `None` or a default filled in. So you must tell \"not sent\" apart from \"sent as null\".\n\n`model_dump(exclude_unset=True)` returns **only the fields the client actually sent**. That gives you the JS-style patch object.\n\nMake every field optional in the update model. Then apply the result with `model_copy(update=...)`, or `setattr` on an ORM object.\n\nCompare `exclude_none=True`: it drops explicit nulls too, so the client could never clear a value.",
+     "code": "class UserUpdate(BaseModel):\n    name: str | None = None\n    email: str | None = None\n\n@app.patch(\"/users/{user_id}\", response_model=UserRead)\ndef patch_user(user_id: int, patch: UserUpdate):\n    stored = db[user_id]                       # a UserInDB\n    changes = patch.model_dump(exclude_unset=True)\n    db[user_id] = stored.model_copy(update=changes)\n    return db[user_id]\n\n# PATCH {\"name\": \"Bo\"} -> changes == {\"name\": \"Bo\"}",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Automatic 422 validation errors",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Invalid body, path, or query data never reaches your function. FastAPI answers **HTTP 422 Unprocessable Entity** with a structured list of every problem found, not just the first. This is different from Express, where validation errors are whatever you write.\n\nEach error has:\n- `loc`: where it happened. The first element is the source (`body`, `query`, `path`, `header`), followed by the field path. Nested fields and list indexes appear here.\n- `msg`: human-readable message.\n- `type`: machine-readable code such as `missing`, `int_parsing`, `string_too_short`.\n- `input`: the offending value.\n\nYour React front end can map `loc` straight onto form fields.",
+     "code": "# POST /users  with body {\"email\": 123}   (name missing)\n# Response 422:\n{\n  \"detail\": [\n    {\"type\": \"string_type\", \"loc\": [\"body\", \"email\"],\n     \"msg\": \"Input should be a valid string\", \"input\": 123},\n    {\"type\": \"missing\", \"loc\": [\"body\", \"name\"],\n     \"msg\": \"Field required\", \"input\": {\"email\": 123}}\n  ]\n}",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Status codes, HTTPException, custom exception handlers",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This maps closely to Express:\n- `res.status(201)` becomes `status_code=201` on the decorator. `fastapi.status` has named constants such as `status.HTTP_201_CREATED`.\n- `res.status(404).json({...})` becomes `raise HTTPException(status_code=404, detail=\"...\")`. You **raise** it from anywhere, including deep helpers, so no `return` or `next(err)` is needed. The response body is `{\"detail\": ...}`.\n- Express error middleware `(err, req, res, next)` becomes `@app.exception_handler(YourError)`. It receives `(request, exc)` and returns a response.\n\nYou can also override the 422 format by registering a handler for `RequestValidationError`.",
+     "code": "from fastapi import FastAPI, HTTPException, Request, status\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\nclass OutOfStock(Exception):\n    def __init__(self, sku: str):\n        self.sku = sku\n\n@app.exception_handler(OutOfStock)\nasync def out_of_stock_handler(request: Request, exc: OutOfStock):\n    return JSONResponse(status_code=409, content={\"error\": f\"{exc.sku} sold out\"})\n\n@app.get(\"/items/{sku}\")\ndef get_item(sku: str):\n    if sku not in STOCK:\n        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=\"Item not found\")\n    if STOCK[sku] == 0:\n        raise OutOfStock(sku)\n    return {\"sku\": sku, \"qty\": STOCK[sku]}",
+     "code_language": "python",
+     "minutes": 4
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this endpoint return when the client sends `PATCH /users/1` with the JSON body `{\"age\": null}`? Explain why, and how the result would differ without `exclude_unset=True`.",
+     "code": "class UserPatch(BaseModel):\n    name: str | None = None\n    age: int | None = None\n\n@app.patch(\"/users/{user_id}\")\ndef patch(user_id: int, body: UserPatch):\n    return body.model_dump(exclude_unset=True)",
+     "code_language": "python",
+     "key_points": [
+      "Returns {\"age\": null}: only the field the client actually sent is included",
+      "exclude_unset drops fields that were not provided in the request, so name is absent",
+      "An explicit null counts as set, so it is kept (this lets a client clear a value)",
+      "Without exclude_unset it would return {\"name\": null, \"age\": null}, so you could not tell unsent from null"
+     ],
+     "options": [
+      {
+       "text": "{\"age\": null}. Only fields the client sent are included, and an explicit null counts as sent.",
+       "correct": true,
+       "feedback": "Correct: exclude_unset tracks which fields were provided, and an explicit null is provided."
+      },
+      {
+       "text": "{} because null values are always dropped from the dump.",
+       "correct": false,
+       "feedback": "Only exclude_none=True drops nulls; exclude_unset keeps explicitly sent nulls."
+      },
+      {
+       "text": "{\"name\": null, \"age\": null} because all model fields are always included.",
+       "correct": false,
+       "feedback": "That is the output without exclude_unset=True, not with it."
+      },
+      {
+       "text": "A 422 error because age is an int and null is not allowed.",
+       "correct": false,
+       "feedback": "The annotation is int | None, so null is valid."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This endpoint creates a user. A security reviewer says it leaks sensitive data to API clients. Where is the bug and how do you fix it?",
+     "code": "class UserCreate(BaseModel):\n    email: str\n    password: str\n\nclass UserRead(BaseModel):\n    id: int\n    email: str\n\n@app.post(\"/users\", status_code=201)\ndef create_user(user: UserCreate):\n    return {\"id\": 1, **user.model_dump()}",
+     "code_language": "python",
+     "key_points": [
+      "The route has no response_model (or return annotation), so nothing filters the output",
+      "The returned dict includes password because model_dump() includes every field",
+      "Fix: add response_model=UserRead so FastAPI strips fields not in UserRead",
+      "Better still, never put the plain password in the returned data and hash it before storing"
+     ],
+     "options": [
+      {
+       "text": "There is no response_model=UserRead, so the returned dict, including password, is sent to the client unfiltered.",
+       "correct": true,
+       "feedback": "Correct: UserRead is defined but never attached to the route, so no filtering happens."
+      },
+      {
+       "text": "status_code=201 makes FastAPI include request fields in the response.",
+       "correct": false,
+       "feedback": "The status code has no effect on which fields are returned."
+      },
+      {
+       "text": "UserCreate should inherit from UserRead so the password is hidden.",
+       "correct": false,
+       "feedback": "Inheritance does not hide fields; it would add them to the input model."
+      },
+      {
+       "text": "model_dump() raises an error because password is a reserved field name.",
+       "correct": false,
+       "feedback": "password is an ordinary field name and model_dump() works normally."
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "Dependency Injection and Async",
+   "cards": [
+    {
+     "title": "Depends(): reusable parameters, auth, and shared resources",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "In Express you share logic with a middleware chain: `(req, res, next)` mutates `req` and calls `next()`. FastAPI uses **dependency injection** instead. You write a plain function, and an endpoint declares `Depends(fn)` as a parameter. FastAPI calls the function and passes the **return value** in.\n\n- The dependency's own parameters are parsed like endpoint parameters (query, header, body) and show up in `/docs`.\n- Nothing is attached to `req`, so everything stays typed and explicit.\n- Within one request, the same dependency is called once and its result is cached and shared.\n- Use `Annotated[..., Depends(...)]` to create a reusable alias, like a type alias in TS.\n\nTypical uses are pagination params, `get_current_user`, DB sessions, and settings.",
+     "code": "from typing import Annotated\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef pagination(skip: int = 0, limit: int = 10):\n    return {'skip': skip, 'limit': limit}\n\nPage = Annotated[dict, Depends(pagination)]\n\n@app.get('/items')\ndef list_items(page: Page):\n    return page  # GET /items?skip=5 -> {'skip': 5, 'limit': 10}",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Dependencies with yield: setup and teardown",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "You already know the need: open a resource per request and always release it, which in Express means cleanup in `res.on('finish')` or in a `finally`. In FastAPI, a dependency can be a **generator**. Code before `yield` is setup, the yielded value is injected, and code after `yield` is teardown.\n\nDifferences from what you know:\n- Teardown is declared next to setup, so you don't need event hooks.\n- If the endpoint raises, the exception is re-raised at the `yield`, so wrap it in `try/finally` to guarantee cleanup.\n- This is the standard pattern for DB sessions (module 5).",
+     "code": "def get_client():\n    client = make_client()      # setup, runs before the endpoint\n    try:\n        yield client            # injected into the endpoint\n    finally:\n        client.close()          # teardown, always runs\n\n@app.get('/ping')\ndef ping(client = Depends(get_client)):\n    return client.ping()",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Class dependencies, sub-dependencies, and router/app-level dependencies",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "**Class dependencies:** any callable works in `Depends`, including a class. FastAPI reads `__init__` parameters like function parameters and injects an instance. It's handy for grouping related params.\n\n**Sub-dependencies:** a dependency can itself use `Depends`. FastAPI resolves the whole graph, so `get_admin` can build on `get_user`, which builds on `get_token`. Each is computed once per request.\n\n**Router-level and app-level:** pass `dependencies=[Depends(...)]` to an endpoint decorator, `APIRouter`, or `FastAPI`. This is roughly `router.use(mw)` / `app.use(mw)` in Express, but for dependencies whose return value you don't need. Use it for guards and checks.",
+     "code": "class Pager:\n    def __init__(self, skip: int = 0, limit: int = 10):\n        self.skip, self.limit = skip, limit\n\ndef get_user(token: str = Header()):\n    return decode(token)\n\ndef get_admin(user = Depends(get_user)):   # sub-dependency\n    if not user.is_admin:\n        raise HTTPException(403)\n    return user\n\nrouter = APIRouter(prefix='/admin', dependencies=[Depends(get_admin)])\n\n@router.get('/users')\ndef users(pager: Pager = Depends()):\n    return {'skip': pager.skip}",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "async/await: same syntax, different runtime rules",
+     "transfer": "similar",
+     "transfer_from": "JavaScript",
+     "body": "`async def` and `await` read just like `async function` and `await`, and the event loop idea is the same. The differences matter:\n\n- **No implicit promises.** Calling an `async def` function returns a *coroutine object* that has **not started**. Nothing runs until you `await` it or schedule it. Forgetting `await` is a silent bug (Python only warns). In JS the promise starts running immediately.\n- `await` only works inside `async def`. There is no top-level await in normal modules.\n- `Promise.all` is `asyncio.gather`. `asyncio.create_task` is the closest thing to starting a promise eagerly.\n- The loop is the `asyncio` library, not built into the runtime. Uvicorn starts it for you.\n- Libraries are split: sync ones (`requests`) and async ones (`httpx`, `asyncpg`). Inside `async def`, use the async ones.",
+     "code": "import asyncio, httpx\n\nasync def fetch_both():\n    async with httpx.AsyncClient() as c:\n        a, b = await asyncio.gather(c.get(URL_A), c.get(URL_B))  # like Promise.all\n    return a.json(), b.json()\n\nasync def one():\n    return 1\n\none()          # coroutine object, NOT executed (no implicit promise)\nawait one()     # runs and gives 1 (inside async def only)",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "async def vs def endpoints: threadpool and blocking the loop",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "You already know the rule from Node: **never block the event loop**. Python has the same problem, but FastAPI adds a safety net that Node lacks:\n\n- `async def` endpoint: runs **on the event loop**. Blocking calls (`time.sleep`, `requests.get`, a sync DB driver) freeze every other request.\n- plain `def` endpoint: FastAPI runs it in a **threadpool**, so blocking code is fine and the loop stays free.\n\nRules of thumb:\n- Use `async def` only if you `await` async libraries inside.\n- If you use sync libraries (a sync ORM, `requests`), use plain `def`.\n- The same applies to dependencies: `def` ones go to the threadpool, `async def` ones run on the loop.\n- CPU-heavy work blocks either way (the GIL). Use a process pool or a job queue.",
+     "code": "import time, httpx\n\n@app.get('/a')\nasync def a():\n    await asyncio.sleep(1)       # good: yields to the loop\n\n@app.get('/b')\ndef b():\n    time.sleep(1)                # ok: runs in a threadpool thread\n\n@app.get('/c')\nasync def c():\n    time.sleep(1)                # BAD: blocks the whole loop",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Middleware and CORS",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is the Express `app.use` idea. Instead of `next()`, you get `call_next`, which you `await` to get the response. Code before it sees the request and code after it sees the response.\n\nDifferences:\n- Use `@app.middleware('http')` for simple cases, or `app.add_middleware(...)` for class-based ones.\n- Order is reversed from what you may expect: the **last** one added is the **outermost**.\n- CORS is the equivalent of the `cors` npm package: `CORSMiddleware`. Use explicit origins when you send cookies or credentials, because `*` is not allowed with credentials.\n- For per-route logic (auth, params), prefer dependencies over middleware.",
+     "code": "import time\nfrom fastapi import Request\nfrom fastapi.middleware.cors import CORSMiddleware\n\n@app.middleware('http')\nasync def timing(request: Request, call_next):\n    start = time.perf_counter()\n    response = await call_next(request)\n    response.headers['X-Process-Time'] = str(time.perf_counter() - start)\n    return response\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=['http://localhost:5173'],  # your React dev server\n    allow_methods=['*'],\n    allow_headers=['*'],\n)",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Lifespan events: startup and shutdown",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "In Node you create pools and clients before `server.listen` and close them in a `SIGTERM` handler. FastAPI puts both halves in one place: a **lifespan** async context manager, using the same `yield` split as dependencies.\n\n- Code before `yield` runs once at startup. Code after runs once at shutdown.\n- Store shared resources on `app.state`, or in a module-level variable.\n- Pass it as `FastAPI(lifespan=lifespan)`.\n- The older `@app.on_event('startup')` still exists but is deprecated, so don't use it in new code.",
+     "code": "from contextlib import asynccontextmanager\nimport httpx\nfrom fastapi import FastAPI, Request\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    app.state.http = httpx.AsyncClient()   # startup\n    yield\n    await app.state.http.aclose()          # shutdown\n\napp = FastAPI(lifespan=lifespan)\n\n@app.get('/proxy')\nasync def proxy(request: Request):\n    r = await request.app.state.http.get('https://example.com')\n    return {'status': r.status_code}",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Background tasks",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is the equivalent of the Node trick of calling `res.send()` and then continuing to do work (sending an email, writing an audit log), but formalized. Declare a `BackgroundTasks` parameter and call `add_task(fn, *args)`. The task runs **after the response is sent**.\n\nLimits:\n- It runs in the same process. If the server restarts, the task is lost, and there are no retries.\n- A plain `def` task runs in the threadpool and an `async def` task runs on the loop, with the same blocking rules as above.\n- For heavy or must-not-lose work, use a real queue (Celery, ARQ, RQ).",
+     "code": "from fastapi import BackgroundTasks\n\ndef send_welcome(email: str):\n    ...  # slow work, runs after the response\n\n@app.post('/signup', status_code=202)\ndef signup(email: str, tasks: BackgroundTasks):\n    tasks.add_task(send_welcome, email)\n    return {'queued': True}",
+     "code_language": "python",
+     "minutes": 3
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this code do for each request to `/items`, and in what order do the steps happen? What happens to the session if the query raises an exception?",
+     "code": "def get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n\n@app.get('/items')\ndef items(db = Depends(get_db)):\n    return db.query(Item).all()",
+     "code_language": "python",
+     "key_points": [
+      "FastAPI calls get_db for each request and runs the code up to yield, creating a session",
+      "The yielded session is injected into the endpoint as the db argument",
+      "The endpoint runs and uses the session",
+      "After the endpoint finishes, the code after yield runs and closes the session",
+      "If the query raises, the exception is re-raised at the yield and finally still closes the session"
+     ],
+     "options": [
+      {
+       "text": "A session is created per request and injected into the endpoint; after the endpoint finishes (even on error), the finally block closes it.",
+       "correct": true,
+       "feedback": "Correct: setup before yield, injection of the yielded value, and teardown in finally that runs even when the endpoint raises."
+      },
+      {
+       "text": "A single session is created at startup and shared by all requests; close() runs when the server shuts down.",
+       "correct": false,
+       "feedback": "That describes a lifespan resource; a yield dependency runs once per request."
+      },
+      {
+       "text": "The session is closed immediately at the yield, so the endpoint receives an already closed session.",
+       "correct": false,
+       "feedback": "Teardown after yield runs only after the endpoint has finished using the value."
+      },
+      {
+       "text": "If the query raises, finally is skipped because FastAPI catches the exception before it reaches the dependency.",
+       "correct": false,
+       "feedback": "The exception is re-raised inside the generator at the yield, so finally still runs."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This endpoint works when tested alone, but under concurrent load the whole API becomes slow and unresponsive, including unrelated routes. Where is the bug and how would you fix it?",
+     "code": "import requests\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/rates')\nasync def rates():\n    r = requests.get('https://api.example.com/rates')\n    return r.json()",
+     "code_language": "python",
+     "key_points": [
+      "requests.get is a blocking, synchronous call",
+      "Inside an async def endpoint it runs on the event loop and blocks all other requests",
+      "Fix by changing to a plain def endpoint (runs in the threadpool) or by using an async client such as httpx.AsyncClient with await",
+      "Using async def does not make a blocking library non-blocking"
+     ],
+     "options": [
+      {
+       "text": "The blocking requests.get call inside an async def endpoint freezes the event loop; use def, or httpx.AsyncClient with await.",
+       "correct": true,
+       "feedback": "Correct: blocking I/O on the event loop stalls every request; use a plain def or an async HTTP client."
+      },
+      {
+       "text": "The endpoint is missing await before r.json(), so it returns a coroutine.",
+       "correct": false,
+       "feedback": "r.json() on a requests response is synchronous and needs no await."
+      },
+      {
+       "text": "FastAPI does not allow async def endpoints to return dicts, so it must be declared with def.",
+       "correct": false,
+       "feedback": "async def endpoints can return dicts and are fine; the problem is the blocking call."
+      },
+      {
+       "text": "The route needs a BackgroundTasks parameter, otherwise the request is run on the wrong thread.",
+       "correct": false,
+       "feedback": "Background tasks are for work after the response and are unrelated to this blocking call."
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "title": "Databases with SQLModel/SQLAlchemy",
+   "cards": [
+    {
+     "title": "ORM vs raw SQL: mapping what you know",
+     "transfer": "similar",
+     "transfer_from": "SQL",
+     "body": "You already think in `SELECT ... WHERE ... ORDER BY ... LIMIT`. SQLAlchemy's `select()` is the same query written as chained Python calls, and the clause order is the one you know. **SQLModel** is a thin layer over SQLAlchemy and Pydantic. One class is both a table definition and a validated model.\n\nDifferences from raw SQL:\n- A class is a table. A class attribute is a column. A `Field(...)` carries `primary_key`, `index`, `foreign_key` and so on.\n- You build a statement object first, then run it with `session.exec(stmt)`. Nothing runs until then.\n- Results come back as model instances, not rows or dicts.\n- You can still run raw SQL with `text('...')` when the ORM gets in the way.",
+     "code": "from sqlmodel import SQLModel, Field, select\n\nclass Hero(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str = Field(index=True)\n    age: int | None = None\n\n# SELECT * FROM hero WHERE age > 30 ORDER BY name LIMIT 10\nstmt = select(Hero).where(Hero.age > 30).order_by(Hero.name).limit(10)",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Engine, session, and a get_session dependency",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "The **engine** is like a `pg.Pool` in Node: one per process, created at import time, holding connections. A **session** is one unit of work. It borrows a connection, tracks the objects you load or add, and holds a transaction until you `commit()`.\n\nYou create one session per request. You already know `Depends` with `yield` from module 4, so this is just that pattern: open the session, yield it, and close it when the request ends. `Annotated` gives you a reusable alias so endpoint signatures stay short.\n\n`SQLModel.metadata.create_all(engine)` creates tables. It is fine for prototypes, but use Alembic (see the migrations card) for real schemas.",
+     "code": "from typing import Annotated\nfrom fastapi import Depends\nfrom sqlmodel import Session, create_engine\n\nengine = create_engine('sqlite:///app.db', connect_args={'check_same_thread': False})\n\ndef get_session():\n    with Session(engine) as session:\n        yield session\n\nSessionDep = Annotated[Session, Depends(get_session)]",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Table models and Pydantic schemas",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "In TypeScript you would write `type User`, `CreateUserDto` and `PublicUser` and derive them with `Omit` or `Pick`. Here you use **inheritance** from a shared base to get the same result:\n\n- `table=True` marks the class that maps to a database table.\n- Classes without `table=True` are plain validating schemas for input and output.\n- Use `response_model` (module 3) with the public schema so `hashed_password` never leaves the server.\n\n**Gotcha:** `table=True` models do *not* validate on `__init__`. Build them from validated input with `Hero.model_validate(data, update={...})`.",
+     "code": "class HeroBase(SQLModel):\n    name: str = Field(index=True)\n    age: int | None = None\n\nclass Hero(HeroBase, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    hashed_password: str\n\nclass HeroCreate(HeroBase):\n    password: str\n\nclass HeroPublic(HeroBase):\n    id: int\n\nclass HeroUpdate(SQLModel):\n    name: str | None = None\n    age: int | None = None",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "CRUD endpoints with filters and pagination",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is the Express handler + SQL flow you know, with the session injected and the DB write done as add, commit and refresh.\n\n- **Create:** `add`, `commit`, then `refresh` to load generated values such as `id`.\n- **Read one:** `session.get(Hero, id)` looks up by primary key and returns `None` if missing. Raise `HTTPException(404)` in that case.\n- **List:** build the `select()` conditionally, then apply `offset` and `limit`. Cap `limit` with `Query(le=100)`.\n- **Update:** use `model_dump(exclude_unset=True)` and `sqlmodel_update()`, which is the PATCH pattern from module 3.\n- **Delete:** `session.delete(obj)` followed by `commit()`.",
+     "code": "@app.post('/heroes', response_model=HeroPublic, status_code=201)\ndef create(hero: HeroCreate, session: SessionDep):\n    db = Hero.model_validate(hero, update={'hashed_password': hash_password(hero.password)})\n    session.add(db); session.commit(); session.refresh(db)\n    return db\n\n@app.get('/heroes', response_model=list[HeroPublic])\ndef list_heroes(session: SessionDep, offset: int = 0,\n                limit: Annotated[int, Query(le=100)] = 20, min_age: int | None = None):\n    stmt = select(Hero)\n    if min_age is not None:\n        stmt = stmt.where(Hero.age >= min_age)\n    return session.exec(stmt.offset(offset).limit(limit)).all()\n\n@app.patch('/heroes/{hero_id}', response_model=HeroPublic)\ndef update(hero_id: int, patch: HeroUpdate, session: SessionDep):\n    hero = session.get(Hero, hero_id)\n    if not hero:\n        raise HTTPException(404, 'Hero not found')\n    hero.sqlmodel_update(patch.model_dump(exclude_unset=True))\n    session.add(hero); session.commit(); session.refresh(hero)\n    return hero\n\n@app.delete('/heroes/{hero_id}', status_code=204)\ndef delete(hero_id: int, session: SessionDep):\n    hero = session.get(Hero, hero_id)\n    if not hero:\n        raise HTTPException(404, 'Hero not found')\n    session.delete(hero); session.commit()",
+     "code_language": "python",
+     "minutes": 8
+    },
+    {
+     "title": "Relationships, joins, and avoiding N+1",
+     "transfer": "similar",
+     "transfer_from": "SQL",
+     "body": "Foreign keys and joins work as in SQL. `foreign_key='team.id'` is your `REFERENCES`, and `.join()` is your `JOIN`. SQLModel adds `Relationship()`, which gives you `hero.team` and `team.heroes` as Python attributes.\n\n**What is new is the N+1 trap.** Accessing a relationship attribute lazily fires one query per object. Looping over 100 teams and touching `team.heroes` costs 101 queries. Fix it by choosing the loading strategy up front:\n- `selectinload(Team.heroes)` runs one extra `WHERE team_id IN (...)` query. Use it for one-to-many.\n- `joinedload(...)` uses a single JOIN. Use it for many-to-one.\n- A plain `.join()` filters rows but does *not* load the relationship.",
+     "code": "from sqlmodel import Relationship\nfrom sqlalchemy.orm import selectinload\n\nclass Team(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str\n    heroes: list['Hero'] = Relationship(back_populates='team')\n\nclass Hero(HeroBase, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    team_id: int | None = Field(default=None, foreign_key='team.id')\n    team: Team | None = Relationship(back_populates='heroes')\n\n# filter via JOIN\nstmt = select(Hero).join(Team).where(Team.name == 'Avengers')\n# eager load: 2 queries total, not N+1\nstmt = select(Team).options(selectinload(Team.heroes))",
+     "code_language": "python",
+     "minutes": 7
+    },
+    {
+     "title": "Transactions, commit/rollback, and constraint errors",
+     "transfer": "same",
+     "transfer_from": "SQL",
+     "body": "It works like the SQL transactions you know: everything between begin and `commit()` is atomic. The session starts one automatically, `commit()` ends it, and `rollback()` undoes it. A constraint violation raises `IntegrityError`, which you catch and turn into a 409 or 422. After any DB error you must call `session.rollback()` before reusing the session.",
+     "code": "from sqlalchemy.exc import IntegrityError\n\ntry:\n    session.add(hero)\n    session.add(audit_entry)   # both or neither\n    session.commit()\nexcept IntegrityError:\n    session.rollback()\n    raise HTTPException(409, 'Hero name already exists')",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Migrations with Alembic",
+     "transfer": "similar",
+     "transfer_from": "SQL",
+     "body": "Migrations are versioned DDL scripts, the same idea as hand-written `ALTER TABLE` files. Alembic is the standard tool for SQLAlchemy. It can **autogenerate** a migration by diffing your models against the live database.\n\nSetup, once:\n1. Run `alembic init migrations`.\n2. In `migrations/env.py`, import your models and set `target_metadata = SQLModel.metadata`.\n3. Set the DB URL, preferably from your settings.\n4. Add `import sqlmodel` to `script.py.mako`, because generated scripts reference `sqlmodel.sql.sqltypes.AutoString`.\n\nEach `upgrade()` has a matching `downgrade()`. Always **read the generated script** before applying it. Autogenerate misses things such as column renames, which it sees as a drop plus an add.",
+     "code": "alembic revision --autogenerate -m \"add team table\"\nalembic upgrade head      # apply\nalembic downgrade -1      # roll back one step\nalembic current           # show the DB's version",
+     "code_language": "bash",
+     "minutes": 5
+    },
+    {
+     "title": "Sync vs async database drivers",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "In Node, every DB call is async. In FastAPI you have a choice, and the sync option is a good default.\n\n- **Sync** (`def` endpoints, `psycopg`, `Session`): FastAPI runs your endpoint in a threadpool, so the event loop is not blocked. It is simpler, and lazy loading works.\n- **Async** (`async def` endpoints, `asyncpg`, `AsyncSession`, `create_async_engine`): choose it when you have very many concurrent, I/O-bound requests, or when the rest of your endpoint already awaits other I/O.\n\nAsync catches:\n- Every query needs `await`.\n- Lazy loading raises `MissingGreenlet`, so eager-load relationships explicitly.\n- Never call a sync driver inside `async def`. It blocks the whole loop.\n- The driver URL changes, for example `postgresql+asyncpg://...`.",
+     "code": "from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession\n\nengine = create_async_engine('postgresql+asyncpg://user:pw@localhost/app')\n\nasync def get_session():\n    async with AsyncSession(engine, expire_on_commit=False) as session:\n        yield session\n\n@app.get('/heroes/{hero_id}')\nasync def read(hero_id: int, session: AsyncSession = Depends(get_session)):\n    return await session.get(Hero, hero_id)",
+     "code_language": "python",
+     "minutes": 5
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this code do, and how many SQL queries does it issue in total (assuming `ids` is a list of 50 team ids)? Why does the `selectinload` option matter?",
+     "code": "stmt = (\n    select(Team)\n    .where(Team.id.in_(ids))\n    .options(selectinload(Team.heroes))\n)\nteams = session.exec(stmt).all()\nreturn [\n    {'team': t.name, 'count': len(t.heroes)}\n    for t in teams\n]",
+     "code_language": "python",
+     "key_points": [
+      "It loads the teams whose id is in ids and returns each team's name with its hero count",
+      "It issues 2 queries: one for the teams, and one SELECT on hero with team_id IN (...) for all of them",
+      "Without selectinload, touching t.heroes would lazy-load per team, which is 1 + 50 queries (the N+1 problem)",
+      "The relationship is loaded eagerly before the loop, so the loop touches no database"
+     ],
+     "options": [
+      {
+       "text": "2 queries: one for the teams and one batched query for all their heroes, so there is no N+1.",
+       "correct": true,
+       "feedback": "selectinload fetches all related heroes in one extra IN query."
+      },
+      {
+       "text": "51 queries: one for the teams, then one per team for its heroes.",
+       "correct": false,
+       "feedback": "That is what lazy loading would do without the selectinload option."
+      },
+      {
+       "text": "1 query: selectinload rewrites it into a single JOIN.",
+       "correct": false,
+       "feedback": "That describes joinedload; selectinload issues a second SELECT ... IN query."
+      },
+      {
+       "text": "0 queries until the response is serialized, because select() is lazy.",
+       "correct": false,
+       "feedback": "session.exec(...).all() runs the query immediately."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This endpoint is supposed to create a hero and return it with its generated id. When called, it fails or returns wrong data, and nothing is saved. Where is the bug?",
+     "code": "@app.post('/heroes', response_model=HeroPublic, status_code=201)\ndef create_hero(hero: HeroCreate, session: SessionDep):\n    db_hero = Hero.model_validate(hero)\n    session.add(db_hero)\n    return db_hero",
+     "code_language": "python",
+     "key_points": [
+      "There is no session.commit(), so the insert is never committed and is rolled back when the session closes",
+      "There is no session.refresh(db_hero), so id is still None",
+      "HeroPublic requires id: int, so response validation fails or the id comes back missing",
+      "Fix: add session.commit() and session.refresh(db_hero) before returning"
+     ],
+     "options": [
+      {
+       "text": "It never calls session.commit() and session.refresh(), so nothing is saved and id stays None, which breaks HeroPublic.",
+       "correct": true,
+       "feedback": "Without commit the transaction rolls back on close, and without refresh the generated id is not loaded."
+      },
+      {
+       "text": "Hero.model_validate cannot be used with a table=True model.",
+       "correct": false,
+       "feedback": "model_validate is the recommended way to build table models from validated input."
+      },
+      {
+       "text": "The endpoint must be async def to use the session.",
+       "correct": false,
+       "feedback": "A sync def endpoint with a sync Session works fine and runs in the threadpool."
+      },
+      {
+       "text": "status_code=201 is not allowed together with response_model.",
+       "correct": false,
+       "feedback": "The two options are independent and are commonly used together."
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "title": "Authentication and Security",
+   "cards": [
+    {
+     "title": "Security utilities and the Authorize button",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "In Express you write a middleware that reads `req.headers.authorization`. FastAPI instead has **security scheme objects** that you use as dependencies. They do two jobs:\n\n1. At runtime they pull the credential out of the request. A missing header returns `401` before your handler runs.\n2. They register the scheme in `openapi.json`, so Swagger UI at `/docs` shows an **Authorize** button and sends the token on every `Try it out` call.\n\nThe common ones are `OAuth2PasswordBearer`, `HTTPBasic`, `HTTPBearer` and `APIKeyHeader`. Note that the scheme only *extracts* the token. It does not verify it. Verification is your code, covered in the next cards.",
+     "code": "from typing import Annotated\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import OAuth2PasswordBearer\n\napp = FastAPI()\noauth2_scheme = OAuth2PasswordBearer(tokenUrl='token')\n\n@app.get('/items')\nasync def items(token: Annotated[str, Depends(oauth2_scheme)]):\n    return {'token': token}  # 'Bearer abc' -> 'abc'; no header -> 401",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Password hashing",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "The rule is the same as with `bcrypt` or `argon2` in Node: store only a salted hash, and compare with the library's verify function, never with `==`.\n\nDifferences:\n- The current FastAPI docs use **pwdlib**. Install it with `pip install 'pwdlib[argon2]'`. `PasswordHash.recommended()` gives you Argon2id.\n- The salt and parameters are embedded in the hash string, so you store a single column.\n- `passlib` is old and unmaintained. Avoid it in new code.\n- Hashing is CPU-bound and slow on purpose. In an `async def` handler it blocks the event loop, so use a plain `def` endpoint or run it in a threadpool (see module 4).",
+     "code": "from pwdlib import PasswordHash\n\npassword_hash = PasswordHash.recommended()\n\ndef hash_password(plain: str) -> str:\n    return password_hash.hash(plain)\n\ndef verify_password(plain: str, hashed: str) -> bool:\n    return password_hash.verify(plain, hashed)",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "OAuth2 password flow: OAuth2PasswordBearer and OAuth2PasswordRequestForm",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "This is the flow that makes the **Authorize** dialog work:\n\n- `OAuth2PasswordBearer(tokenUrl='token')` tells the docs which endpoint issues tokens. It also reads the `Authorization: Bearer <token>` header.\n- The login endpoint takes `OAuth2PasswordRequestForm`. The OAuth2 spec requires **form-encoded** data with fields `username` and `password`, not JSON. Install `python-multipart` for this. Your React login call must send `URLSearchParams`.\n- On success, return `{'access_token': ..., 'token_type': 'bearer'}`. Those exact keys are what Swagger UI expects.\n- On failure, raise `HTTPException(401)` with a `WWW-Authenticate: Bearer` header. Use the same message for an unknown user and a wrong password, so you don't reveal which usernames exist.",
+     "code": "from fastapi import HTTPException\nfrom fastapi.security import OAuth2PasswordRequestForm\n\n@app.post('/token')\ndef login(form: Annotated[OAuth2PasswordRequestForm, Depends()], session: SessionDep):\n    user = session.exec(select(User).where(User.email == form.username)).first()\n    if not user or not verify_password(form.password, user.hashed_password):\n        raise HTTPException(\n            status_code=401,\n            detail='Incorrect username or password',\n            headers={'WWW-Authenticate': 'Bearer'},\n        )\n    return {'access_token': create_access_token(str(user.id)), 'token_type': 'bearer'}",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Issuing and verifying JWTs",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "**PyJWT** (`pip install pyjwt`) maps almost one to one onto `jsonwebtoken`: `jwt.sign` becomes `jwt.encode` and `jwt.verify` becomes `jwt.decode`.\n\nDifferences:\n- `exp` is a `datetime` in UTC, not a seconds string like `'30m'`. PyJWT converts it and checks it on decode.\n- `decode` **requires** the `algorithms=[...]` list. Never pass `options={'verify_signature': False}` in app code.\n- Errors are exceptions: catch `jwt.InvalidTokenError`, which also covers `ExpiredSignatureError`.\n- Keep `sub` a string. Newer PyJWT versions reject a non-string `sub`.",
+     "code": "import jwt\nfrom datetime import datetime, timedelta, timezone\n\ndef create_access_token(sub: str) -> str:\n    exp = datetime.now(timezone.utc) + timedelta(minutes=30)\n    return jwt.encode({'sub': sub, 'exp': exp}, settings.secret_key, algorithm='HS256')\n\ndef read_token(token: str) -> str:\n    payload = jwt.decode(token, settings.secret_key, algorithms=['HS256'])\n    return payload['sub']",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "get_current_user and protecting routes",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is your Express `authenticate` middleware that sets `req.user`, rewritten as a dependency. Instead of mutating `req`, the dependency **returns** the user, and any handler that declares it gets the user.\n\nDifferences:\n- It is opt-in per route, router or app via `Depends`, not a position in a middleware chain.\n- It can itself depend on `oauth2_scheme` and on the DB session. FastAPI resolves the sub-dependencies for you.\n- Wrap it in an `Annotated` alias such as `CurrentUser` and reuse the alias everywhere.\n- Use `dependencies=[Depends(get_current_user)]` on a router when you need the check but not the value.",
+     "code": "async def get_current_user(\n    token: Annotated[str, Depends(oauth2_scheme)], session: SessionDep\n) -> User:\n    try:\n        user_id = int(read_token(token))\n    except (jwt.InvalidTokenError, ValueError):\n        raise HTTPException(401, 'Invalid token', headers={'WWW-Authenticate': 'Bearer'})\n    user = session.get(User, user_id)\n    if not user:\n        raise HTTPException(401, 'User not found')\n    return user\n\nCurrentUser = Annotated[User, Depends(get_current_user)]\n\n@app.get('/users/me', response_model=UserRead)\ndef me(user: CurrentUser):\n    return user",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Roles, permissions and OAuth2 scopes",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "**Roles** use a dependency factory. It is a function that returns a dependency, like an Express `requireRole('admin')` closure. Return `403` when the user is authenticated but not allowed.\n\n**OAuth2 scopes** are the standard version of this, and they show up in the docs:\n1. Declare them: `OAuth2PasswordBearer(tokenUrl='token', scopes={'items:read': 'Read items'})`.\n2. Put the granted scopes into the JWT, for example a `scopes` claim.\n3. Protect a route with `Security(get_current_user, scopes=['items:read'])`. Inside the dependency, `SecurityScopes` gives you the required list to compare against the token's scopes.\n\nSwagger's Authorize dialog then shows checkboxes for the scopes. A simple role column is often enough. Reach for scopes when third parties or fine-grained permissions are involved.",
+     "code": "def require_role(role: str):\n    def checker(user: CurrentUser) -> User:\n        if user.role != role:\n            raise HTTPException(403, 'Not enough permissions')\n        return user\n    return checker\n\n@app.delete('/users/{user_id}', dependencies=[Depends(require_role('admin'))])\ndef delete_user(user_id: int, session: SessionDep):\n    ...",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Settings and secrets with pydantic-settings",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This replaces `dotenv` plus `process.env.X`. A `BaseSettings` class (`pip install pydantic-settings`) reads environment variables and an optional `.env` file, then **validates and converts types** like any Pydantic model.\n\nDifferences from `process.env`:\n- Env var names match field names case-insensitively, so `SECRET_KEY` fills `secret_key`.\n- Types are converted: `ACCESS_TOKEN_MINUTES=30` becomes an `int`. A missing required field fails at startup instead of at 3 a.m. with `undefined`.\n- Complex values such as lists are parsed from JSON, e.g. `CORS_ORIGINS='[\"http://localhost:5173\"]'`.\n- Use a cached `get_settings()` dependency so tests can override it with `dependency_overrides`.\n- Keep `.env` out of git. Generate the key with `openssl rand -hex 32`.",
+     "code": "from functools import lru_cache\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_file='.env')\n    secret_key: str                      # required, no default\n    access_token_minutes: int = 30\n    cors_origins: list[str] = ['http://localhost:5173']\n\n@lru_cache\ndef get_settings() -> Settings:\n    return Settings()\n\nsettings = get_settings()",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "CORS for a React front end",
+     "transfer": "same",
+     "transfer_from": "Node.js",
+     "body": "`CORSMiddleware` works like Express's `cors()` package: add it once with `app.add_middleware`, list your React origin (e.g. Vite's `http://localhost:5173`), and the browser preflight is handled for you. Don't combine `allow_origins=['*']` with `allow_credentials=True`; list explicit origins instead.",
+     "code": "from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=settings.cors_origins,\n    allow_credentials=True,\n    allow_methods=['*'],\n    allow_headers=['*'],  # includes Authorization\n)",
+     "code_language": "python",
+     "minutes": 2
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What happens when a client calls `GET /me` with no `Authorization` header, and what happens when it sends `Authorization: Bearer abc`? Is the token validated?",
+     "code": "oauth2_scheme = OAuth2PasswordBearer(tokenUrl='token')\n\n@app.get('/me')\ndef me(token: Annotated[str, Depends(oauth2_scheme)]):\n    return {'token': token}",
+     "code_language": "python",
+     "key_points": [
+      "Without the header, the dependency raises 401 Not authenticated and the handler never runs",
+      "With 'Bearer abc', the handler runs and returns {'token': 'abc'}, with the Bearer prefix stripped",
+      "The token is NOT validated: OAuth2PasswordBearer only extracts it",
+      "Real verification (JWT decode, user lookup) must be done in a dependency like get_current_user",
+      "It also adds the Authorize button to /docs and registers the scheme in openapi.json"
+     ],
+     "options": [
+      {
+       "text": "No header gives 401 and the handler does not run. With the header it returns {'token': 'abc'}, and the token is not verified.",
+       "correct": true,
+       "feedback": "Correct: the scheme only extracts the bearer token, and verifying it is your job."
+      },
+      {
+       "text": "No header gives 401. With the header, FastAPI verifies the token's signature and returns 401 if it is invalid.",
+       "correct": false,
+       "feedback": "FastAPI never verifies tokens by itself; the scheme only extracts the string."
+      },
+      {
+       "text": "No header makes token None and the handler returns {'token': null}.",
+       "correct": false,
+       "feedback": "A missing header makes the scheme raise 401 (auto_error=True by default), so the handler never runs."
+      },
+      {
+       "text": "Both calls return {'token': 'abc'} because the token is read from the query string.",
+       "correct": false,
+       "feedback": "The token is read from the Authorization header, not the query string."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This dependency is meant to authenticate users from a JWT. Where is the security bug?",
+     "code": "def get_current_user(\n    token: Annotated[str, Depends(oauth2_scheme)], session: SessionDep\n) -> User:\n    payload = jwt.decode(\n        token,\n        settings.secret_key,\n        algorithms=['HS256'],\n        options={'verify_signature': False},\n    )\n    user = session.get(User, int(payload['sub']))\n    if not user:\n        raise HTTPException(401, 'User not found')\n    return user",
+     "code_language": "python",
+     "key_points": [
+      "options={'verify_signature': False} disables signature checking",
+      "Anyone can forge a token with any sub and be authenticated as that user",
+      "Remove the options argument so jwt.decode verifies signature and exp",
+      "Also catch jwt.InvalidTokenError and turn it into a 401"
+     ],
+     "options": [
+      {
+       "text": "The signature check is turned off via verify_signature=False, so anyone can forge a token for any user.",
+       "correct": true,
+       "feedback": "Correct: without signature verification, the claims in the token can't be trusted."
+      },
+      {
+       "text": "algorithms=['HS256'] is wrong, because jwt.decode must not receive an algorithms list.",
+       "correct": false,
+       "feedback": "PyJWT requires the algorithms list when decoding; passing it is correct."
+      },
+      {
+       "text": "The dependency should be async def, otherwise the JWT is not decoded.",
+       "correct": false,
+       "feedback": "Sync dependencies work fine; FastAPI runs them in a threadpool."
+      },
+      {
+       "text": "session.get(User, ...) should be called before decoding the token.",
+       "correct": false,
+       "feedback": "Order is correct: you need the decoded sub to look up the user."
+      }
+     ]
+    }
+   ]
+  },
+  "6": {
+   "title": "Testing, Documentation, and Deployment",
+   "cards": [
+    {
+     "title": "pytest basics: plain assert and fixtures",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Same idea as Jest/Vitest: you write test functions and a runner discovers them. The differences:\n\n- **Discovery by name**: files `test_*.py`, functions `test_*`. There is no `describe`/`it`, just functions (group them in files or classes).\n- **Plain `assert`**: no `expect(...).toBe(...)`. pytest rewrites the assert so failures show both sides of the comparison.\n- **Fixtures replace `beforeEach`/`afterEach`**: a function marked `@pytest.fixture` is injected by *parameter name*. Code after `yield` is the teardown. Fixtures can depend on other fixtures, which is a lot like `Depends()`.\n- Shared fixtures live in `conftest.py`, with no imports needed.\n\nRun with `pytest` (or `pytest -k name -x`).",
+     "code": "import pytest\n\n@pytest.fixture\ndef numbers():\n    data = [1, 2, 3]   # setup\n    yield data         # the test runs here\n    data.clear()       # teardown\n\ndef test_sum(numbers):\n    assert sum(numbers) == 6\n    assert 4 not in numbers",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "TestClient and httpx AsyncClient",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "`TestClient` plays the role of `supertest`: it calls your ASGI app **in-process**, with no server or port. It is built on `httpx`, so the API feels like `fetch`/axios: `client.get(...)`, `client.post(url, json=...)`, then `r.status_code` and `r.json()`.\n\nWhen the test itself must be `async` (for example, to await async DB calls), use `httpx.AsyncClient` with `ASGITransport`. Mark the test with `@pytest.mark.anyio` (or use pytest-asyncio).\n\nInstall with `pip install httpx pytest anyio`.",
+     "code": "from fastapi.testclient import TestClient\nimport httpx, pytest\nfrom app.main import app\n\nclient = TestClient(app)\n\ndef test_read_item():\n    r = client.get(\"/items/1\")\n    assert r.status_code == 200\n    assert r.json()[\"id\"] == 1\n\n@pytest.mark.anyio\nasync def test_async():\n    transport = httpx.ASGITransport(app=app)\n    async with httpx.AsyncClient(transport=transport, base_url=\"http://test\") as ac:\n        r = await ac.get(\"/items/1\")\n    assert r.status_code == 200",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Overriding dependencies with app.dependency_overrides",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "This is your `jest.mock(...)` or Express-middleware-stubbing moment, but cleaner. Because every DB session and auth check goes through `Depends()`, you can swap any dependency in tests **without patching imports**.\n\n`app.dependency_overrides` is a dict: **key = the original dependency function, value = the replacement**. The replacement can take its own parameters and can itself `yield`.\n\nAlways clear overrides afterwards, because `app` is a global shared by all tests.",
+     "code": "from app.main import app\nfrom app.deps import get_current_user\n\ndef fake_user():\n    return User(id=1, email=\"t@example.com\", role=\"admin\")\n\n@pytest.fixture\ndef client():\n    app.dependency_overrides[get_current_user] = fake_user\n    with TestClient(app) as c:\n        yield c\n    app.dependency_overrides.clear()",
+     "code_language": "python",
+     "minutes": 4
+    },
+    {
+     "title": "Test database and per-test transaction rollback",
+     "transfer": "similar",
+     "transfer_from": "SQL",
+     "body": "You know the trade-off: a fresh DB per test is slow, a shared one leaks state. The standard solution is **one transaction per test, rolled back at the end**.\n\n1. Create tables once per session (`SQLModel.metadata.create_all`) against a separate test database (a Postgres test DB, or SQLite for simple cases).\n2. In a fixture, open a connection and begin an outer transaction, bind a `Session` to it, and yield.\n3. After the test, roll back. Nothing persists.\n\n`join_transaction_mode=\"create_savepoint\"` lets your endpoint code call `session.commit()` without ending the outer transaction. Then override `get_session` (previous card) to return this session.",
+     "code": "@pytest.fixture(scope=\"session\")\ndef engine():\n    eng = create_engine(TEST_DATABASE_URL)\n    SQLModel.metadata.create_all(eng)\n    return eng\n\n@pytest.fixture\ndef session(engine):\n    conn = engine.connect()\n    tx = conn.begin()\n    s = Session(bind=conn, join_transaction_mode=\"create_savepoint\")\n    yield s\n    s.close()\n    tx.rollback()\n    conn.close()\n\n@pytest.fixture\ndef client(session):\n    app.dependency_overrides[get_session] = lambda: session\n    with TestClient(app) as c:\n        yield c\n    app.dependency_overrides.clear()",
+     "code_language": "python",
+     "minutes": 6
+    },
+    {
+     "title": "Improving OpenAPI metadata",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Express has no built-in contract, but FastAPI generates `openapi.json` from your code, and `/docs` renders it. Better metadata gives better docs *and* a better generated client.\n\n- **Per route**: `summary`, `description` (the docstring also works and supports Markdown), `tags`, `response_description`, `status_code`.\n- **Extra response codes**: `responses={404: {...}, 409: {...}}`. These document errors that your code raises via `HTTPException`. FastAPI can't infer them.\n- **Examples**: `Field(examples=[...])` on model fields, which show up in Swagger UI's \"Try it out\".\n- **App-level**: `FastAPI(title=..., version=..., description=...)`.\n- Set `operation_id` (or a custom `generate_unique_id_function`) to get clean function names in generated clients.",
+     "code": "class ItemCreate(BaseModel):\n    name: str = Field(examples=[\"Widget\"])\n    price: float = Field(gt=0, examples=[9.99])\n\n@app.post(\n    \"/items\",\n    response_model=ItemRead,\n    status_code=201,\n    summary=\"Create an item\",\n    tags=[\"items\"],\n    operation_id=\"createItem\",\n    responses={409: {\"description\": \"An item with this name already exists\"}},\n)\ndef create_item(item: ItemCreate):\n    \"\"\"Create an item. Names must be unique.\"\"\"\n    ...",
+     "code_language": "python",
+     "minutes": 5
+    },
+    {
+     "title": "Generating a typed TypeScript client for React",
+     "transfer": "similar",
+     "transfer_from": "TypeScript",
+     "body": "This is the payoff of the Python-side typing: your React app gets types **generated from the backend**, so there's no hand-written interface duplication (the same goal as tRPC or shared zod schemas, but via OpenAPI).\n\nWith the dev server running, generate types from `openapi.json`, then use a thin typed fetch wrapper. Re-run the generator whenever the API changes, ideally in CI, so a breaking backend change becomes a TypeScript compile error.\n\nOther options: `openapi-ts` (hey-api) generates a full SDK and React Query hooks.",
+     "code": "# generate types\nnpx openapi-typescript http://localhost:8000/openapi.json -o src/api/schema.d.ts\n\n// src/api/client.ts\nimport createClient from \"openapi-fetch\";\nimport type { paths } from \"./schema\";\n\nexport const api = createClient<paths>({ baseUrl: \"http://localhost:8000\" });\n\n// usage: body and response are fully typed\nconst { data, error } = await api.POST(\"/items\", {\n  body: { name: \"Widget\", price: 9.99 },\n});",
+     "code_language": "bash",
+     "minutes": 4
+    },
+    {
+     "title": "Uvicorn and Gunicorn workers",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Like Node, a Python process runs your event loop on **one core**. In Node you'd reach for `cluster` or PM2. In Python you run **multiple worker processes**.\n\n- `fastapi run app/main.py --workers 4` (or `uvicorn app.main:app --workers 4`) is the simple option.\n- Gunicorn as a process manager with Uvicorn workers adds restarts and graceful reloads: `gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4`.\n- Rule of thumb: workers \u2248 CPU cores. Under Kubernetes, many teams run **one worker per container** and scale with replicas.\n- Never use `--reload` or `fastapi dev` in production.\n- Each worker has its own memory and its own DB pool, so size pools accordingly.",
+     "code": "gunicorn app.main:app \\\n  -k uvicorn.workers.UvicornWorker \\\n  -w 4 -b 0.0.0.0:8000",
+     "code_language": "bash",
+     "minutes": 3
+    },
+    {
+     "title": "Dockerfile",
+     "transfer": "same",
+     "transfer_from": "Node.js",
+     "body": "It works like your Node image: copy the dependency manifest first for layer caching, install, copy the source, run. Use a slim base and bind to `0.0.0.0`, not `localhost`.",
+     "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app ./app\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
+     "code_language": "dockerfile",
+     "minutes": 2
+    },
+    {
+     "title": "Environment config",
+     "transfer": "same",
+     "transfer_from": "Node.js",
+     "body": "Same twelve-factor rule as in Node: config comes from environment variables, never from the image. You already have `pydantic-settings` from module 6, so in production inject `DATABASE_URL`, `SECRET_KEY` and the allowed CORS origins via `docker run -e`, Compose, or your platform's secret store. A `.env` file is for local development only, so keep it out of the image (`.dockerignore`) and out of git. Missing required settings should crash at startup, which `BaseSettings` does for you.",
+     "code": "docker run -p 8000:8000 \\\n  -e DATABASE_URL=postgresql+psycopg://user:pw@db/app \\\n  -e SECRET_KEY=change-me \\\n  myapi",
+     "code_language": "bash",
+     "minutes": 2
+    },
+    {
+     "title": "Logging",
+     "transfer": "similar",
+     "transfer_from": "Node.js",
+     "body": "Python's standard `logging` module plays the role of pino/winston. Differences from what you know:\n\n- Get a **named logger per module**: `logging.getLogger(__name__)`. Loggers form a hierarchy.\n- Configure once at startup with `logging.basicConfig(...)` (or `dictConfig`). Uvicorn already logs access lines to stdout.\n- Use `%s`-style lazy args (`logger.info(\"x %s\", x)`) and `logger.exception(...)` inside `except` to include the traceback.\n- In containers, log to **stdout**, ideally as JSON (e.g. `python-json-logger` or `structlog`) so your aggregator can parse it.",
+     "code": "import logging\n\nlogging.basicConfig(level=logging.INFO,\n                    format=\"%(asctime)s %(levelname)s %(name)s %(message)s\")\nlogger = logging.getLogger(__name__)\n\n@app.post(\"/items\", status_code=201)\ndef create_item(item: ItemCreate):\n    logger.info(\"creating item %s\", item.name)\n    try:\n        ...\n    except Exception:\n        logger.exception(\"create_item failed\")\n        raise",
+     "code_language": "python",
+     "minutes": 3
+    },
+    {
+     "title": "Health checks",
+     "transfer": "same",
+     "transfer_from": "Node.js",
+     "body": "Identical to an Express `/health` route: a cheap endpoint your orchestrator or load balancer polls. Keep **liveness** (process is up) separate from **readiness** (dependencies like the DB are reachable). Hide both from the public docs with `include_in_schema=False` if you like.",
+     "code": "from sqlalchemy import text\n\n@app.get(\"/health\", include_in_schema=False)\ndef health():\n    return {\"status\": \"ok\"}\n\n@app.get(\"/ready\", include_in_schema=False)\ndef ready(session: Session = Depends(get_session)):\n    session.exec(text(\"SELECT 1\"))\n    return {\"status\": \"ready\"}",
+     "code_language": "python",
+     "minutes": 2
+    },
+    {
+     "title": "Next steps: WebSockets, file uploads, streaming",
+     "transfer": "new",
+     "transfer_from": null,
+     "body": "Three features worth learning next, each a small step from what you have:\n\n- **WebSockets**: `@app.websocket(\"/ws\")` with `await ws.accept()`, `await ws.receive_text()` and `await ws.send_text()`. Dependencies work here too. Keep a list of connections for broadcasting.\n- **File uploads**: declare `file: UploadFile` (needs `python-multipart`). It's a spooled file with `.filename`, `.content_type` and async `.read()`. Request bodies become `multipart/form-data`, so no JSON body at the same time.\n- **Streaming**: return `StreamingResponse(generator, media_type=...)`. Use it for large downloads, server-sent events and LLM token streams. It is similar to piping a Node stream to `res`.",
+     "code": "from fastapi import UploadFile, WebSocket\nfrom fastapi.responses import StreamingResponse\n\n@app.post(\"/upload\")\nasync def upload(file: UploadFile):\n    data = await file.read()\n    return {\"name\": file.filename, \"size\": len(data)}\n\n@app.get(\"/stream\")\nasync def stream():\n    async def gen():\n        for i in range(5):\n            yield f\"chunk {i}\\n\"\n    return StreamingResponse(gen(), media_type=\"text/plain\")\n\n@app.websocket(\"/ws\")\nasync def ws_echo(ws: WebSocket):\n    await ws.accept()\n    while True:\n        await ws.send_text(await ws.receive_text())",
+     "code_language": "python",
+     "minutes": 5
+    }
+   ],
+   "exercises": [
+    {
+     "kind": "explain",
+     "prompt": "What does this fixture set up, and what happens to it after each test that uses `client`? Why is the last line important?",
+     "code": "@pytest.fixture\ndef client(session):\n    app.dependency_overrides[get_session] = lambda: session\n    with TestClient(app) as c:\n        yield c\n    app.dependency_overrides.clear()\n\ndef test_create(client):\n    r = client.post(\"/items\", json={\"name\": \"x\", \"price\": 1})\n    assert r.status_code == 201",
+     "code_language": "python",
+     "key_points": [
+      "It replaces the real get_session dependency with one that returns the test session fixture, so endpoints use the test DB",
+      "It yields an in-process TestClient to the test; code after yield is teardown that runs after each test",
+      "clear() removes the override so the global app does not leak the fake dependency into other tests",
+      "The test receives the client by parameter name (fixture injection), not through beforeEach-style shared variables"
+     ],
+     "options": [
+      {
+       "text": "It makes endpoints use the test session instead of the real DB for the test, then removes the override afterwards so the global app is clean for other tests.",
+       "correct": true,
+       "feedback": "Correct: the override swaps get_session, and clear() after the yield restores the app's normal dependencies."
+      },
+      {
+       "text": "It starts a real Uvicorn server on a port, and clear() shuts the server down.",
+       "correct": false,
+       "feedback": "TestClient calls the ASGI app in-process; no server or port is started."
+      },
+      {
+       "text": "It permanently replaces get_session in the source code so that production also uses the test session.",
+       "correct": false,
+       "feedback": "dependency_overrides only changes the in-memory dict on the app object, not your source or other processes."
+      },
+      {
+       "text": "It runs the test twice: once before the yield and once after the clear().",
+       "correct": false,
+       "feedback": "Code before yield is setup and code after is teardown; the test body runs once, at the yield."
+      }
+     ]
+    },
+    {
+     "kind": "find_bug",
+     "prompt": "This test is meant to run an admin-only endpoint as a fake admin user, but the real authentication still runs and the test gets a 401. Where is the bug?",
+     "code": "def fake_admin():\n    return User(id=1, role=\"admin\")\n\napp.dependency_overrides[fake_admin] = get_current_user\n\ndef test_admin_stats():\n    client = TestClient(app)\n    r = client.get(\"/admin/stats\")\n    assert r.status_code == 200",
+     "code_language": "python",
+     "key_points": [
+      "The dict is keyed by the original dependency and the value is the replacement",
+      "Here key and value are reversed: it should be dependency_overrides[get_current_user] = fake_admin",
+      "As written, FastAPI never looks up fake_admin as a dependency, so get_current_user still runs and returns 401",
+      "Overrides should also be cleared after the test"
+     ],
+     "options": [
+      {
+       "text": "The key and value are swapped: it should be `app.dependency_overrides[get_current_user] = fake_admin`.",
+       "correct": true,
+       "feedback": "Correct: the key is the original dependency FastAPI looks up, and the value is the replacement."
+      },
+      {
+       "text": "fake_admin must be declared `async def` for overrides to work.",
+       "correct": false,
+       "feedback": "Override functions can be plain sync or async functions."
+      },
+      {
+       "text": "TestClient cannot be used with overrides; AsyncClient is required.",
+       "correct": false,
+       "feedback": "Both TestClient and AsyncClient respect app.dependency_overrides."
+      },
+      {
+       "text": "The assert should compare r.json() instead of r.status_code.",
+       "correct": false,
+       "feedback": "The assertion is fine; the failure comes from the real auth dependency still running."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
