@@ -89,6 +89,14 @@ _GRADER_SYSTEM = """\
 You grade a learner's open answer to a programming exercise. Be fair and encouraging, but
 do not accept vague answers. The answer may be a voice transcription: ignore filler words
 and transcription errors. Write the feedback to the learner, in English, in plain text.
+
+Verdicts:
+- correct: the result is right and the reasoning holds, even if it is short or skips
+  minor points.
+- partial: the result is right but a key point is missing, or the reasoning is on the
+  right track but incomplete.
+- incorrect: the result is wrong, the reasoning behind a right result is wrong, or the
+  answer does not address the exercise.
 """
 
 

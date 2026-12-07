@@ -33,11 +33,14 @@ class AISettings(BaseSettings):
     grading_provider: Provider | None = None
     disabled: set[Capability] = Field(default_factory=set)
 
-    anthropic_generation_model: str = "claude-sonnet-5-5"
+    anthropic_generation_model: str = "claude-opus-5-5"
+    anthropic_generation_effort: str | None = "low"
+    """Opus at low effort wrote tighter modules than Sonnet at its default, at about the
+    same cost and faster (D15). Empty means the model's own default."""
     anthropic_grading_model: str = "claude-haiku-5-5"
-    openai_generation_model: str = "gpt-5.5"
-    openai_grading_model: str = "gpt-5.4-mini"
-    openai_transcription_model: str = "gpt-4o-mini-transcribe"
+    openai_generation_model: str = "gpt-6.1-terra"
+    openai_grading_model: str = "gpt-6-luna"
+    openai_transcription_model: str = "gpt-transcribe"
 
     def available(self) -> list[Provider]:
         keys = {Provider.ANTHROPIC: self.anthropic_api_key, Provider.OPENAI: self.openai_api_key}
@@ -68,7 +71,8 @@ def build_ai_services(settings: AISettings | None = None) -> AIServices:
             model = (
                 settings.anthropic_grading_model if grading else settings.anthropic_generation_model
             )
-            return ClaudeModel(claude, model)
+            effort = None if grading else settings.anthropic_generation_effort or None
+            return ClaudeModel(claude, model, effort=effort)
         if provider is Provider.OPENAI and gpt:
             model = settings.openai_grading_model if grading else settings.openai_generation_model
             return GPTModel(gpt, model)
@@ -76,7 +80,11 @@ def build_ai_services(settings: AISettings | None = None) -> AIServices:
 
     def batch(provider: Provider | None) -> BatchModel | None:
         if provider is Provider.ANTHROPIC and claude:
-            return ClaudeBatch(claude, settings.anthropic_generation_model)
+            return ClaudeBatch(
+                claude,
+                settings.anthropic_generation_model,
+                effort=settings.anthropic_generation_effort or None,
+            )
         if provider is Provider.OPENAI and gpt:
             return GPTBatch(gpt, settings.openai_generation_model)
         return None

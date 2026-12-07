@@ -11,18 +11,20 @@ from pydantic import BaseModel, ValidationError
 from learning_paths.core.ai import AIError, Prompt
 
 
-def _params(model: str, max_tokens: int, prompt: Prompt, schema: type[BaseModel]) -> dict[str, Any]:
+def _params(
+    model: str, max_tokens: int, prompt: Prompt, schema: type[BaseModel], effort: str | None
+) -> dict[str, Any]:
+    output_config: dict[str, Any] = {
+        "format": {"type": "json_schema", "schema": transform_schema(schema.model_json_schema())}
+    }
+    if effort is not None:
+        output_config["effort"] = effort
     return {
         "model": model,
         "max_tokens": max_tokens,
         "system": prompt.system,
         "messages": [{"role": "user", "content": prompt.user}],
-        "output_config": {
-            "format": {
-                "type": "json_schema",
-                "schema": transform_schema(schema.model_json_schema()),
-            }
-        },
+        "output_config": output_config,
     }
 
 
@@ -37,15 +39,23 @@ def _parse[T: BaseModel](message: Message, schema: type[T]) -> T:
 
 
 class ClaudeModel:
-    def __init__(self, client: AsyncAnthropic, model: str, *, max_tokens: int = 16_000) -> None:
+    def __init__(
+        self,
+        client: AsyncAnthropic,
+        model: str,
+        *,
+        effort: str | None = None,
+        max_tokens: int = 16_000,
+    ) -> None:
         self._client = client
         self._model = model
+        self._effort = effort
         self._max_tokens = max_tokens
 
     async def complete[T: BaseModel](self, prompt: Prompt, schema: type[T]) -> T:
         try:
             message = await self._client.messages.create(
-                **_params(self._model, self._max_tokens, prompt, schema)
+                **_params(self._model, self._max_tokens, prompt, schema, self._effort)
             )
         except anthropic.APIError as error:
             raise AIError(f"The AI service failed ({type(error).__name__}).") from error
@@ -53,14 +63,25 @@ class ClaudeModel:
 
 
 class ClaudeBatch:
-    def __init__(self, client: AsyncAnthropic, model: str, *, max_tokens: int = 16_000) -> None:
+    def __init__(
+        self,
+        client: AsyncAnthropic,
+        model: str,
+        *,
+        effort: str | None = None,
+        max_tokens: int = 16_000,
+    ) -> None:
         self._client = client
         self._model = model
+        self._effort = effort
         self._max_tokens = max_tokens
 
     async def submit(self, prompts: Mapping[str, Prompt], schema: type[BaseModel]) -> str:
         requests: list[Any] = [
-            {"custom_id": key, "params": _params(self._model, self._max_tokens, prompt, schema)}
+            {
+                "custom_id": key,
+                "params": _params(self._model, self._max_tokens, prompt, schema, self._effort),
+            }
             for key, prompt in prompts.items()
         ]
         try:

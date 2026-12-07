@@ -38,11 +38,12 @@ All optional. Put them in the environment or in a `.env` file.
 | `OPENAI_API_KEY` | | Enables OpenAI for generation and grading, and voice transcription. |
 | `LP_GENERATION_PROVIDER` | first key present | `anthropic` or `openai`. |
 | `LP_GRADING_PROVIDER` | first key present | `anthropic` or `openai`. |
-| `LP_ANTHROPIC_GENERATION_MODEL` | `claude-sonnet-5-5` | |
+| `LP_ANTHROPIC_GENERATION_MODEL` | `claude-opus-5-5` | |
+| `LP_ANTHROPIC_GENERATION_EFFORT` | `low` | `low` to `max`; empty for the model's default. |
 | `LP_ANTHROPIC_GRADING_MODEL` | `claude-haiku-5-5` | |
-| `LP_OPENAI_GENERATION_MODEL` | `gpt-5.5` | |
-| `LP_OPENAI_GRADING_MODEL` | `gpt-5.4-mini` | |
-| `LP_OPENAI_TRANSCRIPTION_MODEL` | `gpt-4o-mini-transcribe` | |
+| `LP_OPENAI_GENERATION_MODEL` | `gpt-6.1-terra` | |
+| `LP_OPENAI_GRADING_MODEL` | `gpt-6-luna` | |
+| `LP_OPENAI_TRANSCRIPTION_MODEL` | `gpt-transcribe` | |
 | `LP_DISABLED` | `[]` | Capabilities to switch off on purpose, as JSON: `["grading", "transcription"]`. Useful to see the fallbacks. |
 | `LP_DATABASE_URL` | `sqlite:///learning_paths.db` | |
 
