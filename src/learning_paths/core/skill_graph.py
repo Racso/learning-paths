@@ -1,4 +1,4 @@
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from importlib import resources
 from typing import Self
 
@@ -38,6 +38,9 @@ class SkillGraph:
         data_file = resources.files("learning_paths.core.data").joinpath("skills.json")
         return cls.from_json(data_file.read_bytes())
 
+    def __iter__(self) -> Iterator[Skill]:
+        return iter(self._by_id.values())
+
     def __len__(self) -> int:
         return len(self._by_id)
 
@@ -49,6 +52,12 @@ class SkillGraph:
             return self._by_id[skill_id]
         except KeyError:
             raise UnknownSkillError(skill_id) from None
+
+    def named(self, name: str) -> Skill:
+        try:
+            return next(skill for skill in self._by_id.values() if skill.name == name)
+        except StopIteration:
+            raise UnknownSkillError(name) from None
 
     def roots(self) -> list[Skill]:
         return list(self._children.get(None, []))

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros.html" import spinner %}
+{% block title %}Import CV · Learning Paths{% endblock %}
+{% block content %}
+<header class="lp-panel lp-rise">
+  <nav class="lp-crumbs"><a href="/me">Me</a> › Import CV</nav>
+  <h1 class="lp-title">Import from your CV</h1>
+  <p class="lp-muted">Paste it in. The AI proposes skills from the catalogue with a level and years; nothing is saved until you confirm.</p>
+</header>
+<section class="lp-panel lp-rise" style="--i:1" id="cv-box">
+  {% if can_read %}
+  <form class="lp-stack" hx-post="/me/cv" hx-target="#cv-proposal" hx-indicator="#cv-box" hx-disabled-elt="find button">
+    <textarea class="lp-input lp-textarea" name="cv" rows="10" placeholder="Paste your CV or LinkedIn summary" required minlength="20"></textarea>
+    <button class="lp-btn lp-btn--wide">Read it</button>
+  </form>
+  {{ spinner("Reading your CV…") }}
+  {% else %}
+  <div class="lp-notice">The AI is not available on this server, so the CV cannot be read. Add skills from the <a href="/me/skills">catalogue</a> instead.</div>
+  {% endif %}
+  <div id="cv-proposal"></div>
+</section>
+{% endblock %}

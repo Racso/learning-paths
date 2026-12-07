@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.165.2",
     "httpx>=0.29.0",
     "jinja2>=3.1.6",
+    "markdown-it-py>=4.3.0",
     "openai>=3.65.0",
     "pydantic-settings>=2.16.4",
     "python-multipart>=0.0.34",
@@ -29,6 +30,8 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "N", "PL", "PT"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR2004"]
+# Route handlers take their path, form and dependency parameters as arguments: that is FastAPI.
+"src/learning_paths/web/routes.py" = ["PLR0913", "PLR0917"]
 
 [tool.mypy]
 strict = true

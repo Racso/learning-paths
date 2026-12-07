@@ -1,0 +1,15 @@
+<div class="lp-panel lp-pop">
+  <span class="lp-muted">{{ skill.name }}{% if module.index >= 0 %} · module {{ module.index + 1 }}{% endif %}</span>
+  <h2 class="lp-step__title">{{ module.title }}</h2>
+  {% if outline %}<p>{{ outline.summary }}</p>
+  <div class="lp-chips">{% for concept in outline.concepts %}<span class="lp-chip lp-chip--concept">{{ concept }}</span>{% endfor %}</div>{% endif %}
+  <div class="lp-chips">
+    <span class="lp-chip lp-chip--time">⏱ {{ module.minutes | duration }}</span>
+    {% if module.done %}<span class="lp-chip lp-chip--xp">★ Done</span>{% elif not module.ready and module.index >= 0 %}<span class="lp-chip">Being written</span>{% endif %}
+  </div>
+  {% if module.index >= 0 and (module.done or is_next) %}
+  <a class="lp-btn" href="/learn?skill={{ module.skill_id }}&index={{ module.index }}">{{ "Review" if module.done else "Learn" }}</a>
+  {% elif module.index >= 0 %}
+  <p class="lp-muted">Comes later: the path keeps its order, so the basics are never skipped.</p>
+  {% endif %}
+</div>

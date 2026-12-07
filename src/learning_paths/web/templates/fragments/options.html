@@ -1,0 +1,9 @@
+<div class="lp-pop">
+  {% if reason %}<div class="lp-notice">{{ reason }} Here are the options instead.</div>{% endif %}
+  <form class="lp-options" hx-post="{{ base }}/exercise/{{ number }}/choose" hx-target="this" hx-swap="outerHTML">
+    {% for option in exercise.options %}
+    <label class="lp-option"><input type="radio" name="option" value="{{ loop.index0 }}" required><span>{{ option.text }}</span></label>
+    {% endfor %}
+    <button class="lp-btn">Choose</button>
+  </form>
+</div>

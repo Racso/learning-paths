@@ -1,0 +1,5 @@
+<div class="lp-verdict is-{{ 'correct' if chosen.correct else 'incorrect' }} lp-pop">
+  <div class="lp-verdict__head">{{ "★ Correct" if chosen.correct else "✕ Not this one" }}</div>
+  <p>{{ chosen.feedback }}</p>
+  {% if not chosen.correct %}<p class="lp-muted">Answer: {{ exercise.correct_option.text }}. {{ exercise.correct_option.feedback }}</p>{% endif %}
+</div>

@@ -1,0 +1,1 @@
+<div class="lp-stepper" aria-label="Step {{ step + 1 }} of {{ total }}">{% for n in range(total) %}<span class="{% if n < step %}is-done{% elif n == step %}is-now{% endif %}"></span>{% endfor %}</div>

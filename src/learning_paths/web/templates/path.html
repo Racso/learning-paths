@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "macros.html" import spinner %}
+{% block title %}The Path · Learning Paths{% endblock %}
+{% block content %}
+{% set plan = overview.plan %}
+<header class="lp-panel lp-rise lp-quest">
+  {% if profile.goal %}
+  <span class="lp-quest__kind">{{ profile.goal.kind.value }}</span>
+  <div class="lp-quest__title">{{ profile.goal.description }}</div>
+  <div class="lp-muted">{% for skill in goal_skills %}{{ skill.name }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
+  {% if plan.modules %}
+  <div class="lp-progress"><div class="lp-progress__fill" style="width: {{ (plan.fraction_done * 100) | round(1) }}%"></div></div>
+  <div class="lp-chips">
+    <span class="lp-chip">{{ plan.done | length }} / {{ plan.modules | length }} stars</span>
+    <span class="lp-chip lp-chip--time">⏱ {{ plan.remaining_minutes | duration }} left</span>
+    <span class="lp-chip lp-chip--dust">✦ ETA {{ finish.strftime("%b %d") }}</span>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="lp-quest__title">No destination yet</div>
+  <p class="lp-muted">Tell us where you want to go, and the stars will line up.</p>
+  <a class="lp-btn" href="/me/goal">Set a goal</a>
+  {% endif %}
+</header>
+
+{% if diff %}
+<section class="lp-panel lp-rise lp-diff" style="--i:1">
+  <h2 class="lp-title">The path changed</h2>
+  {% if diff.kept %}<p><span class="lp-tag lp-tag--kept">Kept</span> {% for s in diff.kept %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %} <span class="lp-muted">(progress kept)</span></p>{% endif %}
+  {% if diff.added %}<p><span class="lp-tag lp-tag--added">Added</span> {% for s in diff.added %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if diff.dropped %}<p><span class="lp-tag lp-tag--dropped">Dropped</span> {% for s in diff.dropped %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if profile.goal and not plan.modules %}
+<section class="lp-panel lp-rise" style="--i:1">
+  <h2 class="lp-title">Already there</h2>
+  <p>You already know {% for s in overview.gap.already_known %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %} well enough for this goal. Pick a new one from <a href="/me/goal">Me</a>.</p>
+</section>
+{% endif %}
+
+{% if unplanned %}
+<section class="lp-panel lp-rise" style="--i:2" id="chart">
+  <h2 class="lp-title">Chart the course</h2>
+  <p class="lp-muted">Some skills on this path have no lessons yet. The first module is written now; the rest arrives in the background while you learn.</p>
+  {% if can_generate %}
+  <button class="lp-btn" hx-post="/path/start" hx-target="#chart-result" hx-indicator="#chart" hx-disabled-elt="this">Chart it</button>
+  {{ spinner("Charting the course and writing your first module…") }}
+  <div id="chart-result"></div>
+  {% else %}
+  <div class="lp-notice">Course writing is not configured on this server (no AI key). The bundled demo learner has a ready course.</div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if plan.modules %}
+<section class="lp-panel lp-rise lp-sky-panel" style="--i:3">
+  <h2 class="lp-title">The Path</h2>
+  <div class="lp-sky" style="height: {{ sky.height }}px">
+    <svg class="lp-map__svg" viewBox="0 0 {{ sky.width }} {{ sky.height }}" preserveAspectRatio="none">
+      <path class="lp-trail" d="{{ sky.trail }}"/>
+      <path class="lp-trail lp-trail--lit" d="{{ sky.lit_trail }}"/>
+    </svg>
+    {% for star in sky.stars %}
+    {% if star.chapter %}<span class="lp-chapter" style="top: {{ star.top + 34 }}px; {{ 'right' if star.left_percent < 50 else 'left' }}: 4%">{{ star.chapter }}</span>{% endif %}
+    <button type="button" class="lp-star is-{{ star.state }}{% if star.module.index < 0 %} is-unplanned{% endif %}"
+            style="left: {{ star.left_percent }}%; top: {{ star.top }}px"
+            hx-get="/path/star/{{ star.module.skill_id }}/{{ star.module.index }}" hx-target="#star-detail" hx-swap="innerHTML">
+      <span class="lp-star__core"></span>
+      <span class="lp-star__label">{{ star.module.title }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+<section id="star-detail" class="lp-sheet"></section>
+{% endif %}
+{% endblock %}

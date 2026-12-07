@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "macros.html" import spinner %}
+{% block title %}Learn · Learning Paths{% endblock %}
+{% block content %}
+{% if lesson %}
+<header class="lp-panel lp-rise lp-lesson-head">
+  <span class="lp-muted">{{ lesson.skill }} · module {{ lesson.index + 1 }}</span>
+  <h1 class="lp-step__title">{{ lesson.title }}</h1>
+</header>
+<section id="lesson" class="lp-lesson" hx-get="{{ lesson.url }}/step/0" hx-trigger="load" hx-indicator="#lesson-loading">
+  <div id="lesson-loading" class="lp-panel">{{ spinner("Opening the module (it may need writing first)…") }}</div>
+</section>
+{% elif unplanned %}
+<section class="lp-panel lp-rise">
+  <h2 class="lp-title">Your course is not charted yet</h2>
+  <p>Chart it from The Path and the first module is ready in about a minute.</p>
+  <a class="lp-btn" href="/path">Go to The Path</a>
+</section>
+{% elif finished %}
+<section class="lp-panel lp-rise lp-hero">
+  <div class="lp-reward__stars"><span>★</span><span>★</span><span>★</span></div>
+  <h2 class="lp-title lp-neon">Path complete</h2>
+  <p>Every star is lit. Set a new goal to draw the next constellation.</p>
+  <a class="lp-btn" href="/me/goal">New goal</a>
+</section>
+{% else %}
+<section class="lp-panel lp-rise">
+  <h2 class="lp-title">Nothing to learn yet</h2>
+  <p>Add what you know and set a goal; your path starts there.</p>
+  <a class="lp-btn" href="/me">Set up my profile</a>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if transcription %}<script src="/static/voice.js" defer></script>{% endif %}{% endblock %}

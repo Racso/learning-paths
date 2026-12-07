@@ -1,0 +1,19 @@
+<li class="lp-skill lp-skill--pick{% if just_saved %} lp-pop{% endif %}">
+  <details{% if just_saved %} open{% endif %}>
+    <summary>
+      <span class="lp-skill__name">{{ skill.name }}</span>
+      {% if known %}<span class="lp-tag lp-tag--kept">{{ known.level.value }}</span>{% endif %}
+      {% if has_children %}<a class="lp-link" href="/me/skills?parent={{ skill.id }}" onclick="event.stopPropagation()">▸</a>{% endif %}
+    </summary>
+    <form class="lp-inline" hx-post="/me/known" hx-target="closest li" hx-swap="outerHTML">
+      <input type="hidden" name="skill_id" value="{{ skill.id }}">
+      <select class="lp-input lp-input--short" name="level">
+        {% for level in ["basic", "working", "expert"] %}<option value="{{ level }}"{% if known and known.level.value == level %} selected{% endif %}>{{ level }}</option>{% endfor %}
+      </select>
+      <input class="lp-input lp-input--short" type="number" name="years" min="0" max="60" step="0.5" value="{{ known.years if known else 1 }}" aria-label="Years">
+      <span class="lp-muted">years</span>
+      <button class="lp-btn lp-btn--small">{{ "Update" if known else "Add" }}</button>
+      {% if just_saved %}<span class="lp-saved">Saved</span>{% endif %}
+    </form>
+  </details>
+</li>

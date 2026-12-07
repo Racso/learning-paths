@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import pips, emblem %}
+{% block title %}Me · Learning Paths{% endblock %}
+{% block content %}
+<header class="lp-panel lp-rise lp-player">
+  {{ emblem() }}
+  <div>
+    <p class="lp-handle lp-neon">{{ user.name }}</p>
+    <a class="lp-link" href="/welcome">Switch learner</a>
+  </div>
+</header>
+
+<section class="lp-panel lp-rise" style="--i:1">
+  <div class="lp-section-head"><h2 class="lp-title">What I know</h2><a class="lp-btn lp-btn--small" href="/me/skills">+ Add</a></div>
+  {% if known %}
+  <ul class="lp-skills">
+    {% for item, name in known %}
+    <li class="lp-skill">
+      <div><span class="lp-skill__name">{{ name }}</span> <span class="lp-muted">{{ item.years | round(1) | replace(".0", "") }} y</span></div>
+      <div class="lp-skill__side">{{ pips(item.level.value) }}
+        <button class="lp-x" aria-label="Remove {{ name }}" hx-post="/me/known/{{ item.skill_id }}/delete" hx-target="closest li" hx-swap="outerHTML">✕</button>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="lp-muted">Nothing yet. Add skills from the catalogue, or let the AI read your CV.</p>
+  {% endif %}
+  <a class="lp-link" href="/me/cv">Import from my CV</a>
+</section>
+
+<section class="lp-panel lp-rise lp-quest" style="--i:2">
+  <div class="lp-section-head"><h2 class="lp-title">Where I'm going</h2><a class="lp-btn lp-btn--small" href="/me/goal">{{ "Change" if profile.goal else "Set" }}</a></div>
+  {% if profile.goal %}
+  <span class="lp-quest__kind">{{ profile.goal.kind.value }}</span>
+  <div class="lp-quest__title">{{ profile.goal.description }}</div>
+  <div class="lp-chips">{% for skill in goal_skills %}<span class="lp-chip">{{ skill.name }}</span>{% endfor %}</div>
+  {% else %}<p class="lp-muted">No goal yet.</p>{% endif %}
+</section>
+
+<section class="lp-panel lp-rise" style="--i:3">
+  <h2 class="lp-title">My pace</h2>
+  <form class="lp-inline" method="post" action="/me/weekly">
+    <input class="lp-input lp-input--short" type="number" name="minutes" min="20" max="2400" step="10" value="{{ profile.weekly_minutes }}">
+    <span class="lp-muted">minutes a week</span>
+    <button class="lp-btn lp-btn--small">Save</button>
+  </form>
+</section>
+
+<section class="lp-panel lp-rise" style="--i:4">
+  <h2 class="lp-title">AI on this server</h2>
+  <div class="lp-chips">
+    {% for capability, on in capabilities.items() %}
+    <span class="lp-chip {{ 'lp-chip--on' if on else 'lp-chip--off' }}">{{ "●" if on else "○" }} {{ capability.value }}</span>
+    {% endfor %}
+  </div>
+  <p class="lp-muted">Anything off falls back: options instead of grading, typing instead of voice, the bundled course instead of a new one.</p>
+</section>
+{% endblock %}

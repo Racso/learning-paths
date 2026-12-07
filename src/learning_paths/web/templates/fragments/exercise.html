@@ -1,0 +1,24 @@
+{% include "fragments/stepper.html" %}
+<article class="lp-panel lp-card lp-pop" id="exercise-{{ number }}">
+  <span class="lp-quest__kind">{{ "Find the bug" if exercise.kind.value == "find_bug" else "Explain it" }}</span>
+  <h2 class="lp-card__title">{{ exercise.prompt }}</h2>
+  <pre class="lp-code"><code>{{ exercise.code }}</code></pre>
+  <form class="lp-answer" hx-post="{{ base }}/exercise/{{ number }}/answer" hx-target="#feedback-{{ number }}" hx-indicator="#grading-{{ number }}" hx-disabled-elt="find button[type=submit]">
+    <textarea class="lp-input lp-textarea" name="answer" rows="4" placeholder="Explain in your own words. You can also dictate." required></textarea>
+    <div class="lp-answer__actions">
+      {% if transcription %}
+      <button type="button" class="lp-mic" data-voice aria-label="Record a voice answer">🎙</button>
+      {% else %}
+      <button type="button" class="lp-mic" disabled title="Voice answers are not available on this server">🎙</button>
+      {% endif %}
+      <button type="submit" class="lp-btn">{{ "Check" if grading else "Check (options)" }}</button>
+    </div>
+    <div id="grading-{{ number }}" class="lp-loading htmx-indicator"><span class="lp-orbit"></span>Grading your answer…</div>
+    <p class="lp-voice-status lp-muted" data-voice-status></p>
+  </form>
+  <button class="lp-link" hx-get="{{ base }}/exercise/{{ number }}/options" hx-target="#feedback-{{ number }}">Show me options instead</button>
+  <div id="feedback-{{ number }}"></div>
+  <div class="lp-card__foot"><span></span>
+    <button class="lp-btn lp-btn--ghost" hx-get="{{ base }}/step/{{ step + 1 }}" hx-target="#lesson" hx-swap="innerHTML show:top">Continue</button>
+  </div>
+</article>

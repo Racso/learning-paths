@@ -11,6 +11,7 @@ from typing import Any
 
 from sqlalchemy import JSON, Column
 from sqlalchemy.engine import Engine
+from sqlalchemy.pool import StaticPool
 from sqlmodel import Field, Session, SQLModel, col, create_engine, select
 
 from learning_paths.core.content import Module, Syllabus
@@ -85,7 +86,13 @@ class Course(SQLModel):
 
 
 def make_engine(url: str = "sqlite:///learning_paths.db") -> Engine:
-    engine = create_engine(url, connect_args={"check_same_thread": False})
+    """An engine with the tables created. `sqlite://` is one in-memory database for all threads."""
+    in_memory = url == "sqlite://"
+    engine = create_engine(
+        url,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool if in_memory else None,
+    )
     SQLModel.metadata.create_all(engine)
     return engine
 

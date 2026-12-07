@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Add skills · Learning Paths{% endblock %}
+{% block content %}
+<header class="lp-panel lp-rise">
+  <nav class="lp-crumbs"><a href="/me">Me</a> › <a href="/me/skills">Catalogue</a>{% for s in trail %} › <a href="/me/skills?parent={{ s.id }}">{{ s.name }}</a>{% endfor %}{% if parent %} › {{ parent.name }}{% endif %}</nav>
+  <h1 class="lp-title">{{ parent.name if parent else "Skill catalogue" }}</h1>
+  <p class="lp-muted">Tap a skill to say how well you know it. Skills with ▸ have more specific ones inside.</p>
+</header>
+<section class="lp-panel lp-rise" style="--i:1">
+  <ul class="lp-skills">
+    {% for skill, known, has_children in rows %}
+    {% include "fragments/skill_row.html" %}
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% include "fragments/stepper.html" %}
+<article class="lp-panel lp-card lp-pop">
+  <div class="lp-card__head">
+    <h2 class="lp-card__title">{{ card.title }}</h2>
+    <span class="lp-transfer-badge is-{{ card.transfer.value }}">
+      {% if card.transfer.value == "same" %}Same as {{ card.transfer_from }}{% elif card.transfer.value == "similar" %}Like {{ card.transfer_from }}{% else %}New{% endif %}
+    </span>
+  </div>
+  <div class="lp-prose">{{ card.body | markdown }}</div>
+  {% if card.code %}<pre class="lp-code"><code>{{ card.code }}</code></pre>{% endif %}
+  <div class="lp-card__foot">
+    <span class="lp-chip lp-chip--time">⏱ {{ card.minutes }} min</span>
+    <button class="lp-btn" hx-get="{{ base }}/step/{{ step + 1 }}" hx-target="#lesson" hx-swap="innerHTML show:top">Next</button>
+  </div>
+</article>

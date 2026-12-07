@@ -1,0 +1,6 @@
+{% include "fragments/stepper.html" %}
+<article class="lp-panel lp-card lp-pop lp-hero">
+  <h2 class="lp-title">End of module</h2>
+  <p>{{ module.title }}: {{ module.cards | length }} cards, {{ module.exercises | length }} exercises.</p>
+  <div id="reward"><button class="lp-btn" hx-post="{{ base }}/complete" hx-target="#reward" hx-swap="innerHTML">Light this star</button></div>
+</article>

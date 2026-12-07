@@ -162,6 +162,15 @@ The first command should list the commits for that decision. The second should s
 - **Commits:**
 - **Looking back:**
 
+### D13. Phone-first shell: three tabs, The Path as a constellation, one script for voice
+
+- **When:** day 3 · **Area:** interface
+- **Choice:** a bottom tab bar with The Path, Learn (bigger, in the centre) and Me. The Path draws the modules as stars climbing from the bottom; Me holds known skills, goal, pace, the catalogue and CV import as sub-screens. Voice recording needs the browser's MediaRecorder, so one small script of our own (`voice.js`) is the only exception to "no JavaScript" from D3.
+- **Why:** the app is used on a phone in short sessions; Learn is the main action. Typing and the keyboard's own dictation always work, so voice is an addition, never a requirement.
+- **Agent's role:** I set the tabs and the astronomy theme; the agent built the screens and proposed the voice script.
+- **Commits:**
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

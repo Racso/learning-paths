@@ -1,0 +1,5 @@
+<div class="lp-verdict is-{{ grade.verdict.value }} lp-pop">
+  <div class="lp-verdict__head">{% if grade.verdict.value == "correct" %}★ Correct{% elif grade.verdict.value == "partial" %}☆ Partly there{% else %}✕ Not quite{% endif %}</div>
+  <p>{{ grade.feedback }}</p>
+  {% if grade.missed_points %}<ul class="lp-missed">{% for point in grade.missed_points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+</div>

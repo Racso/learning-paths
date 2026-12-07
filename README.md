@@ -14,10 +14,10 @@ Requires [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
-uv run uvicorn learning_paths.api.app:app --reload
+uv run uvicorn learning_paths.main:app --reload
 ```
 
-The API is then at http://127.0.0.1:8000, with interactive docs at http://127.0.0.1:8000/docs.
+The app is then at http://127.0.0.1:8000 (web UI), with the JSON API under `/api` and its docs at http://127.0.0.1:8000/docs.
 
 ## Checks
 

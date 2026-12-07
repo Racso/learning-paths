@@ -1,0 +1,11 @@
+{% macro pips(level) -%}
+<span class="lp-pips" title="{{ level }}">{% for step in ['basic', 'working', 'expert'] %}<span class="lp-pip{% if loop.index0 <= ['basic', 'working', 'expert'].index(level) %} is-on{% endif %}"></span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro emblem() -%}
+<div class="lp-emblem">{% for cell in range(25) %}<span{% if cell in [7, 8, 11, 12, 17] %} class="is-on"{% endif %}></span>{% endfor %}</div>
+{%- endmacro %}
+
+{% macro spinner(text) -%}
+<div class="lp-loading htmx-indicator"><span class="lp-orbit"></span>{{ text }}</div>
+{%- endmacro %}

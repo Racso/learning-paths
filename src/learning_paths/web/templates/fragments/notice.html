@@ -1,0 +1,4 @@
+<div class="lp-notice lp-pop" role="status">
+  <p>{{ message }}</p>
+  {% if retry %}<button class="lp-btn lp-btn--ghost" {% if retry_get %}hx-get{% else %}hx-post{% endif %}="{{ retry }}" hx-target="closest .lp-notice" hx-swap="outerHTML">Try again</button>{% endif %}
+</div>

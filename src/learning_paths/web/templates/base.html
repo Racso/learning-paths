@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Learning Paths{% endblock %}</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@2"></script>
+</head>
+<body class="lp-body">
+  <div class="lp-stars"></div>
+  <div class="lp-crt"></div>
+  <main class="lp-app">
+    {% block content %}{% endblock %}
+    <footer class="lp-signature">Made with <span class="lp-spade">♠</span> by Racso</footer>
+  </main>
+  {% if tab %}
+  <nav class="lp-tabbar" aria-label="Main">
+    <a href="/path" class="lp-tab{% if tab == 'path' %} is-active{% endif %}">
+      <span class="lp-tab__icon">✧</span><span>The Path</span>
+    </a>
+    <a href="/learn" class="lp-tab lp-tab--learn{% if tab == 'learn' %} is-active{% endif %}">
+      <span class="lp-tab__orb">▶</span><span>Learn</span>
+    </a>
+    <a href="/me" class="lp-tab{% if tab == 'me' %} is-active{% endif %}">
+      <span class="lp-tab__icon">◎</span><span>Me</span>
+    </a>
+  </nav>
+  {% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

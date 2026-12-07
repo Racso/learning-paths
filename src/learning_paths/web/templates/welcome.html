@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import emblem %}
+{% block content %}
+<section class="lp-panel lp-rise lp-hero">
+  {{ emblem() }}
+  <h1 class="lp-title lp-neon">Learning Paths</h1>
+  <p class="lp-muted">From what you already know to where you want to go, one short session at a time.</p>
+</section>
+{% if users %}
+<section class="lp-panel lp-rise" style="--i:1">
+  <h2 class="lp-title">Continue as</h2>
+  <div class="lp-stack">
+    {% for user in users %}
+    <form method="post" action="/welcome/{{ user.id }}"><button class="lp-btn lp-btn--ghost lp-btn--wide">{{ user.name }}</button></form>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+<section class="lp-panel lp-rise" style="--i:2">
+  <h2 class="lp-title">New learner</h2>
+  <form method="post" action="/welcome" class="lp-stack">
+    <input class="lp-input" name="name" placeholder="Your name" required maxlength="40">
+    <button class="lp-btn lp-btn--wide">Begin</button>
+  </form>
+</section>
+{% endblock %}

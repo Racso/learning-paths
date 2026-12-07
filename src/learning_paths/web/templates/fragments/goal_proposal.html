@@ -1,0 +1,12 @@
+<form method="post" action="/me/goal" class="lp-stack lp-proposal lp-pop">
+  <div class="lp-inline">
+    <select class="lp-input lp-input--short" name="kind">{% for kind in kinds %}<option value="{{ kind.value }}"{% if kind == proposal.kind %} selected{% endif %}>{{ kind.value }}</option>{% endfor %}</select>
+    <input class="lp-input" name="description" value="{{ proposal.title }}" required maxlength="200">
+  </div>
+  {% if skills %}
+  <div class="lp-checks">{% for skill in skills %}<label class="lp-check"><input type="checkbox" name="skill_ids" value="{{ skill.id }}" checked> {{ skill.name }}</label>{% endfor %}</div>
+  <button class="lp-btn lp-btn--wide">Set this goal</button>
+  {% else %}
+  <div class="lp-notice">None of the catalogue's skills match that goal. Try other words, or pick below.</div>
+  {% endif %}
+</form>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import spinner %}
+{% block title %}Goal · Learning Paths{% endblock %}
+{% block content %}
+<header class="lp-panel lp-rise">
+  <nav class="lp-crumbs"><a href="/me">Me</a> › Goal</nav>
+  <h1 class="lp-title">Where do you want to go?</h1>
+  <p class="lp-muted">A role, a project or a new stack. Describe it and let the AI find the skills, or pick them yourself.</p>
+</header>
+<section class="lp-panel lp-rise" style="--i:1" id="suggest">
+  <form class="lp-stack" hx-post="/me/goal/suggest" hx-target="#proposal" hx-indicator="#suggest" hx-disabled-elt="find button">
+    <textarea class="lp-input lp-textarea" name="text" rows="3" placeholder="e.g. I want to build backend services in Go" required minlength="3"></textarea>
+    <button class="lp-btn"{% if not can_suggest %} disabled title="The AI is not available on this server"{% endif %}>Find the skills</button>
+  </form>
+  {{ spinner("Reading your goal…") }}
+  <div id="proposal"></div>
+</section>
+<section class="lp-panel lp-rise" style="--i:2">
+  <h2 class="lp-title">Or pick them</h2>
+  <form method="post" action="/me/goal" class="lp-stack">
+    <div class="lp-inline">
+      <select class="lp-input lp-input--short" name="kind">{% for kind in kinds %}<option value="{{ kind.value }}"{% if goal and goal.kind == kind %} selected{% endif %}>{{ kind.value }}</option>{% endfor %}</select>
+      <input class="lp-input" name="description" placeholder="Name your goal" required maxlength="200" value="{{ goal.description if goal else '' }}">
+    </div>
+    <div class="lp-groups">
+      {% for root, skills in groups %}
+      <details class="lp-group"><summary>{{ root.name }}{% if skills | length > 1 %} <span class="lp-muted">{{ skills | length }}</span>{% endif %}</summary>
+        <div class="lp-checks">{% for skill in skills %}<label class="lp-check"><input type="checkbox" name="skill_ids" value="{{ skill.id }}"{% if goal and skill.id in goal.target_skill_ids %} checked{% endif %}> {{ skill.name }}</label>{% endfor %}</div>
+      </details>
+      {% endfor %}
+    </div>
+    <button class="lp-btn lp-btn--wide">Save goal</button>
+  </form>
+</section>
+{% endblock %}

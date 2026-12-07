@@ -1,0 +1,12 @@
+<div class="lp-reward lp-pop">
+  <div class="lp-reward__stars"><span>★</span><span>★</span><span>★</span></div>
+  <div class="lp-reward__xp">Star lit · {{ plan.done | length }} / {{ plan.modules | length }}</div>
+  {% if next and next.index >= 0 %}
+  <p>Next: <strong>{{ next.title }}</strong> ({{ next.minutes | duration }})</p>
+  <a class="lp-btn" href="/learn">Next module</a>
+  {% elif next %}
+  <p>Next skill needs charting.</p><a class="lp-btn" href="/path">The Path</a>
+  {% else %}
+  <p>Path complete.</p><a class="lp-btn" href="/path">See the constellation</a>
+  {% endif %}
+</div>
