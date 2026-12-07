@@ -177,7 +177,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** Mobile, DevOps, AI and Design are fields, not technologies. The gap drops one when another target falls under it; when it stays (alone, or as an ancestor), it gets a 1 to 2 module orientation that ends in "what to pick next". The goal assistant is told the same.
 - **Why:** a live run turned "native iPhone apps" into iOS plus Mobile: two 8-module courses, six modules repeated.
 - **Agent's role:** the agent found it in a live test; I chose this rule over shared modules across courses, which stays future work.
-- **Commits:** 
+- **Commits:** `dd1d4ab`
 - **Looking back:**
 
 ## Anything else
