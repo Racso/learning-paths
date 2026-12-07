@@ -186,7 +186,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** Claude Opus 5.5 at low effort writes content; Haiku 5.5 grades, with explicit verdict rules; OpenAI defaults are GPT-6.1 Terra, GPT-6 Luna and gpt-transcribe.
 - **Why:** on the same syllabus and module, Opus low was tighter than Sonnet at its default, about as cheap and faster; Terra was thin. Haiku called a right answer with a wrong reason "partial" until the rules said otherwise.
 - **Agent's role:** the agent ran the comparisons; I picked the candidates (Opus low, the GPT-6 family).
-- **Commits:** 
+- **Commits:** `0a2f967`
 - **Looking back:**
 
 ## Anything else
