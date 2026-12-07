@@ -76,7 +76,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a web UI that talks to the running backend over HTTP. Spike NiceGUI and Jinja + HTMX on the same screens (profile and learning path), keep the better one, and fall back to a Python CLI talking to the same API if neither gives a good enough result. **Outcome:** both were built on mock data with one shared theme; Jinja + HTMX won and NiceGUI was removed.
 - **Why:** both candidates keep all the code in Python: NiceGUI writes the UI in Python, and HTMX only adds HTML attributes, with no JavaScript of our own. Reflex adds a Node build and its own state model; Streamlit and Gradio do not fit a stateful service; in-browser Python is too slow and risky for the time left. The spike is time-boxed so a bad result costs hours, not the deadline. In the spike, HTMX covered the whole interaction with three attributes and no JavaScript, and the CSS transitions survived the swaps; NiceGUI also worked but needed Quasar style overrides, a workaround for inline elements, and its refreshes restarted the CSS animations.
 - **Agent's role:** the agent listed the Python-centric UI options with their trade-offs and recommended NiceGUI; I chose to try HTMX as well and set the CLI fallback.
-- **Commits:** `5a7a0c8`, `2cc927d`, `90202c6`, `3f228d2`
+- **Commits:** `5a7a0c8`, `2cc927d`, `90202c6`, `3f228d2`, `27184e6`
 - **Looking back:**
 
 ### D4. Fixed syllabus order, depth compressed by what the learner already knows
@@ -87,7 +87,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** every skill follows one canonical syllabus. Known transfer skills never reorder or skip a step; they compress it, from a full lesson down to "written the same as in X" or "like X, except this one difference".
 - **Why:** the basics are always seen in the new syntax and idioms, and the path stays predictable. This is our take on the brief's "skip what you know" extension.
 - **Agent's role:** I set the principle; the agent pointed out that skills.json stops at the skill level, so the syllabus inside a skill must be generated (D8).
-- **Commits:**
+- **Commits:** `cf00db7` (prompts and transfer marks)
 - **Looking back:**
 
 ### D5. Micro-learning: cards and open exercises in short sessions
@@ -96,7 +96,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a skill is split into modules, a module into short concept cards with code, followed by open exercises ("explain what this code does", "find the bug"). The scheduling unit is a 20-minute session, so a missed day only shifts the dates.
 - **Why:** open questions test understanding better than recognition, and they give the agent real work (D6). Short sessions are the brief's "survive a missed day" extension.
 - **Agent's role:** I proposed the format; the agent proposed the 20-minute unit.
-- **Commits:**
+- **Commits:** `cf00db7`, `f4970b2`
 - **Looking back:**
 
 ### D6. Answers by text or voice, graded by an LLM, with prepared options as fallback
@@ -105,7 +105,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the learner answers by typing, by dictating in the browser, or by recording voice that the backend transcribes. The text goes to a fast model (Claude Haiku) that grades it and explains. If the learner asks for it, or grading is unavailable or fails, the backend returns pre-generated multiple-choice options instead, and the UI says why. A capabilities endpoint tells the UI what is available: without transcription the voice button is disabled.
 - **Why:** the LLM does real work, and its failure is a designed path rather than an error page.
 - **Agent's role:** the agent suggested text-only to save time; I kept voice. The capability flags came from the agent.
-- **Commits:**
+- **Commits:** `cf00db7`, `27184e6`
 - **Looking back:**
 
 ### D7. One provider-agnostic AI layer
@@ -114,7 +114,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the core defines what it needs from an AI (generate, grade, transcribe, batch) as interfaces; adapters for Claude and OpenAI implement them, chosen by which keys are configured. A larger model generates content, Haiku grades, OpenAI transcribes; all are configurable by environment variables.
 - **Why:** the core and the UI never know which provider answered, either one can generate, and a missing key disables a capability instead of breaking the app.
 - **Agent's role:** I set the abstraction; the agent proposed the model split.
-- **Commits:**
+- **Commits:** `cf00db7`
 - **Looking back:**
 
 ### D8. Course generated on demand, first module live and the rest in batch
@@ -123,7 +123,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the content format is pinned as Pydantic models whose JSON schema drives structured output on both providers and validates the result. When a learner starts a course, the syllabus and module 1 are generated by direct calls; the remaining modules go to the providers' batch APIs at lower cost. If the learner reaches a module whose batch has not finished, it is generated directly.
 - **Why:** the learner can start in seconds while the rest is built cheaply. Batch APIs only promise results within 24 hours, hence the direct fallback.
 - **Agent's role:** I proposed batch generation; the agent added the direct fallback.
-- **Commits:**
+- **Commits:** `cf00db7`, `f4970b2`, `9c27425`
 - **Looking back:**
 
 ### D9. Profile and goal: pick from the taxonomy, with the LLM as a shortcut
@@ -132,7 +132,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the profile is a set of skills from skills.json, each with a level (none, basic, working, expert) and years of use; a pasted CV can be turned into proposed skills by the LLM, which the learner confirms. A goal (role, project or stack) is free text the LLM maps to target skill ids, with presets and the manual picker as fallback.
 - **Why:** the taxonomy keeps everything comparable; the LLM only saves typing, and nothing depends on it.
 - **Agent's role:** proposed by the agent, accepted by me.
-- **Commits:**
+- **Commits:** `f4970b2`, `27184e6`
 - **Looking back:**
 
 ### D10. Deterministic gap analysis, progress and path changes in the core
@@ -141,7 +141,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the gap is the target skills (plus their ancestors in the tree) minus what is known at a sufficient level. A known sibling skill marks a step as compressed (D4). Durations are estimated per card at generation; a weekly time budget gives an ETA. When the goal changes, completed work is kept, the gap is recomputed and the UI shows what was kept, added and dropped.
 - **Why:** these are plain rules that can be tested without an LLM, so the core capabilities work with no keys at all.
 - **Agent's role:** proposed by the agent, accepted by me.
-- **Commits:**
+- **Commits:** `f4970b2`
 - **Looking back:**
 
 ### D11. Multi-user data model, generated courses owned by a user
@@ -150,7 +150,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** profiles, courses and progress belong to a user in SQLite. Since generated content depends on each learner's profile, a course is stored per user for now; authentication is out of scope for the demo.
 - **Why:** the service must serve arbitrary users. Sharing content across users (a shared base lesson plus per-transfer notes) is a later optimisation.
 - **Agent's role:** the agent proposed a single local user; I required arbitrary users.
-- **Commits:**
+- **Commits:** `f4970b2`
 - **Looking back:**
 
 ### D12. A pre-generated demo course ships with the repo
@@ -159,7 +159,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** one generated course for a demo profile is committed, so the app runs end to end without any API key, and every AI failure path can be shown. Content is in English.
 - **Why:** judges do not run the project with our keys, and the video cannot wait on a batch.
 - **Agent's role:** proposed by the agent, accepted by me.
-- **Commits:**
+- **Commits:** `9c27425`
 - **Looking back:**
 
 ### D13. Phone-first shell: three tabs, The Path as a constellation, one script for voice
@@ -168,7 +168,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a bottom tab bar with The Path, Learn (bigger, in the centre) and Me. The Path draws the modules as stars climbing from the bottom; Me holds known skills, goal, pace, the catalogue and CV import as sub-screens. Voice recording needs the browser's MediaRecorder, so one small script of our own (`voice.js`) is the only exception to "no JavaScript" from D3.
 - **Why:** the app is used on a phone in short sessions; Learn is the main action. Typing and the keyboard's own dictation always work, so voice is an addition, never a requirement.
 - **Agent's role:** I set the tabs and the astronomy theme; the agent built the screens and proposed the voice script.
-- **Commits:**
+- **Commits:** `27184e6`
 - **Looking back:**
 
 ## Anything else

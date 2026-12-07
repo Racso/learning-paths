@@ -6,7 +6,7 @@ Built in **Python** for the Proxify "Go beyond your stack" challenge. The challe
 
 ## Stack
 
-Python 3.13, uv, FastAPI, Pydantic v2, SQLModel on SQLite, pytest, ruff and mypy (strict).
+Python 3.13, uv, FastAPI, Pydantic v2, SQLModel on SQLite, Jinja + HTMX for the web UI, the Anthropic and OpenAI SDKs, pytest, ruff and mypy (strict).
 
 ## Run it locally
 
@@ -17,7 +17,42 @@ uv sync
 uv run uvicorn learning_paths.main:app --reload
 ```
 
-The app is then at http://127.0.0.1:8000 (web UI), with the JSON API under `/api` and its docs at http://127.0.0.1:8000/docs.
+Open http://127.0.0.1:8000. The JSON API is under `/api`, with docs at http://127.0.0.1:8000/docs.
+
+It works without any API key: an empty database gets a demo learner, Ada (TypeScript developer heading for FastAPI), with a bundled, pre-generated course. Every AI feature then shows its fallback.
+
+## What the LLM does
+
+- **Writes the course** for the learner's goal: the syllabus in a fixed order, then each module as cards and exercises, compressed where the learner already knows something similar. The first module is written live; the rest goes through the providers' batch APIs.
+- **Grades open answers** ("explain this code", "find the bug"), typed or spoken. If grading is unavailable or fails, the learner gets prepared multiple-choice options and a message saying why.
+- **Transcribes voice answers.**
+- **Shortcuts in the profile:** turns a free-text goal into skills from the catalogue, and a pasted CV into proposed skills the learner confirms.
+
+## Environment variables
+
+All optional. Put them in the environment or in a `.env` file.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | | Enables Claude for generation and grading. |
+| `OPENAI_API_KEY` | | Enables OpenAI for generation and grading, and voice transcription. |
+| `LP_GENERATION_PROVIDER` | first key present | `anthropic` or `openai`. |
+| `LP_GRADING_PROVIDER` | first key present | `anthropic` or `openai`. |
+| `LP_ANTHROPIC_GENERATION_MODEL` | `claude-sonnet-5-5` | |
+| `LP_ANTHROPIC_GRADING_MODEL` | `claude-haiku-5-5` | |
+| `LP_OPENAI_GENERATION_MODEL` | `gpt-5.5` | |
+| `LP_OPENAI_GRADING_MODEL` | `gpt-5.4-mini` | |
+| `LP_OPENAI_TRANSCRIPTION_MODEL` | `gpt-4o-mini-transcribe` | |
+| `LP_DISABLED` | `[]` | Capabilities to switch off on purpose, as JSON: `["grading", "transcription"]`. Useful to see the fallbacks. |
+| `LP_DATABASE_URL` | `sqlite:///learning_paths.db` | |
+
+## Regenerating the demo course
+
+```sh
+uv run python -m learning_paths.demo start     # syllabus and first module live, the rest in batch
+uv run python -m learning_paths.demo collect   # repeat until nothing is pending (--fill writes the rest directly)
+uv run python -m learning_paths.demo export    # writes src/learning_paths/data/demo/
+```
 
 ## Checks
 
@@ -30,5 +65,8 @@ uv run pytest
 
 ## Layout
 
-- `src/learning_paths/core/`: the domain (skill graph, profile, gap analysis, path, progress). Plain Python, no web imports.
-- `src/learning_paths/api/`: the FastAPI layer on top of the core.
+- `src/learning_paths/core/`: the domain (skill graph, profile, gap analysis, progress, content schema, prompts) and the AI protocols. Plain Python, no web or provider imports.
+- `src/learning_paths/ai/`: the Claude and OpenAI adapters behind those protocols.
+- `src/learning_paths/store.py`: persistence on SQLite.
+- `src/learning_paths/learning.py`: the application service that the interfaces call.
+- `src/learning_paths/api/`, `src/learning_paths/web/`: the JSON API and the web UI.
