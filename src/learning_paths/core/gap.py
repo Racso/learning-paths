@@ -1,7 +1,8 @@
 """Gap analysis: which skills stand between a profile and its goal (D10).
 
 Plain rules over the taxonomy, no AI: the gap is the goal's skills plus their
-ancestors, minus what the learner already knows well enough.
+ancestors, minus what the learner already knows well enough, minus any umbrella field
+a more specific target already covers (D14).
 """
 
 from collections.abc import Sequence
@@ -11,6 +12,7 @@ from pydantic import BaseModel, ConfigDict
 
 from learning_paths.core.profile import Level, Profile
 from learning_paths.core.skill_graph import Skill, SkillGraph
+from learning_paths.core.umbrellas import without_covered_umbrellas
 
 SUFFICIENT = Level.WORKING
 """Knowing a skill at this level or above takes it out of the gap."""
@@ -56,7 +58,7 @@ def analyze_gap(graph: SkillGraph, profile: Profile) -> GapAnalysis:
     steps: list[GapStep] = []
     already_known: list[Skill] = []
     seen: set[int] = set()
-    for target_id in profile.goal.target_skill_ids:
+    for target_id in without_covered_umbrellas(graph, profile.goal.target_skill_ids):
         target = graph.get(target_id)
         for skill in [*reversed(graph.ancestors(target_id)), target]:
             if skill.id in seen:

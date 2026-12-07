@@ -48,6 +48,21 @@ def test_known_target_is_reported_not_planned() -> None:
     assert [s.name for s in gap.already_known] == ["Python"]
 
 
+def _gap_names(*targets: str) -> list[str]:
+    ids = tuple(GRAPH.named(t).id for t in targets)
+    return [s.skill.name for s in analyze_gap(GRAPH, _profile({}, ids)).steps]
+
+
+def test_an_umbrella_covered_by_another_target_is_dropped() -> None:
+    assert _gap_names("iOS", "Mobile") == ["iOS"]
+    assert _gap_names("Mobile", "Firebase") == ["Mobile", "Firebase"]  # Mobile is its ancestor
+
+
+def test_an_umbrella_alone_or_as_ancestor_stays() -> None:
+    assert _gap_names("Mobile") == ["Mobile"]
+    assert _gap_names("Kubernetes") == ["DevOps", "Kubernetes"]
+
+
 def test_no_goal_no_gap() -> None:
     assert analyze_gap(GRAPH, Profile()).steps == ()
 

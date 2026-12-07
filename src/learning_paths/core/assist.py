@@ -55,7 +55,8 @@ The learner wants to reach this goal:
 </goal>
 
 Classify it (a role, a project, or a stack) and list the 1 to 5 skills it needs most,
-most specific first. Do not add general prerequisites; they are added later.""",
+most specific first. Do not add general prerequisites; they are added later. Do not add a
+whole field (such as Mobile, DevOps or AI) when a more specific skill in the list covers it.""",
     )
 
 

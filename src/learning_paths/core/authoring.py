@@ -24,17 +24,26 @@ def _background(known: Iterable[str]) -> str:
     return "\n".join(lines) if lines else "- nothing relevant declared"
 
 
-def syllabus_prompt(skill: str, known: Sequence[str]) -> Prompt:
+def syllabus_prompt(skill: str, known: Sequence[str], *, orientation: bool = False) -> Prompt:
+    if orientation:
+        task = f"""\
+{skill} is a whole field, not one technology. Plan a short orientation to it, not a
+course: what the field covers, its main platforms or tools and how they differ, and
+which one this learner should pick next given their background."""
+        size = "1 to 2 modules"
+    else:
+        task = f"Plan a course on {skill}."
+        size = "4 to 8 modules in teaching order"
     return Prompt(
         system=_AUTHOR_SYSTEM,
         user=f"""\
-Plan a course on {skill}.
+{task}
 
 The learner already knows:
 {_background(known)}
 
-Return the syllabus: 4 to 8 modules in teaching order, each about 20 minutes of work,
-with the concepts each module covers.""",
+Return the syllabus: {size}, each about 20 minutes of work, with the concepts each
+module covers.""",
     )
 
 
@@ -104,8 +113,10 @@ The learner answered:
     )
 
 
-async def write_syllabus(author: StructuredModel, skill: str, known: Sequence[str]) -> Syllabus:
-    return await author.complete(syllabus_prompt(skill, known), Syllabus)
+async def write_syllabus(
+    author: StructuredModel, skill: str, known: Sequence[str], *, orientation: bool = False
+) -> Syllabus:
+    return await author.complete(syllabus_prompt(skill, known, orientation=orientation), Syllabus)
 
 
 async def write_module(

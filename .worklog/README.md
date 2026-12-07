@@ -171,6 +171,15 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** `27184e6`
 - **Looking back:**
 
+### D14. Umbrella fields get no course of their own
+
+- **When:** day 5 · **Area:** domain
+- **Choice:** Mobile, DevOps, AI and Design are fields, not technologies. The gap drops one when another target falls under it; when it stays (alone, or as an ancestor), it gets a 1 to 2 module orientation that ends in "what to pick next". The goal assistant is told the same.
+- **Why:** a live run turned "native iPhone apps" into iOS plus Mobile: two 8-module courses, six modules repeated.
+- **Agent's role:** the agent found it in a live test; I chose this rule over shared modules across courses, which stays future work.
+- **Commits:** 
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

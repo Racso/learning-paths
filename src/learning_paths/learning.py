@@ -12,6 +12,7 @@ from learning_paths.core.content import Module
 from learning_paths.core.gap import GapAnalysis, analyze_gap
 from learning_paths.core.progress import ESTIMATED_MODULE_MINUTES, ModulePlan, PathPlan
 from learning_paths.core.skill_graph import SkillGraph
+from learning_paths.core.umbrellas import ORIENTATION_MODULES, is_umbrella
 from learning_paths.store import Course, Store
 
 UNPLANNED_MODULES = 5
@@ -44,7 +45,10 @@ class Learning:
                         skill_id=step.skill.id,
                         index=-1,
                         title=f"{step.skill.name}: not planned yet",
-                        minutes=UNPLANNED_MODULES * ESTIMATED_MODULE_MINUTES,
+                        minutes=(
+                            ORIENTATION_MODULES if is_umbrella(step.skill) else UNPLANNED_MODULES
+                        )
+                        * ESTIMATED_MODULE_MINUTES,
                         ready=False,
                         done=False,
                     )
@@ -74,7 +78,10 @@ class Learning:
             s.skill for s in analyze_gap(self.graph, profile).steps if s.skill.id not in existing
         ]
         syllabi = await asyncio.gather(
-            *(write_syllabus(author, skill.name, known) for skill in missing)
+            *(
+                write_syllabus(author, skill.name, known, orientation=is_umbrella(skill))
+                for skill in missing
+            )
         )
         new_courses = [
             self.store.add_course(user_id, skill.id, syllabus)
