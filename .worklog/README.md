@@ -213,7 +213,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the hosted preview runs with the project's own keys and `LP_DAILY_AI_CALLS` (200). The cap wraps every AI service and counts calls in memory per UTC day; past it, calls raise the same "unavailable" error, so every flow uses its usual fallback.
 - **Why:** reviewers should see the AI working, and a public URL must not become an open tab on the keys.
 - **Agent's role:** I asked for AI on the preview and pointed at the keys made for it; the agent proposed and built the cap.
-- **Commits:**
+- **Commits:** `74f5e00`
 - **Looking back:**
 
 ## Anything else
