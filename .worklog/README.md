@@ -204,7 +204,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** drop "Match my skill" and theme generation. The seven AI drafts become plain bundled stylesheets with neutral names (Blueprint, Lagoon, Harbour, Cobalt, Lantern, Orbit, Midnight). Paper becomes Void ink on Vanilla with a Vitellary spark (colors.rac.so).
 - **Why:** looking at them, none said "Python" or "Go"; a palette and a font cannot carry a technology. The feature cost an AI call per goal for decoration.
 - **Agent's role:** I made the call after reviewing them and chose Paper's palette; the agent did the removal.
-- **Commits:**
+- **Commits:** `33d8628`
 - **Looking back:**
 
 ## Anything else
