@@ -311,8 +311,13 @@ body.lp-body {
   font-family: var(--lp-font-display);
   font-weight: 600;
   font-size: 0.9rem;
+  color: var(--lp-text);
   background: color-mix(in srgb, var(--lp-bg) 70%, transparent);
   border: 1px solid var(--lp-panel-edge);
+}
+
+button.lp-chip {
+  cursor: pointer;
 }
 
 .lp-chip--streak {
