@@ -99,7 +99,7 @@ For generation I'll use the existing keys from the vault (Anthropic misc and Ope
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && uv pip list 2>/dev/null | grep -iE '^(anthropic|openai|pydantic) ' ; curl -s https://api.anthropic.com/v1/models?limit=20 -H \"x-api-key: $(cat __learning-paths-anthropic-key__)\" -H \"anthropic-version: 2023-06-01\" | python3 -c \"import sys,json;print([m['id'] f`
 
-> result: The command was NOT run. NOT asked: request rqr81 is already pending, and a session has ONE card at a time. Either wait for its decision, or fold this into it with request_update(id: "rqr81", what: <the full new list>). Pending card: {"what":[{"kind":"run","command":"cat <host-path>","lifetime":"onc…
+> result: The command was NOT run. NOT asked: request <id> is already pending, and a session has ONE card at a time. Either wait for its decision, or fold this into it with request_update(id: "rqr81", what: <the full new list>). Pending card: {"what":[{"kind":"run","command":"cat <host-path>","lifetime":"onc…
 
 > tool call `ToolSearch`: `{"query": "select:mcp__tools__request_update", "max_results": 1}`
 
@@ -120,7 +120,7 @@ I've replaced the coding-rules request with the two new keys. Tap the card to re
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && uv pip list 2>/dev/null | grep -iE '^(anthropic|openai|pydantic) ' ; curl -s https://api.anthropic.com/v1/models?limit=20 -H \"x-api-key: $(cat __learning-paths-anthropic-key__)\" -H \"anthropic-version: 2023-06-01\" | python3 -c \"import sys,json;print([m['id'] f`
 
-> result: The command was NOT run. Asked Óscar (request rkvt5). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 
@@ -200,7 +200,7 @@ Code passes ruff and mypy strict. Trying a real generation on both providers.
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__); (uv run python /work/scratch/try_gen.py anthropic > /work/scratch/a.log 2>&1 &) ; uv run python /work/scratch/try_gen.py openai > /work/scratch/o.`
 
-> result: The command was NOT run. Asked Óscar (request rxh65). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 
@@ -219,7 +219,7 @@ Nothing is committed yet. I'm waiting on your tap to release the keys again (the
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__); uv run python /work/scratch/try_gen.py anthropic > /work/scratch/a.log 2>&1 & uv run python /work/scratch/try_gen.py openai > /work/scratch/o.log `
 
-> result: The command was NOT run. Asked Óscar (request rxvvz). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 
@@ -451,7 +451,7 @@ Web UI is in place; fixing lint config and an in-memory DB issue in tests.
 
 > tool call `sandbox_bash`: `{"cmd": "date -u +%H:%M; cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__) LP_GENERATION_PROVIDER=anthropic && timeout 250 uv run python -m learning_paths.demo collect --db sqlite:////work/scratch/demo.db 2`
 
-> result: The command was NOT run. Asked Óscar (request r5932). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && python3 - <<'EOF'\np='.worklog/README.md'; s=open(p).read()\nnew='''### D13. Phone-first shell: three tabs, The Path as a constellation, one script for voice\n\n- **When:** day 3 \u00b7 **Area:** interface\n- **Choice:** a bottom tab bar with The Path, Learn (bigg`
 
@@ -482,7 +482,7 @@ Do you want a live preview link? That needs the box URL made public again.
 
 > tool call `sandbox_bash`: `{"cmd": "date -u +%H:%M; cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__) LP_GENERATION_PROVIDER=anthropic && timeout 250 uv run python -m learning_paths.demo collect --db sqlite:////work/scratch/demo.db 2`
 
-> result: The command was NOT run. Asked Óscar (request res0b). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 
@@ -527,7 +527,7 @@ The full demo course is in: 14 modules arrived from the batch. Committing it, th
 
 > tool call `sandbox_bash`: `{"cmd": "sprite-env services list; sprite-env services create exittest --cmd /bin/sh --args \"-c,sleep 3\" --no-stream; sleep 8; sprite-env services get exittest; sprite-env services delete exittest", "timeout": 40}`
 
-> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "[{\"name\":\"indigo-hb\",\"cmd\":\"bash\",\"args\":[\"/home/sprite/.indigo/hb-push.sh\"],\"needs\":[],\"state\":{\"name\":\"indigo-hb\",\"status\":\"running\",\"pid\":22,\"started_at\":\"2026-12-06T23:15:57.447926868Z\",\"next_restart_a…
+> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "[{\"name\":\"indigo-hb\",\"cmd\":\"bash\",\"args\":[\"~/.indigo/hb-push.sh\"],\"needs\":[],\"state\":{\"name\":\"indigo-hb\",\"status\":\"running\",\"pid\":22,\"started_at\":\"2026-12-06T23:15:57.447926868Z\",\"next_restart_a…
 
 > tool call `ToolSearch`: `{"query": "select:mcp__tools__box_get,mcp__tools__box_put", "max_results": 2}`
 

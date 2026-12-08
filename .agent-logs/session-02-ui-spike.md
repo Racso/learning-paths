@@ -16,7 +16,7 @@ Checking what the box can do for previews and screenshots.
 
 > tool call `sandbox_bash`: `{"cmd": "command -v chromium chromium-browser google-chrome playwright npx node; ls ~/.cache/ms-playwright 2>/dev/null; env | grep -i -E \"sprite|url|host\" | grep -v -i token | head; cat /etc/os-release | head -2"}`
 
-> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "/.sprite/bin/npx\n/.sprite/bin/node\nHOME=/home/sprite\nPYENV_ROOT=/.sprite/languages/python/pyenv\nBROWSER=/.sprite/bin/sprite-browser\nPATH=/home/sprite/.local/bin:/home/sprite/.local/bin:/.sprite/bin:/usr/local/sbin:/usr/local/bin:/u…
+> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "/.sprite/bin/npx\n/.sprite/bin/node\nHOME=~\nPYENV_ROOT=/.sprite/languages/python/pyenv\nBROWSER=/.sprite/bin/sprite-browser\nPATH=~/.local/bin:~/.local/bin:/.sprite/bin:/usr/local/sbin:/usr/local/bin:/u…
 
 > tool call `curl_auth_docs`: `{"api": "sprites"}`
 

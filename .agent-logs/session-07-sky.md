@@ -98,7 +98,7 @@ Adding a test for the cap, then wiring the keys into the preview.
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"README.md\"); s=p.read_text()\nrow=[l for l in s.splitlines() if l.startswith(\"| `LP_DISABLED`\")][0]\ns=s.replace(row, row+\"\\n| `LP_DAILY_AI_CALLS` | | A cap on AI calls per UTC day, for a public instance. Pa`
 
-> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "96f937c Link D18 to its commit\n74f5e00 Add a daily cap on AI calls for public instances\n[{\"name\":\"indigo-hb\",\"cmd\":\"bash\",\"args\":[\"/home/sprite/.indigo/hb-push.sh\"],\"needs\":[],\"state\":{\"name\":\"indigo-hb\",\"status\"…
+> result: {   "project": "learning-paths",   "exit_code": 0,   "stdout": "96f937c Link D18 to its commit\n74f5e00 Add a daily cap on AI calls for public instances\n[{\"name\":\"indigo-hb\",\"cmd\":\"bash\",\"args\":[\"~/.indigo/hb-push.sh\"],\"needs\":[],\"state\":{\"name\":\"indigo-hb\",\"status\"…
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && git check-ignore -v .env; ls -la .env 2>/dev/null; sprite-env services --help 2>&1 | head -30"}`
 
@@ -106,7 +106,7 @@ Adding a test for the cap, then wiring the keys into the preview.
 
 > tool call `sandbox_bash`: `{"cmd": "umask 077 && mkdir -p /work/preview && { printf 'ANTHROPIC_API_KEY=%s\\n' \"$(cat __learning-paths-anthropic-key__)\"; printf 'OPENAI_API_KEY=%s\\n' \"$(cat __learning-paths-openai-key__)\"; echo 'LP_DAILY_AI_CALLS=200'; } > /work/preview/.env && chmod 600 /work/preview/.env && wc -l /work/`
 
-> result: The command was NOT run. Asked Óscar (request r1npn). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 

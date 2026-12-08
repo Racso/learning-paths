@@ -85,7 +85,7 @@ Script ready. Running the profile phase (CV reading and goal suggestion) with th
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && rm -f /work/live/live.db && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__) && uv run python /work/live/live_check.py profile 2>&1 | tail -30", "secrets": true, "timeout": 300}`
 
-> result: The command was NOT run. Asked Óscar (request rwhcv). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 **Agent:**
 
@@ -333,7 +333,7 @@ It should cost under \$0.50 and take about 15 minutes. The keys are released unt
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__) && uv run python /work/live/compare.py 2>&1 | tail -20", "secrets": true, "timeout": 600}`
 
-> result: The command was NOT run. Asked Óscar (request rxxjt). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
+> result: The command was NOT run. Asked Óscar (request <id>). You will be told when he decides — do not busy-wait or re-ask; finish the turn and continue then.
 
 > tool call `sandbox_bash`: `{"cmd": "cd /work/learning-paths && export ANTHROPIC_API_KEY=$(cat __learning-paths-anthropic-key__) OPENAI_API_KEY=$(cat __learning-paths-openai-key__) && uv run python /work/live/compare.py 2>&1 | tail -20", "secrets": true, "timeout": 600}`
 
