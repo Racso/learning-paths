@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import pips, emblem %}
+{% from "macros.html" import pips, emblem, spinner %}
 {% block title %}Me · Learning Paths{% endblock %}
 {% block content %}
 <header class="lp-panel lp-rise lp-player">
@@ -47,7 +47,29 @@
   </form>
 </section>
 
-<section class="lp-panel lp-rise" style="--i:4">
+<section class="lp-panel lp-rise" style="--i:4" id="theme-box">
+  <h2 class="lp-title">Look</h2>
+  <form class="lp-chips" method="post" action="/me/theme">
+    {% for choice in theme_choices %}
+    <button class="lp-chip {{ 'lp-chip--on' if choice == theme_choice else '' }}" name="choice" value="{{ choice.value }}">{{ "Match my skill" if choice.value == "skill" else choice.value | capitalize }}</button>
+    {% endfor %}
+  </form>
+  {% if skill_theme %}
+  {% set skill_name, theme = skill_theme %}
+  {% if theme %}
+  <p class="lp-muted"><strong>{{ theme.name }}</strong>, designed by the AI for {{ skill_name }}: {{ theme.summary }}</p>
+  {% else %}
+  <p class="lp-muted">No theme for {{ skill_name }} yet; astronomy stands in.</p>
+  {% endif %}
+  {% if capabilities[Capability.GENERATION] %}
+  <button class="lp-btn lp-btn--small" hx-post="/me/theme/design" hx-target="#theme-notice" hx-indicator="#theme-box" hx-disabled-elt="this">Design a new one for {{ skill_name }}</button>
+  {{ spinner("Designing a theme…") }}
+  <div id="theme-notice"></div>
+  {% endif %}
+  {% endif %}
+</section>
+
+<section class="lp-panel lp-rise" style="--i:5">
   <h2 class="lp-title">AI on this server</h2>
   <div class="lp-chips">
     {% for capability, on in capabilities.items() %}

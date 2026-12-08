@@ -16,6 +16,7 @@ from sqlmodel import Field, Session, SQLModel, col, create_engine, select
 
 from learning_paths.core.content import Module, Syllabus
 from learning_paths.core.profile import Goal, GoalKind, KnownSkill, Level, Profile
+from learning_paths.core.theming import Theme, ThemeChoice
 
 
 def _now() -> datetime:
@@ -72,6 +73,20 @@ class _CompletionRow(SQLModel, table=True):
     course_id: int = Field(foreign_key="course.id", primary_key=True)
     index: int = Field(primary_key=True)
     completed_at: datetime = Field(default_factory=_now)
+
+
+class _ThemeRow(SQLModel, table=True):
+    __tablename__ = "theme"
+
+    skill_id: int = Field(primary_key=True)
+    content: dict[str, Any] = Field(sa_column=Column(JSON, nullable=False))
+
+
+class _ThemeChoiceRow(SQLModel, table=True):
+    __tablename__ = "theme_choice"
+
+    user_id: int = Field(foreign_key="user.id", primary_key=True)
+    choice: ThemeChoice
 
 
 class Course(SQLModel):
@@ -231,3 +246,23 @@ class Store:
         with self._session() as session:
             if session.get(_CompletionRow, (course_id, index)) is None:
                 session.add(_CompletionRow(course_id=course_id, index=index))
+
+    # Themes (D16): designed once per skill, shared by every learner
+
+    def theme(self, skill_id: int) -> Theme | None:
+        with self._session() as session:
+            row = session.get(_ThemeRow, skill_id)
+            return Theme.model_validate(row.content) if row else None
+
+    def put_theme(self, skill_id: int, theme: Theme) -> None:
+        with self._session() as session:
+            session.merge(_ThemeRow(skill_id=skill_id, content=theme.model_dump()))
+
+    def theme_choice(self, user_id: int) -> ThemeChoice:
+        with self._session() as session:
+            row = session.get(_ThemeChoiceRow, user_id)
+            return row.choice if row else ThemeChoice.ASTRONOMY
+
+    def set_theme_choice(self, user_id: int, choice: ThemeChoice) -> None:
+        with self._session() as session:
+            session.merge(_ThemeChoiceRow(user_id=user_id, choice=choice))

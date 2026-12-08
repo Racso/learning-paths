@@ -15,9 +15,10 @@ from learning_paths.core.content import Exercise, Module
 from learning_paths.core.gap import diff_paths
 from learning_paths.core.profile import Goal, GoalKind, KnownSkill, Level
 from learning_paths.core.progress import ModulePlan, PathPlan
+from learning_paths.core.theming import BUNDLED, ThemeChoice
 from learning_paths.learning import Learning
 from learning_paths.store import User
-from learning_paths.web import templates
+from learning_paths.web import STATIC_DIR, templates
 from learning_paths.web.map_layout import MAP_WIDTH, map_height, node_positions, trail_path
 
 USER_COOKIE = "lp_user"
@@ -402,7 +403,61 @@ def me(request: Request, user: UserDep, learning: LearningDep) -> HTMLResponse:
         else [],
         capabilities=learning.ai.capabilities(),
         Capability=Capability,
+        theme_choice=learning.store.theme_choice(_uid(user)),
+        theme_choices=list(ThemeChoice),
+        skill_theme=_skill_theme(learning, _uid(user)),
     )
+
+
+def _skill_theme(learning: Learning, user_id: int) -> tuple[str, Any] | None:
+    skill_id = learning.theme_skill(user_id)
+    if skill_id is None:
+        return None
+    return learning.graph.get(skill_id).name, learning.skill_theme(skill_id)
+
+
+# Theme (D16)
+
+
+@router.get("/theme.css")
+def theme_css(request: Request, learning: LearningDep) -> Response:
+    """The chosen theme, loaded after the default stylesheet; empty for astronomy."""
+    raw = request.cookies.get(USER_COOKIE, "")
+    user = learning.store.user(int(raw)) if raw.isdigit() else None
+    css = ""
+    if user is not None:
+        choice = learning.store.theme_choice(_uid(user))
+        if choice in BUNDLED:
+            css = (STATIC_DIR / "themes" / f"{choice.value}.css").read_text()
+        elif choice is ThemeChoice.SKILL:
+            skill_id = learning.theme_skill(_uid(user))
+            theme = learning.skill_theme(skill_id) if skill_id is not None else None
+            css = theme.css if theme else ""
+    return Response(css, media_type="text/css", headers={"Cache-Control": "no-store"})
+
+
+@router.post("/me/theme")
+def choose_theme(
+    request: Request,
+    choice: Annotated[ThemeChoice, Form()],
+    user: UserDep,
+    learning: LearningDep,
+) -> Response:
+    learning.store.set_theme_choice(_uid(user), choice)
+    return redirect("/me", request)
+
+
+@router.post("/me/theme/design")
+async def redesign_theme(request: Request, user: UserDep, learning: LearningDep) -> Response:
+    skill_id = learning.theme_skill(_uid(user))
+    if skill_id is None:
+        return notice(request, "Set a goal first: the theme is designed for what you learn.")
+    try:
+        await learning.design_theme(skill_id)
+    except AIError as error:
+        return notice(request, f"No new theme this time: {error} The current one stays.")
+    learning.store.set_theme_choice(_uid(user), ThemeChoice.SKILL)
+    return redirect("/me", request)
 
 
 @router.post("/me/known")

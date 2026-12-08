@@ -4,7 +4,11 @@ The interfaces (HTTP API, web UI) call this and nothing below it.
 """
 
 import asyncio
+import json
+import re
 from dataclasses import dataclass
+from functools import cache
+from importlib import resources
 
 from learning_paths.core.ai import AIError, AIServices
 from learning_paths.core.authoring import remaining_module_prompts, write_module, write_syllabus
@@ -12,11 +16,37 @@ from learning_paths.core.content import Module
 from learning_paths.core.gap import GapAnalysis, analyze_gap
 from learning_paths.core.progress import ESTIMATED_MODULE_MINUTES, ModulePlan, PathPlan
 from learning_paths.core.skill_graph import SkillGraph
+from learning_paths.core.theming import Theme, design_theme
 from learning_paths.core.umbrellas import ORIENTATION_MODULES, is_umbrella
 from learning_paths.store import Course, Store
 
+PACKAGE = resources.files("learning_paths")
+
 UNPLANNED_MODULES = 5
 """How many sessions a skill without a syllabus yet is planned as."""
+
+
+@cache
+def bundled_themes() -> dict[str, Theme]:
+    """AI themes shipped with the app, by skill name, so they show without a key (D12, D16)."""
+    themes: dict[str, Theme] = {}
+    for entry in (PACKAGE / "data" / "themes").iterdir():
+        if entry.name.endswith(".json"):
+            raw = json.loads(entry.read_text())
+            skill = raw.pop("skill")
+            themes[skill] = Theme.model_validate(raw)
+    return themes
+
+
+@cache
+def theme_brief() -> tuple[str, list[str]]:
+    """What a designer needs from the default stylesheet: its tokens and its classes."""
+    static = PACKAGE / "web" / "static"
+    css = (static / "theme.css").read_text()
+    start = css.index(":root {")
+    tokens = css[start : css.index("}", start) + 1]
+    classes = sorted(set(re.findall(r"\.(lp-[\w-]+)", css + (static / "app.css").read_text())))
+    return tokens, classes
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,11 +107,19 @@ class Learning:
         missing = [
             s.skill for s in analyze_gap(self.graph, profile).steps if s.skill.id not in existing
         ]
-        syllabi = await asyncio.gather(
-            *(
-                write_syllabus(author, skill.name, known, orientation=is_umbrella(skill))
-                for skill in missing
-            )
+        unthemed = [
+            t
+            for t in (profile.goal.target_skill_ids if profile.goal else ())
+            if not self.skill_theme(t)
+        ]
+        syllabi, _ = await asyncio.gather(
+            asyncio.gather(
+                *(
+                    write_syllabus(author, skill.name, known, orientation=is_umbrella(skill))
+                    for skill in missing
+                )
+            ),
+            asyncio.gather(*(self.design_theme(t) for t in unthemed), return_exceptions=True),
         )
         new_courses = [
             self.store.add_course(user_id, skill.id, syllabus)
@@ -155,3 +193,28 @@ class Learning:
         if course is None:
             raise LookupError(f"No course for skill {skill_id}")
         return course
+
+    # Themes (D16)
+
+    def skill_theme(self, skill_id: int) -> Theme | None:
+        return self.store.theme(skill_id) or bundled_themes().get(self.graph.get(skill_id).name)
+
+    def theme_skill(self, user_id: int) -> int | None:
+        """The skill whose theme to show: the one being learned now, else the goal's first."""
+        plan = self.overview(user_id).plan
+        profile = self.store.profile(user_id)
+        candidates = [
+            *([plan.next.skill_id] if plan.next else []),
+            *(profile.goal.target_skill_ids if profile.goal else ()),
+        ]
+        return next(
+            (s for s in candidates if self.skill_theme(s)), candidates[0] if candidates else None
+        )
+
+    async def design_theme(self, skill_id: int) -> Theme:
+        tokens, classes = theme_brief()
+        theme = await design_theme(
+            self.ai.require_generator(), self.graph.get(skill_id).name, tokens, classes
+        )
+        self.store.put_theme(skill_id, theme)
+        return theme

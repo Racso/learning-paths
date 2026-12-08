@@ -1,30 +1,40 @@
-/* Shared look for the D3 UI spike. Palette: colors.rac.so. Both candidates load this file. */
+/* Astronomy, the default theme: design tokens, then the components that use them (D16).
+   Palette: colors.rac.so. */
 @import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap");
 
 :root {
-  --void: #222c33;
-  --neutral-2: #29333e;
-  --neutral-3: #313f4c;
-  --neutral-4: #6a8090;
-  --neutral-5: #ccd6e0;
-  --neutral-6: #edf1f5;
-  --vanilla: #fefdfa;
-  --lava: #f33c2c;
-  --crono: #c07848;
-  --vitellary: #f0a030;
-  --viridian: #1fa8a4;
-  --violet: #9966ff;
-  --vermilion: #cc2936;
-  --verdigris: #3cc058;
-  --victoria: #3852e0;
+  /* Design tokens (D16). Everything below reads these; a theme overrides them. */
+  --lp-bg: #161d22;
+  --lp-bg-2: #222c33;
+  --lp-surface: #29333e;
+  --lp-surface-2: #313f4c;
+  --lp-muted: #6a8090;
+  --lp-text-soft: #ccd6e0;
+  --lp-text: #edf1f5;
+  --lp-text-bright: #fefdfa;
+  --lp-accent: #f33c2c;
+  --lp-accent-light: #ff8a7e;
+  --lp-accent-dark: color-mix(in srgb, var(--lp-accent) 78%, #000);
+  --lp-accent-deep: #8d1a22;
+  --lp-on-accent: #fefdfa; /* text on accent buttons */
+  --lp-gold: #f0a030;
+  --lp-teal: #1fa8a4;
+  --lp-violet: #9966ff;
+  --lp-bad: #cc2936;
+  --lp-good: #3cc058;
+  --lp-gold-light: #ffd27a;
+  --lp-good-light: #7be08f;
+  --lp-good-deep: #1f7a35;
+  --lp-surface-deep: #1b2229;
+  --lp-code-bg: #0a0e11;
+  --lp-shadow: #000;
 
-  --deep-space: #161d22;
-  --panel: rgb(41 51 62 / 0.72);
-  --panel-edge: rgb(204 214 224 / 0.12);
-  --radius: 20px;
-  --font-display: "Chakra Petch", "Manrope", sans-serif;
-  --font-body: "Manrope", sans-serif;
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lp-panel: color-mix(in srgb, var(--lp-surface) 72%, transparent);
+  --lp-panel-edge: color-mix(in srgb, var(--lp-text-soft) 12%, transparent);
+  --lp-radius: 20px;
+  --lp-font-display: "Chakra Petch", "Manrope", sans-serif;
+  --lp-font-body: "Manrope", sans-serif;
+  --lp-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 *,
@@ -41,12 +51,12 @@ body {
 
 body.lp-body {
   position: relative;
-  color: var(--neutral-6);
-  font-family: var(--font-body);
+  color: var(--lp-text);
+  font-family: var(--lp-font-body);
   background:
-    radial-gradient(ellipse 80% 60% at 70% -10%, rgb(153 102 255 / 0.18), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(31 168 164 / 0.14), transparent 60%),
-    var(--deep-space);
+    radial-gradient(ellipse 80% 60% at 70% -10%, color-mix(in srgb, var(--lp-violet) 18%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, color-mix(in srgb, var(--lp-teal) 14%, transparent), transparent 60%),
+    var(--lp-bg);
   overflow-x: hidden;
 }
 
@@ -64,10 +74,10 @@ body.lp-body {
 
 .lp-stars {
   background-image:
-    radial-gradient(1px 1px at 20px 30px, var(--neutral-5), transparent),
-    radial-gradient(1px 1px at 140px 90px, var(--neutral-4), transparent),
-    radial-gradient(1.5px 1.5px at 260px 170px, var(--vanilla), transparent),
-    radial-gradient(1px 1px at 330px 40px, var(--neutral-5), transparent);
+    radial-gradient(1px 1px at 20px 30px, var(--lp-text-soft), transparent),
+    radial-gradient(1px 1px at 140px 90px, var(--lp-muted), transparent),
+    radial-gradient(1.5px 1.5px at 260px 170px, var(--lp-text-bright), transparent),
+    radial-gradient(1px 1px at 330px 40px, var(--lp-text-soft), transparent);
   background-size: 360px 220px;
   opacity: 0.55;
   animation: lp-drift 160s linear infinite;
@@ -77,9 +87,9 @@ body.lp-body {
   content: "";
   inset: 0;
   background-image:
-    radial-gradient(2px 2px at 60px 120px, var(--viridian), transparent),
-    radial-gradient(1.5px 1.5px at 300px 260px, var(--vitellary), transparent),
-    radial-gradient(2px 2px at 480px 60px, var(--violet), transparent);
+    radial-gradient(2px 2px at 60px 120px, var(--lp-teal), transparent),
+    radial-gradient(1.5px 1.5px at 300px 260px, var(--lp-gold), transparent),
+    radial-gradient(2px 2px at 480px 60px, var(--lp-violet), transparent);
   background-size: 560px 340px;
   animation: lp-drift 90s linear infinite, lp-twinkle 5s ease-in-out infinite alternate;
 }
@@ -89,8 +99,8 @@ body.lp-body {
   inset: auto -50% -50% -50%;
   height: 90%;
   background-image:
-    linear-gradient(rgb(31 168 164 / 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(31 168 164 / 0.22) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--lp-teal) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--lp-teal) 22%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   transform: perspective(420px) rotateX(68deg);
   transform-origin: center top;
@@ -107,12 +117,12 @@ body.lp-body {
   background:
     repeating-linear-gradient(
       to bottom,
-      rgb(0 0 0 / 0) 0,
-      rgb(0 0 0 / 0) 2px,
-      rgb(0 0 0 / 0.16) 3px,
-      rgb(0 0 0 / 0) 4px
+      color-mix(in srgb, var(--lp-shadow) 0%, transparent) 0,
+      color-mix(in srgb, var(--lp-shadow) 0%, transparent) 2px,
+      color-mix(in srgb, var(--lp-shadow) 16%, transparent) 3px,
+      color-mix(in srgb, var(--lp-shadow) 0%, transparent) 4px
     ),
-    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.55) 100%);
+    radial-gradient(ellipse at center, transparent 58%, color-mix(in srgb, var(--lp-shadow) 55%, transparent) 100%);
   animation: lp-flicker 7s steps(1) infinite;
 }
 
@@ -121,7 +131,7 @@ body.lp-body {
   position: absolute;
   inset: 0;
   height: 18vh;
-  background: linear-gradient(to bottom, transparent, rgb(237 241 245 / 0.035), transparent);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--lp-text) 3.5%, transparent), transparent);
   animation: lp-sweep 9s linear infinite;
 }
 
@@ -153,19 +163,19 @@ body.lp-body {
 .lp-panel {
   position: relative;
   padding: 22px;
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius);
+  border: 1px solid var(--lp-panel-edge);
+  border-radius: var(--lp-radius);
   background:
-    linear-gradient(180deg, rgb(237 241 245 / 0.06), transparent 40%),
-    var(--panel);
+    linear-gradient(180deg, color-mix(in srgb, var(--lp-text) 6%, transparent), transparent 40%),
+    var(--lp-panel);
   box-shadow:
-    inset 0 1px 0 rgb(237 241 245 / 0.08),
-    0 18px 40px rgb(0 0 0 / 0.35);
+    inset 0 1px 0 color-mix(in srgb, var(--lp-text) 8%, transparent),
+    0 18px 40px color-mix(in srgb, var(--lp-shadow) 35%, transparent);
   backdrop-filter: blur(8px);
 }
 
 .lp-rise {
-  animation: lp-rise 0.7s var(--ease-bounce) both;
+  animation: lp-rise 0.7s var(--lp-ease-bounce) both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
@@ -173,29 +183,29 @@ body.lp-body {
 
 .lp-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--neutral-5);
+  color: var(--lp-text-soft);
 }
 
 .lp-neon {
-  color: var(--vanilla);
+  color: var(--lp-text-bright);
   text-shadow:
-    0 0 6px rgb(243 60 44 / 0.7),
-    0 0 18px rgb(243 60 44 / 0.45),
-    0 0 36px rgb(243 60 44 / 0.25);
+    0 0 6px color-mix(in srgb, var(--lp-accent) 70%, transparent),
+    0 0 18px color-mix(in srgb, var(--lp-accent) 45%, transparent),
+    0 0 36px color-mix(in srgb, var(--lp-accent) 25%, transparent);
 }
 
 .lp-muted {
-  color: var(--neutral-4);
+  color: var(--lp-muted);
   font-size: 0.88rem;
 }
 
 .lp-number {
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-variant-numeric: tabular-nums;
 }
 
@@ -216,19 +226,19 @@ body.lp-body {
   padding: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: var(--void);
-  box-shadow: 0 0 0 2px rgb(243 60 44 / 0.5), 0 0 24px rgb(243 60 44 / 0.35);
+  background: var(--lp-bg-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lp-accent) 50%, transparent), 0 0 24px color-mix(in srgb, var(--lp-accent) 35%, transparent);
   animation: lp-breathe 4s ease-in-out infinite;
 }
 
 .lp-emblem span.is-on {
-  background: var(--lava);
-  box-shadow: 0 0 8px var(--lava);
+  background: var(--lp-accent);
+  box-shadow: 0 0 8px var(--lp-accent);
 }
 
 .lp-handle {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1;
@@ -240,12 +250,12 @@ body.lp-body {
   min-width: 44px;
   height: 48px;
   padding: 0 8px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-weight: 700;
-  color: var(--deep-space);
-  background: linear-gradient(180deg, #ffd27a, var(--vitellary));
+  color: var(--lp-bg);
+  background: linear-gradient(180deg, var(--lp-gold-light), var(--lp-gold));
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  filter: drop-shadow(0 0 10px rgb(240 160 48 / 0.6));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--lp-gold) 60%, transparent));
 }
 
 .lp-xp {
@@ -256,8 +266,8 @@ body.lp-body {
   position: relative;
   height: 16px;
   border-radius: 999px;
-  background: var(--deep-space);
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.5);
+  background: var(--lp-bg);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--lp-shadow) 50%, transparent);
   overflow: hidden;
 }
 
@@ -265,16 +275,16 @@ body.lp-body {
   position: relative;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--viridian), var(--verdigris));
-  box-shadow: 0 0 12px rgb(60 192 88 / 0.6);
-  transition: width 0.9s var(--ease-bounce);
+  background: linear-gradient(90deg, var(--lp-teal), var(--lp-good));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lp-good) 60%, transparent);
+  transition: width 0.9s var(--lp-ease-bounce);
 }
 
 .lp-xp__fill::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 20%, rgb(254 253 250 / 0.45) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--lp-text-bright) 45%, transparent) 50%, transparent 80%);
   background-size: 200% 100%;
   animation: lp-shimmer 2.4s ease-in-out infinite;
 }
@@ -298,16 +308,16 @@ body.lp-body {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-weight: 600;
   font-size: 0.9rem;
-  background: rgb(22 29 34 / 0.7);
-  border: 1px solid var(--panel-edge);
+  background: color-mix(in srgb, var(--lp-bg) 70%, transparent);
+  border: 1px solid var(--lp-panel-edge);
 }
 
 .lp-chip--streak {
-  color: var(--vitellary);
-  border-color: rgb(240 160 48 / 0.4);
+  color: var(--lp-gold);
+  border-color: color-mix(in srgb, var(--lp-gold) 40%, transparent);
 }
 
 .lp-chip--streak .lp-flame {
@@ -316,18 +326,18 @@ body.lp-body {
 }
 
 .lp-chip--dust {
-  color: var(--violet);
-  border-color: rgb(153 102 255 / 0.4);
+  color: var(--lp-violet);
+  border-color: color-mix(in srgb, var(--lp-violet) 40%, transparent);
 }
 
 .lp-chip--time {
-  color: var(--viridian);
-  border-color: rgb(31 168 164 / 0.4);
+  color: var(--lp-teal);
+  border-color: color-mix(in srgb, var(--lp-teal) 40%, transparent);
 }
 
 .lp-chip--xp {
-  color: var(--verdigris);
-  border-color: rgb(60 192 88 / 0.4);
+  color: var(--lp-good);
+  border-color: color-mix(in srgb, var(--lp-good) 40%, transparent);
 }
 
 /* ---------- Skills ---------- */
@@ -356,20 +366,20 @@ body.lp-body {
   padding: 1px 8px;
   border-radius: 6px;
   font-size: 0.7rem;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   vertical-align: 2px;
 }
 
 .lp-tag--code {
-  color: var(--viridian);
-  background: rgb(31 168 164 / 0.14);
+  color: var(--lp-teal);
+  background: color-mix(in srgb, var(--lp-teal) 14%, transparent);
 }
 
 .lp-tag--kitchen {
-  color: var(--vitellary);
-  background: rgb(240 160 48 / 0.14);
+  color: var(--lp-gold);
+  background: color-mix(in srgb, var(--lp-gold) 14%, transparent);
 }
 
 .lp-pips {
@@ -381,49 +391,49 @@ body.lp-body {
   width: 18px;
   height: 8px;
   border-radius: 3px;
-  background: var(--neutral-3);
+  background: var(--lp-surface-2);
   transform: skewX(-18deg);
 }
 
 .lp-pip.is-on {
-  background: var(--viridian);
-  box-shadow: 0 0 8px rgb(31 168 164 / 0.7);
+  background: var(--lp-teal);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--lp-teal) 70%, transparent);
 }
 
 .lp-skill--kitchen .lp-pip.is-on {
-  background: var(--vitellary);
-  box-shadow: 0 0 8px rgb(240 160 48 / 0.7);
+  background: var(--lp-gold);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--lp-gold) 70%, transparent);
 }
 
 /* ---------- Goal (quest) ---------- */
 
 .lp-quest {
-  border-color: rgb(153 102 255 / 0.45);
+  border-color: color-mix(in srgb, var(--lp-violet) 45%, transparent);
   box-shadow:
-    inset 0 1px 0 rgb(237 241 245 / 0.08),
-    0 0 30px rgb(153 102 255 / 0.18),
-    0 18px 40px rgb(0 0 0 / 0.35);
+    inset 0 1px 0 color-mix(in srgb, var(--lp-text) 8%, transparent),
+    0 0 30px color-mix(in srgb, var(--lp-violet) 18%, transparent),
+    0 18px 40px color-mix(in srgb, var(--lp-shadow) 35%, transparent);
 }
 
 .lp-quest__kind {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 6px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--deep-space);
-  background: var(--violet);
+  color: var(--lp-bg);
+  background: var(--lp-violet);
 }
 
 .lp-quest__title {
   margin: 10px 0 4px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--vanilla);
-  text-shadow: 0 0 14px rgb(153 102 255 / 0.7);
+  color: var(--lp-text-bright);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--lp-violet) 70%, transparent);
 }
 
 /* ---------- Level map ---------- */
@@ -433,7 +443,7 @@ body.lp-body {
   max-height: 72vh;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--neutral-3) transparent;
+  scrollbar-color: var(--lp-surface-2) transparent;
 }
 
 .lp-map__canvas {
@@ -453,16 +463,16 @@ body.lp-body {
 
 .lp-trail {
   fill: none;
-  stroke: var(--neutral-3);
+  stroke: var(--lp-surface-2);
   stroke-width: 10;
   stroke-linecap: round;
 }
 
 .lp-trail--lit {
-  stroke: var(--viridian);
+  stroke: var(--lp-teal);
   stroke-width: 4;
   stroke-dasharray: 2 14;
-  filter: drop-shadow(0 0 6px var(--viridian));
+  filter: drop-shadow(0 0 6px var(--lp-teal));
   animation: lp-march 1.6s linear infinite;
 }
 
@@ -475,12 +485,12 @@ body.lp-body {
   margin: -34px 0 0 -34px;
   border: none;
   border-radius: 50%;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--vanilla);
+  color: var(--lp-text-bright);
   cursor: pointer;
-  transition: transform 0.25s var(--ease-bounce);
+  transition: transform 0.25s var(--lp-ease-bounce);
 }
 
 .lp-node:hover {
@@ -492,13 +502,13 @@ body.lp-body {
 }
 
 .lp-node.is-done {
-  background: radial-gradient(circle at 35% 30%, #7be08f, var(--verdigris) 55%, #1f7a35);
-  box-shadow: 0 6px 0 #1f7a35, 0 0 18px rgb(60 192 88 / 0.55);
+  background: radial-gradient(circle at 35% 30%, var(--lp-good-light), var(--lp-good) 55%, var(--lp-good-deep));
+  box-shadow: 0 6px 0 var(--lp-good-deep), 0 0 18px color-mix(in srgb, var(--lp-good) 55%, transparent);
 }
 
 .lp-node.is-current {
-  background: radial-gradient(circle at 35% 30%, #ff8a7e, var(--lava) 55%, var(--vermilion));
-  box-shadow: 0 6px 0 #8d1a22, 0 0 26px rgb(243 60 44 / 0.75);
+  background: radial-gradient(circle at 35% 30%, var(--lp-accent-light), var(--lp-accent) 55%, var(--lp-accent-dark));
+  box-shadow: 0 6px 0 var(--lp-accent-deep), 0 0 26px color-mix(in srgb, var(--lp-accent) 75%, transparent);
   animation: lp-bob 1.8s ease-in-out infinite;
 }
 
@@ -508,7 +518,7 @@ body.lp-body {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 2px solid var(--lava);
+  border: 2px solid var(--lp-accent);
   animation: lp-ping 1.8s ease-out infinite;
 }
 
@@ -517,9 +527,9 @@ body.lp-body {
 }
 
 .lp-node.is-locked {
-  color: var(--neutral-4);
-  background: radial-gradient(circle at 35% 30%, var(--neutral-3), var(--neutral-2));
-  box-shadow: 0 6px 0 #1b2229, inset 0 0 0 2px rgb(106 128 144 / 0.35);
+  color: var(--lp-muted);
+  background: radial-gradient(circle at 35% 30%, var(--lp-surface-2), var(--lp-surface));
+  box-shadow: 0 6px 0 var(--lp-surface-deep), inset 0 0 0 2px color-mix(in srgb, var(--lp-muted) 35%, transparent);
   cursor: default;
 }
 
@@ -529,12 +539,12 @@ body.lp-body {
   display: flex;
   gap: 1px;
   font-size: 0.8rem;
-  color: var(--vitellary);
-  text-shadow: 0 0 6px rgb(240 160 48 / 0.8);
+  color: var(--lp-gold);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--lp-gold) 80%, transparent);
 }
 
 .lp-node__stars .is-off {
-  color: var(--neutral-3);
+  color: var(--lp-surface-2);
   text-shadow: none;
 }
 
@@ -542,17 +552,17 @@ body.lp-body {
   position: absolute;
   top: 76px;
   width: 150px;
-  font-family: var(--font-body);
+  font-family: var(--lp-font-body);
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  color: var(--neutral-5);
+  color: var(--lp-text-soft);
   pointer-events: none;
 }
 
 .lp-node.is-locked .lp-node__label {
-  color: var(--neutral-4);
+  color: var(--lp-muted);
 }
 
 .lp-chapter {
@@ -560,19 +570,19 @@ body.lp-body {
   left: 0;
   padding: 2px 10px;
   border-radius: 6px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--neutral-4);
-  border: 1px dashed var(--neutral-3);
+  color: var(--lp-muted);
+  border: 1px dashed var(--lp-surface-2);
 }
 
 /* ---------- Current step card ---------- */
 
 .lp-step__title {
   margin: 8px 0 6px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -585,9 +595,9 @@ body.lp-body {
   padding: 6px 12px;
   border-radius: 10px;
   font-size: 0.85rem;
-  color: var(--vitellary);
-  background: rgb(240 160 48 / 0.1);
-  border: 1px solid rgb(240 160 48 / 0.35);
+  color: var(--lp-gold);
+  background: color-mix(in srgb, var(--lp-gold) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lp-gold) 35%, transparent);
 }
 
 .lp-btn {
@@ -599,26 +609,26 @@ body.lp-body {
   padding: 14px 26px;
   border: none;
   border-radius: 16px;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--vanilla);
-  background: linear-gradient(180deg, #ff6a5c, var(--lava) 60%, var(--vermilion));
-  box-shadow: 0 6px 0 #8d1a22, 0 0 24px rgb(243 60 44 / 0.45), inset 0 2px 0 rgb(255 255 255 / 0.3);
+  color: var(--lp-on-accent);
+  background: linear-gradient(180deg, var(--lp-accent-light), var(--lp-accent) 60%, var(--lp-accent-dark));
+  box-shadow: 0 6px 0 var(--lp-accent-deep), 0 0 24px color-mix(in srgb, var(--lp-accent) 45%, transparent), inset 0 2px 0 rgb(255 255 255 / 0.3);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .lp-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 0 #8d1a22, 0 0 32px rgb(243 60 44 / 0.6), inset 0 2px 0 rgb(255 255 255 / 0.3);
+  box-shadow: 0 8px 0 var(--lp-accent-deep), 0 0 32px color-mix(in srgb, var(--lp-accent) 60%, transparent), inset 0 2px 0 rgb(255 255 255 / 0.3);
 }
 
 .lp-btn:active {
   transform: translateY(5px);
-  box-shadow: 0 1px 0 #8d1a22, 0 0 16px rgb(243 60 44 / 0.4), inset 0 2px 0 rgb(255 255 255 / 0.3);
+  box-shadow: 0 1px 0 var(--lp-accent-deep), 0 0 16px color-mix(in srgb, var(--lp-accent) 40%, transparent), inset 0 2px 0 rgb(255 255 255 / 0.3);
 }
 
 .lp-btn:disabled {
@@ -635,19 +645,19 @@ body.lp-body {
   padding: 14px 16px;
   border-radius: 14px;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--lp-font-display);
   font-weight: 700;
-  color: var(--vitellary);
-  background: rgb(240 160 48 / 0.1);
-  border: 1px solid rgb(240 160 48 / 0.45);
-  animation: lp-pop 0.6s var(--ease-bounce) both;
+  color: var(--lp-gold);
+  background: color-mix(in srgb, var(--lp-gold) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lp-gold) 45%, transparent);
+  animation: lp-pop 0.6s var(--lp-ease-bounce) both;
 }
 
 .lp-reward__stars span {
   display: inline-block;
   font-size: 1.8rem;
-  animation: lp-star-in 0.5s var(--ease-bounce) both;
-  text-shadow: 0 0 12px rgb(240 160 48 / 0.9);
+  animation: lp-star-in 0.5s var(--lp-ease-bounce) both;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--lp-gold) 90%, transparent);
 }
 
 .lp-reward__stars span:nth-child(2) {
@@ -666,12 +676,12 @@ body.lp-body {
   padding-bottom: 24px;
   text-align: center;
   font-size: 0.8rem;
-  color: var(--neutral-4);
+  color: var(--lp-muted);
 }
 
 .lp-signature .lp-spade {
   font-size: 1.15em;
-  color: var(--lava);
+  color: var(--lp-accent);
 }
 
 /* ---------- Keyframes ---------- */
@@ -735,7 +745,7 @@ body.lp-body {
 
 @keyframes lp-breathe {
   50% {
-    box-shadow: 0 0 0 2px rgb(243 60 44 / 0.7), 0 0 36px rgb(243 60 44 / 0.5);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--lp-accent) 70%, transparent), 0 0 36px color-mix(in srgb, var(--lp-accent) 50%, transparent);
   }
 }
 

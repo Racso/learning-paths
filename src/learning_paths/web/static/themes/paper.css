@@ -1,0 +1,48 @@
+/* Paper: a calm light theme for reading in daylight (D16). Tokens only, plus a quiet page. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+:root {
+  --lp-bg: #f4efe6;
+  --lp-bg-2: #ebe4d6;
+  --lp-surface: #fffdf8;
+  --lp-surface-2: #e7dfcf;
+  --lp-surface-deep: #cfc4af;
+  --lp-muted: #6e6457;
+  --lp-text-soft: #3d362e;
+  --lp-text: #231f1a;
+  --lp-text-bright: #14110d;
+  --lp-accent: #c2412d;
+  --lp-accent-light: #e0735f;
+  --lp-on-accent: #fffdf8;
+  --lp-accent-deep: #8a2a1c;
+  --lp-gold: #a86a12;
+  --lp-gold-light: #d99b3d;
+  --lp-teal: #1d7f7b;
+  --lp-violet: #6b4fbf;
+  --lp-bad: #b3261e;
+  --lp-good: #2e7d3c;
+  --lp-good-light: #5fae6c;
+  --lp-good-deep: #1d5a28;
+  --lp-code-bg: #efe8da;
+  --lp-shadow: #6b5a3e;
+  --lp-panel: color-mix(in srgb, var(--lp-surface) 92%, transparent);
+  --lp-panel-edge: color-mix(in srgb, var(--lp-text) 12%, transparent);
+  --lp-font-display: "Fraunces", Georgia, serif;
+  --lp-font-body: "Source Sans 3", system-ui, sans-serif;
+}
+
+body.lp-body {
+  background:
+    radial-gradient(ellipse 90% 60% at 80% -10%, color-mix(in srgb, var(--lp-gold) 12%, transparent), transparent 60%),
+    var(--lp-bg);
+}
+
+.lp-stars,
+.lp-crt {
+  display: none;
+}
+
+.lp-neon,
+.lp-title {
+  text-shadow: none;
+}

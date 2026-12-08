@@ -1,0 +1,43 @@
+/* Terminal: green phosphor on black, for the nostalgic (D16). */
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  --lp-bg: #050a05;
+  --lp-bg-2: #0a140a;
+  --lp-surface: #0c180c;
+  --lp-surface-2: #143014;
+  --lp-surface-deep: #020502;
+  --lp-muted: #4f9a4f;
+  --lp-text-soft: #8fe08f;
+  --lp-text: #b6ffb6;
+  --lp-text-bright: #e2ffe2;
+  --lp-accent: #39ff14;
+  --lp-accent-light: #a6ff8f;
+  --lp-on-accent: #031a03;
+  --lp-accent-deep: #146b05;
+  --lp-gold: #ffd23f;
+  --lp-gold-light: #ffe58a;
+  --lp-teal: #33e0c8;
+  --lp-violet: #7ab8ff;
+  --lp-bad: #ff4f4f;
+  --lp-good: #39ff14;
+  --lp-good-light: #a6ff8f;
+  --lp-good-deep: #146b05;
+  --lp-code-bg: #000;
+  --lp-radius: 4px;
+  --lp-font-display: "VT323", monospace;
+  --lp-font-body: "IBM Plex Mono", monospace;
+}
+
+body.lp-body {
+  background: radial-gradient(ellipse at center, #0b1a0b 0%, var(--lp-bg) 75%);
+}
+
+.lp-stars {
+  display: none;
+}
+
+.lp-title,
+.lp-neon {
+  text-shadow: 0 0 8px color-mix(in srgb, var(--lp-accent) 60%, transparent);
+}
