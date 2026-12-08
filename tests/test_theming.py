@@ -5,11 +5,12 @@ from fastapi.testclient import TestClient
 
 from learning_paths.core.ai import AIServices
 from learning_paths.core.skill_graph import SkillGraph
-from learning_paths.core.theming import clean_css
+from learning_paths.core.theming import ThemeChoice
 from learning_paths.demo import install_bundle
-from learning_paths.learning import Learning, bundled_themes, theme_brief
+from learning_paths.learning import Learning
 from learning_paths.main import create_app
 from learning_paths.store import Store, make_engine
+from learning_paths.web import STATIC_DIR
 
 
 @pytest.fixture
@@ -22,31 +23,21 @@ def client() -> Iterator[TestClient]:
         yield client
 
 
-def test_clean_css_keeps_web_fonts_and_inline_data_only() -> None:
-    css = clean_css(
-        "@import url('https://fonts.googleapis.com/css2?family=A:wght@4;6&display=swap');\n"
-        "@import url(https://elsewhere.example/x.css);\n"
-        ":root { --a: 1 } .x { background: url(https://elsewhere.example/t.png) }"
-        " .y { background: url(data:image/png;base64,AA) }"
-    )
-    assert css.startswith("@import url('https://fonts.googleapis.com/")
-    assert "elsewhere" not in css
-    assert ":root { --a: 1 }" in css
-    assert "url(data:image/png;base64,AA)" in css
+def test_every_theme_but_astronomy_has_a_stylesheet() -> None:
+    for choice in ThemeChoice:
+        exists = (STATIC_DIR / "themes" / f"{choice.value}.css").is_file()
+        assert exists is (choice is not ThemeChoice.ASTRONOMY)
 
 
-def test_bundled_themes_and_the_brief_for_the_designer() -> None:
-    assert {"Python", "FastAPI"} <= bundled_themes().keys()
-    tokens, classes = theme_brief()
-    assert "--lp-accent:" in tokens
-    assert "lp-btn" in classes
+def test_a_removed_theme_falls_back_to_astronomy() -> None:
+    assert ThemeChoice.parse("skill") is ThemeChoice.ASTRONOMY
+    assert ThemeChoice.parse("lagoon") is ThemeChoice.LAGOON
 
 
 def test_the_chosen_theme_is_served(client: TestClient) -> None:
     assert client.get("/theme.css").text == ""
     client.post("/me/theme", data={"choice": "paper"})
     assert "Fraunces" in client.get("/theme.css").text
-    client.post("/me/theme", data={"choice": "skill"})
-    served = client.get("/theme.css").text
-    assert served in {theme.css for theme in bundled_themes().values()}
-    assert "Match my skill" in client.get("/me").text
+    client.post("/me/theme", data={"choice": "lantern"})
+    assert "--lp-accent:" in client.get("/theme.css").text
+    assert "Lantern" in client.get("/me").text

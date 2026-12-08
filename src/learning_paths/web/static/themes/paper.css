@@ -1,40 +1,39 @@
-/* Paper: a calm light theme for reading in daylight (D16). Tokens only, plus a quiet page. */
+/* Paper: a calm light theme for reading in daylight (D16, D17). Ink on vanilla. */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
 
 :root {
-  --lp-bg: #f4efe6;
-  --lp-bg-2: #ebe4d6;
-  --lp-surface: #fffdf8;
-  --lp-surface-2: #e7dfcf;
-  --lp-surface-deep: #cfc4af;
-  --lp-muted: #6e6457;
-  --lp-text-soft: #3d362e;
-  --lp-text: #231f1a;
-  --lp-text-bright: #14110d;
-  --lp-accent: #c2412d;
-  --lp-accent-light: #e0735f;
-  --lp-on-accent: #fffdf8;
-  --lp-accent-deep: #8a2a1c;
-  --lp-gold: #a86a12;
-  --lp-gold-light: #d99b3d;
-  --lp-teal: #1d7f7b;
-  --lp-violet: #6b4fbf;
-  --lp-bad: #b3261e;
-  --lp-good: #2e7d3c;
-  --lp-good-light: #5fae6c;
-  --lp-good-deep: #1d5a28;
-  --lp-code-bg: #efe8da;
-  --lp-shadow: #6b5a3e;
-  --lp-panel: color-mix(in srgb, var(--lp-surface) 92%, transparent);
-  --lp-panel-edge: color-mix(in srgb, var(--lp-text) 12%, transparent);
+  /* Vanilla and Void from colors.rac.so, with Vitellary as the one warm spark. */
+  --lp-bg: #fefdfa;
+  --lp-bg-2: #f4f6f8;
+  --lp-surface: #ffffff;
+  --lp-surface-2: #edf1f5;
+  --lp-surface-deep: #ccd6e0;
+  --lp-muted: #55636e;
+  --lp-text-soft: #313f4c;
+  --lp-text: #222c33;
+  --lp-text-bright: #111619;
+  --lp-accent: #222c33;
+  --lp-accent-light: #6a8090;
+  --lp-on-accent: #fefdfa;
+  --lp-accent-deep: #111619;
+  --lp-gold: #a8650a;
+  --lp-gold-light: #f0a030;
+  --lp-teal: #13807d;
+  --lp-violet: #6b45d9;
+  --lp-bad: #b3202c;
+  --lp-good: #23803a;
+  --lp-good-light: #3cc058;
+  --lp-good-deep: #1a5e2b;
+  --lp-code-bg: #f4f6f8;
+  --lp-shadow: #6a8090;
+  --lp-panel: var(--lp-surface);
+  --lp-panel-edge: color-mix(in srgb, var(--lp-text) 14%, transparent);
   --lp-font-display: "Fraunces", Georgia, serif;
   --lp-font-body: "Source Sans 3", system-ui, sans-serif;
 }
 
 body.lp-body {
-  background:
-    radial-gradient(ellipse 90% 60% at 80% -10%, color-mix(in srgb, var(--lp-gold) 12%, transparent), transparent 60%),
-    var(--lp-bg);
+  background: var(--lp-bg);
 }
 
 .lp-stars,
@@ -43,6 +42,8 @@ body.lp-body {
 }
 
 .lp-neon,
-.lp-title {
+.lp-title,
+.lp-quest__title,
+.lp-tab.is-active {
   text-shadow: none;
 }

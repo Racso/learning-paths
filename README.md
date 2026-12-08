@@ -26,7 +26,6 @@ It works without any API key: an empty database gets a demo learner, Ada (TypeSc
 - **Writes the course** for the learner's goal: the syllabus in a fixed order, then each module as cards and exercises, compressed where the learner already knows something similar. The first module is written live; the rest goes through the providers' batch APIs.
 - **Grades open answers** ("explain this code", "find the bug"), typed or spoken. If grading is unavailable or fails, the learner gets prepared multiple-choice options and a message saying why.
 - **Transcribes voice answers.**
-- **Designs a theme** for the skill being learned: a stylesheet over the app's design tokens (colours, fonts, atmosphere), stored once per skill. Themes for a few skills ship with the app, so the feature shows without a key; astronomy is the default and two hand-made themes are bundled.
 - **Shortcuts in the profile:** turns a free-text goal into skills from the catalogue, and a pasted CV into proposed skills the learner confirms.
 
 ## Environment variables

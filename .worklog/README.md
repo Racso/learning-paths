@@ -196,6 +196,15 @@ The first command should list the commits for that decision. The second should s
 - **Why:** learning a new stack should feel like entering its world, and it shows the AI doing something beyond text.
 - **Agent's role:** I set the idea (astronomy default, AI themes with free CSS first, then constrain if needed); the agent built it and checked contrast and screenshots of every theme.
 - **Commits:** `2eded4d`
+- **Looking back:** the AI themes were pretty but did not read as their skill; replaced by D17.
+
+### D17. Themes are a fixed set; the AI no longer designs them
+
+- **When:** day 6 · **Area:** interface
+- **Choice:** drop "Match my skill" and theme generation. The seven AI drafts become plain bundled stylesheets with neutral names (Blueprint, Lagoon, Harbour, Cobalt, Lantern, Orbit, Midnight). Paper becomes Void ink on Vanilla with a Vitellary spark (colors.rac.so).
+- **Why:** looking at them, none said "Python" or "Go"; a palette and a font cannot carry a technology. The feature cost an AI call per goal for decoration.
+- **Agent's role:** I made the call after reviewing them and chose Paper's palette; the agent did the removal.
+- **Commits:**
 - **Looking back:**
 
 ## Anything else
