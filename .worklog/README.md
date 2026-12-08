@@ -216,6 +216,15 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** `74f5e00`
 - **Looking back:**
 
+### D19. Per-IP rate limits in two tiers
+
+- **When:** day 6 · **Area:** security
+- **Choice:** token buckets per client IP: every request draws from a general bucket (burst 20, 60 a minute); POSTs that reach a model also draw from a strict one (burst 3, 6 a minute). The client is the rightmost `X-Forwarded-For` entry, the one the proxy adds. HTMX requests get a notice instead of a bare 429.
+- **Why:** the daily cap (D18) bounds the bill but one client could spend it in a minute. Only the AI routes cost money, so they get the tight limit; per-endpoint limits would be more to tune for no gain.
+- **Agent's role:** I asked for burst and per-minute limits and tightened the general tier; the agent proposed the two tiers and built them.
+- **Commits:**
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
