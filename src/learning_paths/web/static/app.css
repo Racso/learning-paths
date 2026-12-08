@@ -341,6 +341,14 @@
 }
 .lp-check:has(input:checked) { border-color: var(--lp-teal); background: color-mix(in srgb, var(--lp-teal) 14%, transparent); }
 .lp-proposal { margin-top: 14px; }
+.lp-cvskills { display: grid; gap: 8px; }
+.lp-cvskill { display: grid; grid-template-columns: minmax(0, 1fr) 96px 46px; gap: 6px; align-items: center; }
+.lp-cvskill--head { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-muted); padding: 0 4px; }
+.lp-cvskill .lp-check { justify-self: start; max-width: 100%; overflow: hidden; }
+.lp-cvskill .lp-skill__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-cvskill .lp-input { width: 100%; min-width: 0; padding: 8px; font-size: 0.85rem; }
+.lp-cvskill input.lp-input { text-align: center; }
+.lp-cvskill .lp-check { padding-inline: 8px; gap: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-star__core, .lp-star__spikes, .lp-skystar, .lp-pop, .lp-mic.is-recording { animation: none; }

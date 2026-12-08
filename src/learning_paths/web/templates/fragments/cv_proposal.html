@@ -1,16 +1,15 @@
 <form method="post" action="/me/cv/apply" class="lp-stack lp-proposal lp-pop">
   {% if found %}
-  <ul class="lp-skills">
+  <div class="lp-cvskills" role="table">
+    <div class="lp-cvskill lp-cvskill--head" role="row"><span>Skill</span><span>Level</span><span>Years</span></div>
     {% for known, skill in found %}
-    <li class="lp-skill">
+    <div class="lp-cvskill" role="row">
       <label class="lp-check"><input type="checkbox" name="skill_ids" value="{{ skill.id }}" checked> <span class="lp-skill__name">{{ skill.name }}</span></label>
-      <div class="lp-inline">
-        <select class="lp-input lp-input--short" name="level_{{ skill.id }}">{% for level in levels %}<option value="{{ level.value }}"{% if level == known.level %} selected{% endif %}>{{ level.value }}</option>{% endfor %}</select>
-        <input class="lp-input lp-input--short" type="number" name="years_{{ skill.id }}" min="0" max="60" step="0.5" value="{{ known.years }}">
-      </div>
-    </li>
+      <select class="lp-input" name="level_{{ skill.id }}" aria-label="Level in {{ skill.name }}">{% for level in levels %}<option value="{{ level.value }}"{% if level == known.level %} selected{% endif %}>{{ level.value }}</option>{% endfor %}</select>
+      <input class="lp-input" type="number" name="years_{{ skill.id }}" min="0" max="60" step="0.5" value="{{ '%g' % known.years }}" aria-label="Years of {{ skill.name }}">
+    </div>
     {% endfor %}
-  </ul>
+  </div>
   <button class="lp-btn lp-btn--wide">Add the checked skills</button>
   {% else %}
   <div class="lp-notice">No skills from the catalogue were found in that text.</div>
