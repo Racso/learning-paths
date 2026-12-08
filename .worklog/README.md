@@ -207,6 +207,15 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** `33d8628`
 - **Looking back:**
 
+### D18. The public preview has AI, under a daily cap
+
+- **When:** day 6 · **Area:** AI
+- **Choice:** the hosted preview runs with the project's own keys and `LP_DAILY_AI_CALLS` (200). The cap wraps every AI service and counts calls in memory per UTC day; past it, calls raise the same "unavailable" error, so every flow uses its usual fallback.
+- **Why:** reviewers should see the AI working, and a public URL must not become an open tab on the keys.
+- **Agent's role:** I asked for AI on the preview and pointed at the keys made for it; the agent proposed and built the cap.
+- **Commits:**
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

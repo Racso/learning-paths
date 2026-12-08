@@ -14,6 +14,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from learning_paths.ai.claude import ClaudeBatch, ClaudeModel
 from learning_paths.ai.gpt import GPTBatch, GPTModel, GPTTranscriber
 from learning_paths.core.ai import AIServices, BatchModel, Capability, StructuredModel
+from learning_paths.core.budget import DailyBudget, with_budget
 
 
 class Provider(StrEnum):
@@ -32,6 +33,8 @@ class AISettings(BaseSettings):
     generation_provider: Provider | None = None
     grading_provider: Provider | None = None
     disabled: set[Capability] = Field(default_factory=set)
+    daily_ai_calls: int | None = Field(default=None, ge=0)
+    """A cap on AI calls per UTC day, for a public instance (D18). Empty means no cap."""
 
     anthropic_generation_model: str = "claude-opus-5-5"
     anthropic_generation_effort: str | None = "low"
@@ -95,12 +98,15 @@ def build_ai_services(settings: AISettings | None = None) -> AIServices:
     generation = settings.pick(settings.generation_provider)
     grading = settings.pick(settings.grading_provider)
     transcriber = GPTTranscriber(gpt, settings.openai_transcription_model) if gpt else None
-    return AIServices(
+    services = AIServices(
         generator=unless_disabled(Capability.GENERATION, structured(generation, grading=False)),
         batch=unless_disabled(Capability.BATCH, batch(generation)),
         grader=unless_disabled(Capability.GRADING, structured(grading, grading=True)),
         transcriber=unless_disabled(Capability.TRANSCRIPTION, transcriber),
     )
+    if settings.daily_ai_calls is None:
+        return services
+    return with_budget(services, DailyBudget(settings.daily_ai_calls))
 
 
 __all__ = ["AISettings", "Provider", "build_ai_services"]

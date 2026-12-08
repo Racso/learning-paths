@@ -45,6 +45,7 @@ All optional. Put them in the environment or in a `.env` file.
 | `LP_OPENAI_GRADING_MODEL` | `gpt-6-luna` | |
 | `LP_OPENAI_TRANSCRIPTION_MODEL` | `gpt-transcribe` | |
 | `LP_DISABLED` | `[]` | Capabilities to switch off on purpose, as JSON: `["grading", "transcription"]`. Useful to see the fallbacks. |
+| `LP_DAILY_AI_CALLS` | | A cap on AI calls per UTC day, for a public instance. Past it, every AI feature falls back as if the provider were down. |
 | `LP_DATABASE_URL` | `sqlite:///learning_paths.db` | |
 
 ## Regenerating the demo course

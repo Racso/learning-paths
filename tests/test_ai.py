@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Any
 
 import pytest
@@ -12,6 +13,7 @@ from learning_paths.core.authoring import (
     syllabus_prompt,
     write_syllabus,
 )
+from learning_paths.core.budget import DailyBudget, with_budget
 from learning_paths.core.content import (
     Exercise,
     ExerciseKind,
@@ -108,3 +110,15 @@ async def test_grading_sends_the_answer_and_the_key_points() -> None:
     assert await grade_answer(services.require_grader(), exercise, "it prints hi") is grade
     assert "it prints hi" in grader.prompts[0].user
     assert "- prints hi" in grader.prompts[0].user
+
+
+async def test_the_daily_budget_stops_calls_and_resets_the_next_day() -> None:
+    days = iter([date(2026, 12, 8), date(2026, 12, 8), date(2026, 12, 9)])
+    model = FakeModel(SYLLABUS)
+    services = with_budget(AIServices(generator=model), DailyBudget(1, clock=lambda: next(days)))
+    prompt = Prompt(system="s", user="u")
+    await services.require_generator().complete(prompt, Syllabus)
+    with pytest.raises(AIUnavailableError):
+        await services.require_generator().complete(prompt, Syllabus)
+    await services.require_generator().complete(prompt, Syllabus)
+    assert len(model.prompts) == 2
