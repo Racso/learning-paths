@@ -195,7 +195,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** every colour, font and radius is a CSS custom property. A theme is a stylesheet loaded after the default (astronomy): Paper and Terminal are hand-made; "Match my skill" uses a stylesheet the AI designs for the skill being learned, stored once per skill and shared. The AI gets the tokens and class names and full CSS freedom, except loading anything external other than Google Fonts. Seven skill themes ship with the repo.
 - **Why:** learning a new stack should feel like entering its world, and it shows the AI doing something beyond text.
 - **Agent's role:** I set the idea (astronomy default, AI themes with free CSS first, then constrain if needed); the agent built it and checked contrast and screenshots of every theme.
-- **Commits:** 
+- **Commits:** `2eded4d`
 - **Looking back:**
 
 ## Anything else
