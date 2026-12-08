@@ -15,10 +15,12 @@ def test_a_bucket_allows_the_burst_then_refills_at_the_rate() -> None:
     assert buckets.take("a") == 0
 
 
-def test_the_client_is_the_rightmost_forwarded_address() -> None:
-    scope = {"headers": [(b"x-forwarded-for", b"6.6.6.6, 1.2.3.4")], "client": ("10.0.0.1", 1)}
-    assert client_ip(scope) == "1.2.3.4"
-    assert client_ip({"headers": [], "client": ("10.0.0.1", 1)}) == "10.0.0.1"
+def test_the_client_is_the_address_the_outermost_proxy_saw() -> None:
+    headers = [(b"x-forwarded-for", b"6.6.6.6, 1.2.3.4, 10.0.0.7, 10.0.0.8")]
+    scope = {"headers": headers, "client": ("10.0.0.1", 1)}
+    assert client_ip(scope, proxy_hops=3) == "1.2.3.4"
+    assert client_ip(scope, proxy_hops=0) == "10.0.0.1"
+    assert client_ip({"headers": [], "client": ("10.0.0.1", 1)}, proxy_hops=3) == "10.0.0.1"
 
 
 def test_ai_routes_have_their_own_stricter_tier() -> None:

@@ -33,6 +33,8 @@ class AppSettings(BaseSettings):
     rate_per_minute: float = 60
     ai_rate_burst: int = 3
     ai_rate_per_minute: float = 6
+    proxy_hops: int = 0
+    """How many proxies sit in front of the app; 0 trusts no X-Forwarded-For."""
 
 
 def create_app(learning: Learning | None = None) -> FastAPI:
@@ -62,6 +64,7 @@ def create_app(learning: Learning | None = None) -> FastAPI:
             RateLimit,
             general=Buckets(Limit(settings.rate_burst, settings.rate_per_minute)),
             ai=Buckets(Limit(settings.ai_rate_burst, settings.ai_rate_per_minute)),
+            proxy_hops=settings.proxy_hops,
         )
     return app
 

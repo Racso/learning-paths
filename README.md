@@ -47,6 +47,7 @@ All optional. Put them in the environment or in a `.env` file.
 | `LP_DISABLED` | `[]` | Capabilities to switch off on purpose, as JSON: `["grading", "transcription"]`. Useful to see the fallbacks. |
 | `LP_DAILY_AI_CALLS` | | A cap on AI calls per UTC day, for a public instance. Past it, every AI feature falls back as if the provider were down. |
 | `LP_RATE_LIMIT` | `true` | Per-IP rate limits. General tier: `LP_RATE_BURST` (20) and `LP_RATE_PER_MINUTE` (60); routes that call a model: `LP_AI_RATE_BURST` (3) and `LP_AI_RATE_PER_MINUTE` (6). |
+| `LP_PROXY_HOPS` | `0` | Proxies in front of the app, to find the client in `X-Forwarded-For`. `0` uses the connecting address. |
 | `LP_DATABASE_URL` | `sqlite:///learning_paths.db` | |
 
 ## Regenerating the demo course

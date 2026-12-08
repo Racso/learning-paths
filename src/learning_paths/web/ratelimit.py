@@ -51,18 +51,28 @@ class Buckets:
         return (1 - tokens) / rate if rate else math.inf
 
 
-def client_ip(scope: Scope) -> str:
-    """The client as the last proxy saw it: the rightmost X-Forwarded-For entry, else the peer."""
+def client_ip(scope: Scope, proxy_hops: int) -> str:
+    """The client's address.
+
+    With no proxy in front, the peer. Behind `proxy_hops` proxies, each one appends the
+    address it received from to X-Forwarded-For, so the client is the entry the outermost
+    proxy wrote: `proxy_hops` places from the right. Anything left of it is client-supplied.
+    """
+    client = scope.get("client")
+    peer = str(client[0]) if client else "unknown"
+    if proxy_hops < 1:
+        return peer
     for name, value in scope.get("headers", []):
         if name == b"x-forwarded-for":
-            return str(value.decode("latin-1")).split(",")[-1].strip()
-    client = scope.get("client")
-    return str(client[0]) if client else "unknown"
+            hops = [str(part).strip() for part in value.decode("latin-1").split(",")]
+            return hops[-proxy_hops] if len(hops) >= proxy_hops else hops[0]
+    return peer
 
 
 class RateLimit:
-    def __init__(self, app: ASGIApp, general: Buckets, ai: Buckets) -> None:
+    def __init__(self, app: ASGIApp, general: Buckets, ai: Buckets, proxy_hops: int = 0) -> None:
         self.app = app
+        self.proxy_hops = proxy_hops
         self.general = general
         self.ai = ai
 
@@ -70,7 +80,7 @@ class RateLimit:
         if scope["type"] != "http" or scope["path"].startswith("/static/"):
             await self.app(scope, receive, send)
             return
-        ip = client_ip(scope)
+        ip = client_ip(scope, self.proxy_hops)
         wait = self.general.take(ip)
         if (
             not wait
