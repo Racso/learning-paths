@@ -57,16 +57,28 @@
 <section class="lp-panel lp-rise lp-sky-panel" style="--i:3">
   <h2 class="lp-title">The Path</h2>
   <div class="lp-sky" style="height: {{ sky.height }}px">
-    <svg class="lp-map__svg" viewBox="0 0 {{ sky.width }} {{ sky.height }}" preserveAspectRatio="none">
+    <div class="lp-decor lp-nebulae" aria-hidden="true">
+      {% for n in sky.sky.nebulae %}
+      <span class="lp-nebula" style="left: {{ (n.x / sky.width * 100) | round(1) }}%; top: {{ n.y | round(1) }}px; width: {{ n.width | round }}px; height: {{ n.height | round }}px; --c: {{ n.colour }}; opacity: {{ n.opacity | round(2) }}; transform: translate(-50%, -50%) rotate({{ n.angle | round }}deg)"></span>
+      {% endfor %}
+    </div>
+    <svg class="lp-map__svg" viewBox="0 0 {{ sky.width }} {{ sky.height }}" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lp-decor lp-trail lp-trail--extra" d="{{ sky.sky.lines }}"/>
       <path class="lp-trail" d="{{ sky.trail }}"/>
       <path class="lp-trail lp-trail--lit" d="{{ sky.lit_trail }}"/>
     </svg>
+    <div class="lp-decor" aria-hidden="true">
+      {% for s in sky.sky.stars %}
+      <span class="lp-skystar{% if s.joined %} is-joined{% endif %}" style="left: {{ (s.x / sky.width * 100) | round(2) }}%; top: {{ s.y | round(1) }}px; --s: {{ s.size }}px; --c: {{ s.colour }}; --b: {{ s.brightness }}; --t: {{ s.twinkle_seconds }}s; animation-delay: {{ s.delay_seconds }}s"></span>
+      {% endfor %}
+    </div>
     {% for star in sky.stars %}
-    {% if star.chapter %}<span class="lp-chapter" style="top: {{ star.top + 34 }}px; {{ 'right' if star.left_percent < 50 else 'left' }}: 4%">{{ star.chapter }}</span>{% endif %}
-    <button type="button" class="lp-star is-{{ star.state }}{% if star.module.index < 0 %} is-unplanned{% endif %}"
+    {% if star.chapter %}<span class="lp-chapter" style="top: {{ star.top - 52 }}px; {{ 'left: 4%' if star.label_right else 'left: auto; right: 4%' }}">{{ star.chapter }}</span>{% endif %}
+    <button type="button" class="lp-star is-{{ star.state }} {{ 'is-label-right' if star.label_right else 'is-label-left' }}{% if star.module.index < 0 %} is-unplanned{% endif %}"
             style="left: {{ star.left_percent }}%; top: {{ star.top }}px"
             hx-get="/path/star/{{ star.module.skill_id }}/{{ star.module.index }}" hx-target="#star-detail" hx-swap="innerHTML">
-      <span class="lp-star__core"></span>
+      <span class="lp-decor lp-star__spikes" style="animation-delay: -{{ loop.index * 0.7 }}s"></span>
+      <span class="lp-star__core" style="animation-delay: -{{ loop.index * 1.3 }}s"></span>
       <span class="lp-star__label">{{ star.module.title }}</span>
     </button>
     {% endfor %}

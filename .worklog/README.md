@@ -225,6 +225,15 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** `70d1679`
 - **Looking back:**
 
+### D20. The Path reads top to bottom, as a night sky
+
+- **When:** day 6 · **Area:** interface
+- **Choice:** modules run from the top; lines are straight, like a star chart, with labels beside the stars, away from their lines. In Astronomy the sky gets extra joined stars (branches and loops), twinkling background stars in white, blue and red, nebulae, and diffraction spikes on completed stars. All of it is seeded by the path, so it is the same sky on every visit; other themes hide it.
+- **Why:** reading order on a phone is top to bottom, and Astronomy is the main look: the map should feel like the real sky, not a diagram.
+- **Agent's role:** I described the sky (branches, cycles, colours, nebulae, brighter completed stars); the agent built the generator and the styles and tuned them on screenshots.
+- **Commits:**
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

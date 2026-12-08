@@ -19,7 +19,15 @@ from learning_paths.core.theming import ThemeChoice
 from learning_paths.learning import Learning
 from learning_paths.store import User
 from learning_paths.web import STATIC_DIR, templates
-from learning_paths.web.map_layout import MAP_WIDTH, map_height, node_positions, trail_path
+from learning_paths.web.map_layout import (
+    MAP_WIDTH,
+    Sky,
+    label_sides,
+    map_height,
+    night_sky,
+    node_positions,
+    trail_path,
+)
 
 USER_COOKIE = "lp_user"
 
@@ -103,6 +111,7 @@ class Star:
     left_percent: float
     top: float
     chapter: str | None
+    label_right: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,14 +121,18 @@ class Constellation:
     trail: str
     lit_trail: str
     stars: list[Star]
+    sky: Sky
 
 
 def _constellation(learning: Learning, plan: PathPlan) -> Constellation:
     modules = list(plan.modules)
-    positions = node_positions(len(modules))
+    seed = sum(m.skill_id for m in modules) * 31 + len(modules)
+    positions = node_positions(len(modules), seed)
+    height = map_height(len(modules))
+    sides = label_sides(positions)
     current = plan.next
     stars: list[Star] = []
-    for index, (module, position) in enumerate(zip(modules, positions, strict=True)):
+    for index, (module, position, right) in enumerate(zip(modules, positions, sides, strict=True)):
         state = "done" if module.done else "current" if module == current else "locked"
         new_skill = index == 0 or modules[index - 1].skill_id != module.skill_id
         stars.append(
@@ -129,15 +142,17 @@ def _constellation(learning: Learning, plan: PathPlan) -> Constellation:
                 left_percent=position.x / MAP_WIDTH * 100,
                 top=position.y,
                 chapter=learning.graph.get(module.skill_id).name if new_skill else None,
+                label_right=right,
             )
         )
     lit = len(plan.done) + (1 if current else 0)
     return Constellation(
-        height=map_height(len(modules)),
+        height=height,
         width=MAP_WIDTH,
         trail=trail_path(positions),
         lit_trail=trail_path(positions[:lit]),
         stars=stars,
+        sky=night_sky(positions, sides, height, seed),
     )
 
 

@@ -41,3 +41,6 @@ body.lp-body {
 .lp-neon {
   text-shadow: 0 0 8px color-mix(in srgb, var(--lp-accent) 60%, transparent);
 }
+
+/* The night-sky decoration of The Path belongs to Astronomy. */
+.lp-decor { display: none !important; }

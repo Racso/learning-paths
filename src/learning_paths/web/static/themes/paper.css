@@ -47,3 +47,6 @@ body.lp-body {
 .lp-tab.is-active {
   text-shadow: none;
 }
+
+/* The night-sky decoration of The Path belongs to Astronomy. */
+.lp-decor { display: none !important; }

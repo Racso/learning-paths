@@ -55,3 +55,6 @@
 .lp-loading::after{content:" …";color:#ffd43b}
 .lp-flame{filter:hue-rotate(10deg) saturate(1.1)}
 .lp-check{accent-color:#ffd43b}
+
+/* The night-sky decoration of The Path belongs to Astronomy. */
+.lp-decor { display: none !important; }

@@ -39,3 +39,6 @@
 .lp-verdict__head{font-weight:700}
 .lp-handle{background:rgba(235,235,245,.3)}
 ::selection{background:rgba(10,132,255,.45)}
+
+/* The night-sky decoration of The Path belongs to Astronomy. */
+.lp-decor { display: none !important; }

@@ -102,13 +102,17 @@
   transition: width 0.8s var(--lp-ease-bounce);
 }
 
-/* The Path: a constellation climbing from the bottom */
-.lp-sky-panel { padding-inline: 8px; }
+/* The Path: a constellation read from top to bottom */
+.lp-sky-panel { padding-inline: 8px; overflow: hidden; }
 .lp-sky { position: relative; margin: 0 auto; max-width: 420px; }
-.lp-sky .lp-trail { stroke-width: 2; stroke-dasharray: 2 7; }
-.lp-sky .lp-trail--lit { stroke-dasharray: none; }
+.lp-sky .lp-map__svg { z-index: 1; }
+.lp-sky .lp-trail { stroke-width: 1.5; stroke-dasharray: none; vector-effect: non-scaling-stroke; stroke: color-mix(in srgb, var(--lp-text-soft) 35%, transparent); filter: none; animation: none; }
+.lp-sky .lp-trail--lit { stroke-width: 1.5; stroke: color-mix(in srgb, var(--lp-text-bright) 85%, transparent); filter: drop-shadow(0 0 3px var(--lp-text-soft)); }
+.lp-sky .lp-trail--extra { stroke: color-mix(in srgb, var(--lp-text-soft) 22%, transparent); stroke-width: 1; }
+
 .lp-star {
   position: absolute;
+  z-index: 2;
   width: 56px;
   height: 56px;
   margin: -28px 0 0 -28px;
@@ -118,41 +122,105 @@
   background: none;
   cursor: pointer;
 }
+.lp-star > * { grid-area: 1 / 1; }
 .lp-star__core {
-  width: 18px;
-  height: 18px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--lp-muted);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--lp-muted) 60%, transparent);
-  transition: transform 0.25s var(--lp-ease-bounce);
+  background: color-mix(in srgb, var(--lp-text-soft) 80%, var(--lp-muted));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--lp-text-soft) 50%, transparent);
+  animation: lp-twinkle-soft 4.6s ease-in-out infinite;
+  transition: scale 0.25s var(--lp-ease-bounce);
 }
-.lp-star:hover .lp-star__core { transform: scale(1.3); }
+.lp-star:hover .lp-star__core { scale: 1.4; }
 .lp-star.is-done .lp-star__core {
+  width: 15px;
+  height: 15px;
   background: var(--lp-text-bright);
-  box-shadow: 0 0 10px var(--lp-text-bright), 0 0 26px var(--lp-gold);
+  box-shadow: 0 0 8px var(--lp-text-bright), 0 0 22px var(--lp-gold-light), 0 0 46px color-mix(in srgb, var(--lp-gold) 55%, transparent);
+  animation-duration: 3.2s;
 }
 .lp-star.is-current .lp-star__core {
-  width: 26px;
-  height: 26px;
-  background: radial-gradient(circle at 35% 30%, #fff, var(--lp-accent) 60%);
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle at 40% 35%, #fff, var(--lp-accent) 65%);
   box-shadow: 0 0 14px var(--lp-accent), 0 0 40px color-mix(in srgb, var(--lp-accent) 70%, transparent);
   animation: lp-pulse 1.8s ease-in-out infinite;
 }
-.lp-star.is-unplanned .lp-star__core { background: transparent; box-shadow: inset 0 0 0 2px var(--lp-muted); }
+.lp-star.is-unplanned .lp-star__core { background: transparent; box-shadow: inset 0 0 0 1.5px var(--lp-muted); }
+.lp-star__spikes { display: none; }
 .lp-star__label {
   position: absolute;
-  top: 44px;
-  width: 140px;
+  top: 50%;
+  width: 136px;
+  translate: 0 -50%;
   font-size: 0.72rem;
   line-height: 1.2;
-  text-align: center;
   color: var(--lp-text-soft);
+  text-shadow: 0 0 6px var(--lp-bg), 0 0 2px var(--lp-bg);
   pointer-events: none;
 }
+.lp-star.is-label-right .lp-star__label { left: 40px; text-align: left; }
+.lp-star.is-label-left .lp-star__label { right: 40px; text-align: right; }
 .lp-star.is-locked .lp-star__label { color: var(--lp-muted); }
-.lp-sky .lp-chapter { position: absolute; }
+.lp-sky .lp-chapter { position: absolute; z-index: 2; }
 @keyframes lp-pulse {
   50% { transform: scale(1.18); box-shadow: 0 0 20px var(--lp-accent), 0 0 60px color-mix(in srgb, var(--lp-accent) 80%, transparent); }
+}
+@keyframes lp-twinkle-soft { 50% { opacity: 0.72; } }
+
+/* The night sky around the constellation: background stars, extra joined stars, nebulae and
+   the diffraction peaks of completed stars. Astronomy only: other themes hide .lp-decor. */
+.lp-nebulae { position: absolute; inset: -40px -30px; pointer-events: none; }
+.lp-nebula {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 40% 45%, color-mix(in srgb, var(--c) 70%, #fff 10%), transparent),
+    radial-gradient(closest-side at 65% 60%, color-mix(in srgb, var(--c) 55%, transparent), transparent);
+  filter: blur(22px);
+}
+.lp-skystar {
+  position: absolute;
+  z-index: 1;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--s) * 1.6) color-mix(in srgb, var(--c) 70%, transparent);
+  opacity: var(--b);
+  pointer-events: none;
+  animation: lp-twinkle-star var(--t) ease-in-out infinite;
+}
+.lp-skystar.is-joined { box-shadow: 0 0 calc(var(--s) * 2) var(--c); }
+@keyframes lp-twinkle-star {
+  0%, 100% { opacity: var(--b); }
+  45% { opacity: calc(var(--b) * 0.45); }
+  55% { opacity: calc(var(--b) * 0.6); }
+}
+.lp-star.is-done .lp-star__spikes {
+  display: block;
+  position: relative;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+  animation: lp-flare 3.8s ease-in-out infinite;
+}
+.lp-star__spikes::before,
+.lp-star__spikes::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  margin-top: -0.5px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 90%, var(--lp-gold-light)) 50%, transparent);
+  box-shadow: 0 0 3px #fff;
+}
+.lp-star__spikes::after { transform: rotate(90deg); }
+@keyframes lp-flare {
+  0%, 100% { transform: scale(0.8); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
 }
 
 .lp-sheet:empty { display: none; }
@@ -274,5 +342,5 @@
 .lp-proposal { margin-top: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-star.is-current .lp-star__core, .lp-pop, .lp-mic.is-recording { animation: none; }
+  .lp-star__core, .lp-star__spikes, .lp-skystar, .lp-pop, .lp-mic.is-recording { animation: none; }
 }

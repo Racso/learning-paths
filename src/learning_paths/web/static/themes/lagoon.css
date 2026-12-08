@@ -35,3 +35,6 @@
 .lp-emblem::after{content:"\26A1";color:var(--lp-accent-light)}
 .lp-trail--lit{stroke:var(--lp-accent-light)}
 .lp-star__core{background:var(--lp-accent-light);box-shadow:0 0 8px var(--lp-accent)}
+
+/* The night-sky decoration of The Path belongs to Astronomy. */
+.lp-decor { display: none !important; }
